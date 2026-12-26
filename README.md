@@ -5,7 +5,7 @@ transform code shared by all layers (16× smaller than the exact keys and values
 selects blocks with 8-bit post-RoPE summaries, and decodes only the selected blocks, with everything on one GPU.
 
 Preprint: *SSA2: Read Only What You Select — Block-Sparse Decoding over a Calibrated Cross-Layer KV Code*, Akseleu Omirbay,
-December 2026 (`paper/`; arXiv link to follow).
+December 2026, v2 (`paper/`; arXiv link to follow).
 
 ## Results at a glance (RULER NIAH, pre-registered, 95% bootstrap intervals)
 
@@ -15,9 +15,10 @@ December 2026 (`paper/`; arXiv link to follow).
 | Qwen2.5-3B | 32K, dense prefix, 96 prompts | −0.005 [−0.021, 0.010] |
 | Qwen2.5-7B-Instruct-1M (2 × T4) | 32K, dense prefix, 96 prompts | +0.008 [−0.003, 0.018] |
 | Qwen2.5-7B-Instruct-1M (2 × T4) | 64K, whole prompt through the store, 48 prompts | +0.062 [0.021, 0.120] |
+| Qwen2.5-7B-Instruct-1M (2 × T4) | 32K, RULER beyond NIAH (vt, cwe, qa_1), 96 prompts | +0.022 [−0.012, 0.056] |
 
-Limitations (NIAH-centred evaluation, the length criterion failing at 512K, comparisons with xKV outside its claimed range) are
-stated in the paper.
+Limitations are stated in the paper: on 1.5B a calibration on PG-19 alone exceeds the bound (+0.115 [0.060, 0.177]), the
+pre-registered length criterion fails at 512K, and the comparison with xKV is outside the range its paper claims.
 
 ## Layout
 

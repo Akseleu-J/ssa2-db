@@ -9,7 +9,7 @@
 
 \title{SSA2: Read Only What You Select\\Block-Sparse Decoding over a Calibrated Cross-Layer KV Code}
 \author{Akseleu Omirbay\\[3pt]\small Student, Nazarbayev Intellectual School, Shymkent, Kazakhstan}
-\date{Preprint v1, December 2026}
+\date{Preprint v2, December 2026}
 
 \begin{document}
 \maketitle
@@ -24,7 +24,9 @@ tasks at 32K, with a dense prefill of the prompt prefix, the loss against the ex
 Qwen2.5-1.5B (160 prompts) and $-0.005$ [$-0.021$, 0.010] on Qwen2.5-3B (96 prompts), with nothing tuned for the second model;
 a shared basis beats a per-layer one of equal size by 0.17 and 0.22. At 16$\times$, rank-truncated xKV loses retrieval (0.05
 and 0.06, outside the range its paper claims), and xKV with 4-bit coefficients stays 0.21--0.23 below our code (1.5B,
-24 prompts). On Qwen2.5-7B-Instruct-1M (two T4s) the loss is $+0.008$ [$-0.003$, 0.018] at 32K, near the ceiling of the task.
+24 prompts). On Qwen2.5-7B-Instruct-1M (two T4s) the loss is $+0.008$ [$-0.003$, 0.018] at 32K, near the ceiling of the task;
+beyond NIAH (variable tracking, common words, SQuAD QA) it is $+0.022$ [$-0.012$, 0.056]. On 1.5B a calibration on PG-19 alone,
+without the inserted records, gives $+0.115$ [0.060, 0.177], above the bound.
 Writing the whole prompt through the store with a long-chunk prefill rule, added after the method was frozen, costs
 $+0.062$ [0.021, 0.120] at 64K. Without a reference, SSA2 scores 0.875 at 128K and 0.562 at 256K (8 prompts each), and 0 at
 512K, where our pre-registered length criterion fails. A store of $2^{20}$ tokens (a repeated 32K store) fits next to the 1.5B
@@ -66,8 +68,9 @@ and quantizes the compressed cache only as an add-on. SALS calibrates a projecti
 step-time measurement on a repeated 32K store; no million-token prompt was processed.
 \item Pre-registered measurements on fresh prompts with confidence intervals. On 1.5B and 3B we compare against the exact cache,
 exact-cache block selection (SSA and Quest rules), reading the whole code, int4 quantization, a per-layer basis of equal size,
-and a window with sink tokens; on 7B, against a subset of these. On the 1.5B and 3B models, a shared basis beats a per-layer one
-at equal bytes ($p=10^{-4}$), in line with the alignment observed by xKV and KVTC.
+and a window with sink tokens; on 7B, against a subset of these, also on three RULER task families beyond NIAH. On the 1.5B and 3B
+models, a shared basis beats a per-layer one at equal bytes ($p=10^{-4}$), in line with the alignment observed by xKV and KVTC. An
+ablation of the calibration text shows how much the 1.5B result owes to it.
 \item A comparison with xKV at equal bytes. At 16$\times$, rank truncation loses retrieval on Qwen2.5 models with two KV heads; a
 diagnostic run finds no artefact of precision, centering or the full-rank path. With 4-bit coefficients, xKV stays below our code.
 \item Scale and length on Qwen2.5-7B-Instruct-1M on two T4s. The decoding recipe meets the pre-registered scale criterion at 32K.
@@ -112,7 +115,7 @@ which we solve greedily on the lower convex hull of $\varepsilon^2$ (a discrete 
 $B=D$ bits each, one bit per coordinate on average: 1792 bytes per token for Qwen2.5-1.5B and 2304 for Qwen2.5-3B,
 16$\times$ less than the exact cache. Calibration uses 24 fragments of 8192 tokens (196\,608 tokens): 12 from the PG-19 test
 set and 12 of PG-19 text with inserted key--value records and questions. These records resemble the NIAH tasks of the
-evaluation; we did not run a calibration on PG-19 alone. Nothing is trained and nothing depends on the prompt.
+evaluation; Sec.~\ref{sec:calib} compares a calibration on PG-19 alone. Nothing is trained and nothing depends on the prompt.
 
 \subsection{Block summaries and selection}
 Far tokens form blocks of 16. For every block, layer and KV head the store keeps the mean $\mu_c$ and the per-dimension variance
@@ -157,9 +160,11 @@ bytes per token. The prefill rule of Sec.~\ref{sec:prefill} was added later, for
 models; the 7B model is an Instruct model and uses its chat template.
 
 \paragraph{Tasks.} RULER~\cite{ruler} (commit db43f92) needle-in-a-haystack tasks niah\_single\_2, niah\_multikey\_1,
-niah\_multiquery and niah\_multivalue at 32K tokens; variable tracking (VT) is reported for 1.5B outside the decision rule.
+niah\_multiquery and niah\_multivalue at 32K tokens; variable tracking (VT) is reported for 1.5B outside the decision rule. On 7B
+we also measure vt, cwe (common words extraction) and qa\_1 (SQuAD 2.0) at 32K under a decision rule of their own.
 Every run uses a seed never used before: 53 for 1.5B, 54 for its longer prompts, 55 for 3B, 56 for the xKV comparison, 57 for 7B
-at 32K, 58 for the prefill speed rule, and 59 and 60 for 7B at 64K and beyond. Each configuration was run once, with one
+at 32K, 58 for the prefill speed rule, 59 and 60 for 7B at 64K and beyond, 61 for 7B beyond NIAH and 62 for the calibration
+ablation. Each configuration was run once, with one
 calibration. An overlap check by hash against all earlier prompts is part of the kernel. A score is the RULER string match on the first 300 characters of the greedy answer.
 
 \paragraph{Protocol.} At 32K the prompt prefix is prefilled densely by the unmodified model and its keys and values are written to
@@ -170,8 +175,8 @@ confidence bound must be at most 0.15, a margin we chose, not derived. The rules
 sections. Choices made after seeing data are marked as such.
 Confidence intervals are bootstrap over prompts within tasks; the three pre-registered hypotheses (shared vs.\ per-layer basis,
 SSA vs.\ Quest selection, SSA2 vs.\ window) use paired permutation tests with Holm correction. All answers were rescored by
-independent code from the stored outputs (1908 answers for 1.5B, 864 for 3B, 576 for 7B at 32K, 144 at 64K and 20 beyond;
-0 mismatches). Only the three hypotheses are corrected for multiple comparisons; all other intervals are descriptive.
+independent code from the stored outputs (1908 answers for 1.5B, 864 for 3B, 576 for 7B at 32K, 144 at 64K, 20 beyond, 384 for
+7B beyond NIAH and 480 for the calibration ablation; 0 mismatches). Only the three hypotheses are corrected for multiple comparisons; all other intervals are descriptive.
 
 \paragraph{Arms.} All arms share the window, the sink and the dense prefix.
 \emph{exact, read all}: the exact cache, full attention (upper reference).
@@ -260,6 +265,39 @@ cannot show a trend with size. Selection on the exact cache loses the same 0.008
 selection adds 0.000 [$-0.010$, 0.010]. Reading the whole code scores 0.992, a per-layer basis of equal size 0.971, and the window
 alone 0.013. The advantage of the shared basis on 7B ($+0.016$ [0.000, 0.034]) is small and not significant after correction.
 The exact cache is close to the ceiling here.
+
+\subsection{Beyond NIAH on 7B}\label{sec:beyond}
+On 96 fresh prompts of three other RULER task families at 32K, with the dense prefix and nothing changed in the recipe, SSA2
+loses $+0.022$ [$-0.012$, 0.056] against the exact cache (Table~\ref{tab:beyond}). The pre-registered rule asks for an upper bound
+of at most 0.15 over the tasks the exact model solves (score at least 0.5); all three qualify, and the rule is met. The largest
+loss is on common-word extraction, $+0.078$ [$-0.003$, 0.166]: that task aggregates words over the whole context, while selection
+reads 128 blocks per head. Selection on the exact cache loses $+0.002$ [$-0.032$, 0.033], and the code under selection
+$+0.020$ [$-0.012$, 0.055].
+
+\begin{table}[h]
+\centering
+\small
+\caption{Qwen2.5-7B-Instruct-1M, RULER tasks other than NIAH at 32K, dense prefix, two T4s; 32 prompts per task.}\label{tab:beyond}
+\begin{adjustbox}{max width=\linewidth}
+\input{tables/beyond}
+\end{adjustbox}
+\end{table}
+
+\subsection{Calibration text}\label{sec:calib}
+Half of our calibration text is PG-19 with inserted key--value records and questions, which resemble NIAH. A second code, fitted
+in the same run on the same 24 books without the records (equal bytes and tokens), tests whether the result depends on them
+(Qwen2.5-1.5B, 96 fresh NIAH prompts at 32K; Table~\ref{tab:calib}). With the PG-19-only code the loss is $+0.115$
+[0.060, 0.177], and the pre-registered bound of 0.15 is not met. With the code of the paper it is $+0.078$ [0.023, 0.141] on the
+same prompts. The difference between the two codes, $+0.036$ [$-0.021$, 0.094] under selection and $+0.021$ [$-0.013$, 0.052] read
+in full, is not significant, but without the records the 1.5B result has no margin left to the bound.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Qwen2.5-1.5B, RULER NIAH at 32K, 96 prompts: the code of the paper (calibration with inserted records) against a code
+fitted on the same books without them.}\label{tab:calib}
+\input{tables/calib}
+\end{table}
 
 \subsection{A store of $2^{20}$ tokens on one T4}
 \begin{table}[h]
@@ -374,9 +412,10 @@ Attention, is untested. For a $2^{20}$-token store only memory and step time are
 separated. The rule was added after the decoding method was frozen, and it is slow: 39 minutes for a 256K prompt on 7B. Timings
 are PyTorch on T4s, not custom kernels.
 
-\textbf{Evaluation.} NIAH dominates the evaluation. VT is measured on one model, and QA was stopped because the exact 1.5B model
-scored below 0.5. The exact 3B and 7B caches are close to the ceiling of these tasks. The design (budget, code) was chosen on 1.5B
-NIAH with earlier seeds, and the calibration text contains NIAH-like records. Each configuration was run once with one
+\textbf{Evaluation.} NIAH dominates the evaluation of 1.5B and 3B; on 7B we add three other RULER task families at 32K. On 1.5B,
+QA was stopped because the exact model scored below 0.5. The exact 3B and 7B caches are close to the ceiling of these tasks. The design (budget, code) was chosen on 1.5B
+NIAH with earlier seeds, and the calibration text contains NIAH-like records: with a calibration on PG-19 alone the 1.5B loss
+exceeds the bound (Sec.~\ref{sec:calib}). Each configuration was run once with one
 calibration, and the bootstrap covers prompts only. Only the three pre-registered hypotheses are corrected for multiple
 comparisons. From Quest we take only the selection rule, and the per-layer basis is our own analogue of calibrated latents such as SALS, not their
 code.
@@ -388,12 +427,13 @@ implementation keeps the tail in the code and fits the basis on the prefix, and 
 \section{Conclusion}
 A frozen model can keep its far tokens in one quantized code shared by all layers and still answer from it, provided it reads
 only the blocks it selects. On RULER NIAH at 32K, with a dense prefix, the loss against the exact cache stays within the
-pre-registered bound on three Qwen2.5 models. On the two models with two KV heads, the shared basis beats a per-layer one at
+pre-registered bound on three Qwen2.5 models, and on 7B also on three RULER tasks beyond NIAH. On 1.5B the result depends on the
+calibration text: fitted on PG-19 alone, the code exceeds the bound. On the two models with two KV heads, the shared basis beats a per-layer one at
 equal bytes; on 7B the gain is not significant. At 16$\times$, rank-truncated xKV fails, and xKV with 4-bit coefficients stays
 below our code. A $2^{20}$-token store fits on a single 16\,GB T4. With the whole prompt written through the store, the 7B model
 meets the bound at 64K. Without a reference, it scores 0.875 at 128K and 0.56 at 256K on 8 prompts each, and fails at 512K. The
-next steps are a finer prefill rule, Dual Chunk Attention for lengths beyond 256K, a task beyond NIAH, a calibration on PG-19 alone,
-and a model with more KV heads.
+next steps are a finer prefill rule, Dual Chunk Attention for lengths beyond 256K, a calibration text that keeps the bound without
+task-like records, and a model with more KV heads.
 
 \begin{thebibliography}{99}
 \bibitem{shadowkv} H.~Sun, L.-W.~Chang, W.~Bao, et al. ShadowKV: KV cache in shadows for high-throughput long-context LLM inference. arXiv:2410.21465.

@@ -1,0 +1,6030 @@
+{
+ "kernel": "db65-beyond-niah",
+ "gpu": "Tesla T4",
+ "gpus": [
+  "Tesla T4",
+  "Tesla T4"
+ ],
+ "audit_two_gpu": {
+  "exit": 0,
+  "ok": 29,
+  "skip": 0,
+  "last": [
+   "FAILS: none"
+  ]
+ },
+ "boot_sha256": "7beb1f19825c91728030da37428cb0aec1ce9e0118d477009c9a0bed389dcf2d",
+ "ssa2_db_files_sha256": {
+  "__init__.py": "0a407f99014b260f62458843d31120013c7acc7d38545f15332a0574e276c816",
+  "attention.py": "18045c8ef274acb792d8cae24d13bed10f3bae5ec549a146d533a5a411c56124",
+  "banks.py": "cdcc06f45d17516acdd1057d8abb2fb68082ed1713a921df7898b52a2867b516",
+  "code_store.py": "397a13d52c895a16d0227201dd78f3e141dbe4b1af583112c396fbbcdfa4ff1a",
+  "compressor.py": "43035adca9a7f1f80f1187cf299bef922ac7ec183809ce133feb5ac136cabe32",
+  "config.py": "0dad39e2ad79fc859bca4095e53d088d69fa467adba04e4779ff560c3ab39d37",
+  "decode.py": "75d711c7bd8c85736eba168456760a805fd685c0fee15194c8cd24e390ffee33",
+  "latent_store.py": "e547bf6c9b5657587275d3012c4e06ee6123ff7e37e24c86beb13802b229f762",
+  "latent_train.py": "fe9dd8589ebda041f7c204f6f7bc2f974bdcba8f2d791debcfb0e3165dbf906a",
+  "mixed_text.py": "b1cae40d789baaf7441a19ffa1d7bc9d265142046495df81c5756084f32277aa",
+  "per_query.py": "9fc94b69df2dd3fd087c355a5031140d8e014f32f4ddbf3f9c12ca1506dd16f6",
+  "probe.py": "c415bededbf976473c1ed2cb20ff1eabc84404debbd55999c8ef2e8055e2c014",
+  "qwen_patch.py": "850f6497c4785ee6600d28279023fc80b8707fb104a6acc34e26fc12584ffd5a",
+  "real_store.py": "0b302450a0ffd9e5b30566c96fd8b7407295cc9cfebb66fbcc96b0ba08d18787",
+  "routers.py": "292a306eca196d3050bd58fef2d02e711349002e1221f13a9dc310e6723d7091",
+  "select_diag.py": "5807ca81e700906be674bb5ef24af40b72b5c49ac78eee9909edfa676f065f62",
+  "transform_code.py": "90ad57ea9230eafe04434b257c0ac74f9a623e2e6a30ff5085e2c0c8ca0557b1",
+  "triton_support.py": "658150fd2717a04e794b52731d261e3d66ada8c69bb8c7f6c9c7d38dff2bc4ae",
+  "xkv_code.py": "e0e7b5793b2bff105eed56be034019d36ef728e8519a8468f5ad6f49bf5e357e",
+  "yarn.py": "1336a3fc219cb1572f037a335346130dea59b1161d7429d59771fc920bbc40d3"
+ },
+ "ruler_lfs": {
+  "scripts/data/synthetic/json/english_words.json": "affcd6d45fdf3cc843d585c99c97ad615094e760e6c4756b654bab6c73bc2eca"
+ },
+ "haystack": {
+  "words": 130000,
+  "sha256": "49eaed37cfa13ab4326cbe645d90b0a56dac2c587a6d5472c1c8b203b02ba77e",
+  "of_file": "8d31e1b660e0f2180bcca6d238e18f77921df9d158611582b860da1762b6d3dd"
+ },
+ "squad_sha256": "80a5225e94905956a6446d296ca1093975c4d3b3260f1d6c8f68bc2ab77182d8",
+ "ruler": {
+  "commit": "db43f92ff634bbce1c33d1fb15858aec4bba509a",
+  "essays_sha256": "fcf6ec836f1b41d8d417a1452902b383bfdc342fccda5f9ffa93400819dd355f",
+  "essays_chars": 750354
+ },
+ "device_map": {
+  "model.embed_tokens": "0",
+  "lm_head": "0",
+  "model.norm": "1",
+  "model.rotary_emb": "1",
+  "model.layers.0": "0",
+  "model.layers.1": "0",
+  "model.layers.2": "0",
+  "model.layers.3": "0",
+  "model.layers.4": "1",
+  "model.layers.5": "1",
+  "model.layers.6": "1",
+  "model.layers.7": "1",
+  "model.layers.8": "1",
+  "model.layers.9": "1",
+  "model.layers.10": "1",
+  "model.layers.11": "1",
+  "model.layers.12": "1",
+  "model.layers.13": "1",
+  "model.layers.14": "1",
+  "model.layers.15": "1",
+  "model.layers.16": "1",
+  "model.layers.17": "1",
+  "model.layers.18": "1",
+  "model.layers.19": "1",
+  "model.layers.20": "1",
+  "model.layers.21": "1",
+  "model.layers.22": "1",
+  "model.layers.23": "1",
+  "model.layers.24": "1",
+  "model.layers.25": "1",
+  "model.layers.26": "1",
+  "model.layers.27": "1"
+ },
+ "mem_rehearsal": [
+  5085573120,
+  13521600000
+ ],
+ "dtype": "torch.float16",
+ "checks": {
+  "fit_val_overlap": 0,
+  "layer_loss_fullrank": 7.205571846961476e-12,
+  "hf_gen_top2_margin": [
+   2.1130943298339844,
+   0.28273773193359375,
+   3.09375,
+   1.5476188659667969,
+   1.0565471649169922,
+   0.0,
+   0.5379467010498047,
+   0.625
+  ],
+  "ingest_tail_vs_hf": {
+   "kl": 1.0929714335361496e-05,
+   "tokens_equal": 5,
+   "tokens": 8
+  },
+  "ingest_tail_tokens": {
+   "hf": [
+    315,
+    458,
+    3359,
+    624,
+    785,
+    1899,
+    11465,
+    323
+   ],
+   "store": [
+    315,
+    458,
+    3359,
+    624,
+    785,
+    3729,
+    315,
+    279
+   ]
+  },
+  "keep_exact_both_equals_exact_kl": 0.0,
+  "full_path_vs_hf_kl": 5.686454187525669e-06,
+  "selection_paths": {
+   "exact": {
+    "two_equals_flat_kl": 0.0,
+    "all_blocks_kl": 0.0,
+    "rot_vs_pre_max_logit_diff": 2.93359375
+   },
+   "latent": {
+    "two_equals_flat_kl": 0.0,
+    "all_blocks_kl": 0.0,
+    "rot_vs_pre_max_logit_diff": 3.0234375
+   }
+  },
+  "rot_summary_rel_err": 0.0002117792028002441,
+  "code_paths": {
+   "all16 cache hits": [
+    84167,
+    101160
+   ],
+   "all16": {
+    "cache_kl": 1.3688753824681044e-05,
+    "recon_kl": 9.100360330194235e-06
+   }
+  },
+  "full_paths": {
+   "all16-s8-slow sec": 12.346519470214844,
+   "all16-s8 sec": 14.55479097366333,
+   "all16-s8-shift sec": 14.010548114776611,
+   "all16-fill sec": 9.086214780807495,
+   "exact-slow sec": 10.037184953689575,
+   "exact sec": 8.648590803146362,
+   "all16-s8 vs all16-s8-slow": {
+    "kl": 0.00011734555300790817,
+    "tokens_equal": 8
+   },
+   "all16-s8-shift vs all16-s8": {
+    "kl": 0.0,
+    "tokens_equal": 8
+   },
+   "all16-fill vs all16-s8-slow": {
+    "kl": 4.996790084987879e-05,
+    "tokens_equal": 8
+   },
+   "exact vs exact-slow": {
+    "kl": 5.764079105574638e-06,
+    "tokens_equal": 8
+   }
+  },
+  "real_forward_is_store": true,
+  "files_match_repo": {
+   "latent_store.py": true,
+   "real_store.py": true,
+   "latent_train.py": true,
+   "mixed_text.py": true,
+   "transform_code.py": true,
+   "code_store.py": true
+  },
+  "prompts": 96,
+  "prompts_overlap_old_seeds": 0
+ },
+ "config": {
+  "bench_lengths": [
+   32768,
+   1048576
+  ],
+  "base_len": 32768,
+  "warmup": 3,
+  "steps": 16,
+  "repeats": 2,
+  "tail": 256,
+  "prefill_chunk": 2048,
+  "check_len": 4096,
+  "gen_check": 8,
+  "cand": 64
+ },
+ "codes": {
+  "all16": {
+   "layout": "all",
+   "bytes": 3584.0,
+   "dirs": {
+    "k": 5982,
+    "v": 7207
+   }
+  }
+ },
+ "eps2": {
+  "raw": [
+   1.0,
+   0.3895007408160779,
+   0.13494118786145376,
+   0.04625458849247829,
+   0.01625770224529021,
+   0.006080455924926826,
+   0.0025758316004354507,
+   0.0011894705727768877,
+   0.0005238089603345123
+  ],
+  "layer": [
+   1.0,
+   0.3899409117624839,
+   0.1339629850393106,
+   0.04510631137306031,
+   0.01544083182041281,
+   0.005455308124567327,
+   0.0020648667897681513,
+   0.0008267270289933143,
+   0.00034197921640155316
+  ],
+  "all": [
+   1.0,
+   0.37464664556209604,
+   0.1255807968814402,
+   0.04098681975785507,
+   0.013452578739933269,
+   0.004406879018654077,
+   0.0015072457773803566,
+   0.0006148151457128049,
+   0.0002879464635955352
+  ]
+ },
+ "steps": {
+  "raw": {
+   "1": 1.6,
+   "2": 1.0,
+   "3": 0.625,
+   "4": 0.375,
+   "5": 0.21875,
+   "6": 0.125,
+   "7": 0.09375,
+   "8": 0.0625
+  },
+  "layer": {
+   "1": 1.6,
+   "2": 1.0,
+   "3": 0.625,
+   "4": 0.375,
+   "5": 0.21875,
+   "6": 0.125,
+   "7": 0.078125,
+   "8": 0.046875
+  },
+  "all": {
+   "1": 1.6,
+   "2": 1.0,
+   "3": 0.625,
+   "4": 0.375,
+   "5": 0.1875,
+   "6": 0.109375,
+   "7": 0.0625,
+   "8": 0.046875
+  }
+ },
+ "layer_loss": {
+  "lat8": {
+   "books": 0.010917313911704696,
+   "mixed": 0.0138173878640373
+  },
+  "lat4": {
+   "books": 0.005295713544910541,
+   "mixed": 0.006703070973344438
+  },
+  "all16": {
+   "books": 0.0034071851571622703,
+   "mixed": 0.004577453333955158
+  }
+ },
+ "fit": {
+  "T": 8192,
+  "n_plain": 12,
+  "n_mixed": 12,
+  "n_val": 2,
+  "seed": 55,
+  "n_q": 128,
+  "q_lo": 1024,
+  "max_dist": 32768,
+  "tokens": 196608,
+  "source": "pg19-test@c5e39bf",
+  "mixed": {
+   "records": 367,
+   "questions": 162,
+   "record_tokens": 13359
+  },
+  "sec": 2639.9900624752045
+ },
+ "mem_after_fit": [
+  13108498432,
+  13521600000
+ ],
+ "arms": {
+  "exact-all": "store exact, select all, summary rot, 32 blocks, dense prefix",
+  "exact-ssa": "store exact, select ssa, summary rot, 128 blocks, dense prefix",
+  "ssa2": "store all16-s8, select ssa, summary rot, 128 blocks, dense prefix",
+  "all16-all": "store all16-recon, select all, summary rot, 32 blocks, dense prefix"
+ },
+ "samples": [
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 0,
+   "refs": [
+    "COGRE",
+    "CUWCU",
+    "KFKKO",
+    "UDZGJ",
+    "XINAS"
+   ],
+   "sha256_input": "10101c3776d09c69cdb2f04a44d175f2ab7c41e4f41782828b18aa4617a9ac41",
+   "n_tokens": 32743,
+   "prefix_tokens": 32487,
+   "prefill_sec": 70.83203458786011,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "COGRE CUWCU KFKKO UDZGJ XINAS",
+    "sec": 8.719985961914062,
+    "steps": 16,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "COGRE CUWCU KFKKO UDZGJ XINAS",
+    "sec": 4.328269720077515,
+    "steps": 16,
+    "hits": [
+     266223,
+     358344
+    ]
+   },
+   "ssa2": {
+    "score": 0.8,
+    "pred": "COGRE CUWCU KFKKO XINAS",
+    "sec": 11.303688526153564,
+    "steps": 12,
+    "hits": [
+     190052,
+     265137
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "COGRE CUWCU KFKKO XINAS UDZGJ",
+    "sec": 8.901389598846436,
+    "steps": 16,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 1,
+   "refs": [
+    "QZPAT",
+    "VHJMQ",
+    "MMJUB",
+    "MQQAC",
+    "HZOZS"
+   ],
+   "sha256_input": "fdea8f756dfa719b387a6cc1c4c6dd2e3969003f2ee18050d75a113f869a485c",
+   "n_tokens": 32744,
+   "prefix_tokens": 32488,
+   "prefill_sec": 70.73476147651672,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "QZPAT VHJMQ MMJUB MQQAC HZOZS",
+    "sec": 8.999905824661255,
+    "steps": 17,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "QZPAT VHJMQ MMJUB MQQAC HZOZS",
+    "sec": 4.560525417327881,
+    "steps": 17,
+    "hits": [
+     273551,
+     363106
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "QZPAT VHJMQ MMJUB MQQAC HZOZS",
+    "sec": 12.634259223937988,
+    "steps": 17,
+    "hits": [
+     273596,
+     362606
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "QZPAT VHJMQ MMJUB MQQAC HZOZS",
+    "sec": 9.236538410186768,
+    "steps": 17,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 2,
+   "refs": [
+    "LSNVQ",
+    "KMVGI",
+    "UEJYB",
+    "VCXBD",
+    "LUUAA"
+   ],
+   "sha256_input": "ae325f82ffbd59c981dac854c10f2ca30ab95798273e4062bbbed495151a4967",
+   "n_tokens": 32747,
+   "prefix_tokens": 32491,
+   "prefill_sec": 71.20799612998962,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "LSNVQ KMVGI UEJYB VCXBD LUUAA",
+    "sec": 9.370349168777466,
+    "steps": 18,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "LSNVQ KMVGI UEJYB VCXBD LUUAA",
+    "sec": 4.645167827606201,
+    "steps": 18,
+    "hits": [
+     294152,
+     387225
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "LSNVQ KMVGI UEJYB VCXBD LUUAA",
+    "sec": 12.980199337005615,
+    "steps": 18,
+    "hits": [
+     293019,
+     385616
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "LSNVQ KMVGI UEJYB VCXBD LUUAA",
+    "sec": 9.665562868118286,
+    "steps": 18,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 3,
+   "refs": [
+    "CTMVC",
+    "WDBHI",
+    "CVZQM",
+    "KHMNT",
+    "JJVSC"
+   ],
+   "sha256_input": "8c9b483c3e865e55eb4dffb116561dee0b04727bdda227ee99b2d82d88463928",
+   "n_tokens": 32743,
+   "prefix_tokens": 32487,
+   "prefill_sec": 71.18442845344543,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "CTMVC WDBHI CVZQM KHMNT JJVSC",
+    "sec": 8.635873079299927,
+    "steps": 16,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "CTMVC WDBHI CVZQM KHMNT JJVSC",
+    "sec": 4.286614179611206,
+    "steps": 16,
+    "hits": [
+     254393,
+     338932
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "CTMVC WDBHI CVZQM JJVSC KHMNT",
+    "sec": 12.371839046478271,
+    "steps": 16,
+    "hits": [
+     251341,
+     338184
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "CTMVC WDBHI CVZQM JJVSC KHMNT",
+    "sec": 8.912877082824707,
+    "steps": 16,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 4,
+   "refs": [
+    "JAHIU",
+    "BCTGW",
+    "QWVVE",
+    "WZDVB",
+    "PPTUS"
+   ],
+   "sha256_input": "2352fc780a9938e4bf4ef2dcd962b750d47db2d79e7abe70aa387be9d8dea576",
+   "n_tokens": 32744,
+   "prefix_tokens": 32488,
+   "prefill_sec": 70.92926979064941,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "JAHIU BCTGW QWVVE WZDVB PPTUS",
+    "sec": 9.335686445236206,
+    "steps": 18,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "JAHIU PPTUS QWVVE BCTGW WZDVB",
+    "sec": 4.722869634628296,
+    "steps": 18,
+    "hits": [
+     300896,
+     404146
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "JAHIU BCTGW QWVVE WZDVB PPTUS",
+    "sec": 13.328250885009766,
+    "steps": 18,
+    "hits": [
+     298466,
+     398036
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "JAHIU BCTGW QWVVE WZDVB PPTUS",
+    "sec": 9.633899211883545,
+    "steps": 18,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 5,
+   "refs": [
+    "WESEL",
+    "KTCQC",
+    "QZZHT",
+    "CWZCY",
+    "QKWEZ"
+   ],
+   "sha256_input": "6196250ab6fa97970eedbd6527168205a691863c17e6426f470c1c991ccc9a81",
+   "n_tokens": 32745,
+   "prefix_tokens": 32489,
+   "prefill_sec": 71.24172782897949,
+   "exact-all": {
+    "score": 0.8,
+    "pred": "WESEL QZZHT CWZCY QKWEZ",
+    "sec": 7.55509352684021,
+    "steps": 13,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.8,
+    "pred": "WESEL QZZHT CWZCY QKWEZ",
+    "sec": 3.7837841510772705,
+    "steps": 13,
+    "hits": [
+     194558,
+     267688
+    ]
+   },
+   "ssa2": {
+    "score": 0.8,
+    "pred": "WESEL QZZHT CWZCY QKWEZ",
+    "sec": 11.3209810256958,
+    "steps": 13,
+    "hits": [
+     194231,
+     268257
+    ]
+   },
+   "all16-all": {
+    "score": 0.8,
+    "pred": "WESEL QZZHT CWZCY QKWEZ",
+    "sec": 7.782459735870361,
+    "steps": 13,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 6,
+   "refs": [
+    "YVTMO",
+    "GFMPB",
+    "LKXHT",
+    "WXQZZ",
+    "CHTPJ"
+   ],
+   "sha256_input": "5600ed738eb9ddbe8399d3453638673da6a468a06712400d4029c02d3895d441",
+   "n_tokens": 32751,
+   "prefix_tokens": 32495,
+   "prefill_sec": 71.60618543624878,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "YVTMO GFMPB LKXHT WXQZZ CHTPJ",
+    "sec": 8.994101285934448,
+    "steps": 17,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "YVTMO GFMPB LKXHT WXQZZ CHTPJ",
+    "sec": 4.486499547958374,
+    "steps": 17,
+    "hits": [
+     281653,
+     378703
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "YVTMO GFMPB LKXHT WXQZZ CHTPJ",
+    "sec": 12.89988112449646,
+    "steps": 17,
+    "hits": [
+     278512,
+     374943
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "YVTMO GFMPB LKXHT WXQZZ CHTPJ",
+    "sec": 9.242177724838257,
+    "steps": 17,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 7,
+   "refs": [
+    "WANLU",
+    "DMZSH",
+    "CQSRT",
+    "DGNHB",
+    "XORUR"
+   ],
+   "sha256_input": "f0ad775feb640fdb61d310a5fbacff1bfbcda91a38a5f043d48a51bd1aa1e431",
+   "n_tokens": 32740,
+   "prefix_tokens": 32484,
+   "prefill_sec": 71.36826229095459,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "WANLU DMZSH CQSRT DGNHB XORUR",
+    "sec": 7.864608287811279,
+    "steps": 14,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "WANLU DMZSH CQSRT DGNHB XORUR",
+    "sec": 3.90622615814209,
+    "steps": 14,
+    "hits": [
+     215141,
+     292445
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "WANLU DMZSH CQSRT DGNHB XORUR",
+    "sec": 11.577820301055908,
+    "steps": 14,
+    "hits": [
+     214189,
+     292156
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "WANLU DMZSH CQSRT DGNHB XORUR",
+    "sec": 8.097711086273193,
+    "steps": 14,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 8,
+   "refs": [
+    "XRYZJ",
+    "TQNYE",
+    "EGCYD",
+    "OBYNR",
+    "NFCIW"
+   ],
+   "sha256_input": "e36021f08a4f7481bd2e9324c7b653a42c3f1022cca66959bb57e00e8f87e93b",
+   "n_tokens": 32753,
+   "prefix_tokens": 32497,
+   "prefill_sec": 71.64467191696167,
+   "exact-all": {
+    "score": 0.8,
+    "pred": "XRYZJ NFCIW OBYNR EGCYD OBYNR",
+    "sec": 8.98681092262268,
+    "steps": 17,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.8,
+    "pred": "XRYZJ NFCIW OBYNR EGCYD OBYNR",
+    "sec": 4.432612419128418,
+    "steps": 17,
+    "hits": [
+     276131,
+     364076
+    ]
+   },
+   "ssa2": {
+    "score": 0.8,
+    "pred": "XRYZJ NFCIW OBYNR EGCYD NOQ",
+    "sec": 12.202660083770752,
+    "steps": 16,
+    "hits": [
+     260273,
+     344988
+    ]
+   },
+   "all16-all": {
+    "score": 0.8,
+    "pred": "XRYZJ NFCIW OBYNR EGCYD NOQ",
+    "sec": 8.867907524108887,
+    "steps": 16,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 9,
+   "refs": [
+    "CCBHK",
+    "QPQUK",
+    "FGCFB",
+    "KPTFT",
+    "VFWOT"
+   ],
+   "sha256_input": "90460df821f2f60f4f9161baf8d5c8d7ae25a9fd7ce37f1e1524b68f46927924",
+   "n_tokens": 32745,
+   "prefix_tokens": 32489,
+   "prefill_sec": 71.49005055427551,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "CCBHK QPQUK FGCFB KPTFT VFWOT",
+    "sec": 8.983640909194946,
+    "steps": 17,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "CCBHK QPQUK FGCFB KPTFT VFWOT",
+    "sec": 4.516974687576294,
+    "steps": 17,
+    "hits": [
+     269506,
+     362700
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "CCBHK QPQUK FGCFB KPTFT VFWOT",
+    "sec": 12.717264175415039,
+    "steps": 17,
+    "hits": [
+     267974,
+     360505
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "CCBHK QPQUK FGCFB KPTFT VFWOT",
+    "sec": 9.243112087249756,
+    "steps": 17,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 10,
+   "refs": [
+    "JIRUI",
+    "GNWRZ",
+    "FGBKL",
+    "OOSZC",
+    "WLUKG"
+   ],
+   "sha256_input": "da44572f3dcd096556209a0dae0922fa97388e56332087c825e7f8ee1655f411",
+   "n_tokens": 32745,
+   "prefix_tokens": 32489,
+   "prefill_sec": 71.51416349411011,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "JIRUI GNWRZ FGBKL OOSZC WLUKG",
+    "sec": 8.996833801269531,
+    "steps": 17,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "JIRUI GNWRZ FGBKL OOSZC WLUKG",
+    "sec": 4.502394914627075,
+    "steps": 17,
+    "hits": [
+     269862,
+     362632
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "JIRUI GNWRZ FGBKL OOSZC WLUKG",
+    "sec": 12.665778398513794,
+    "steps": 17,
+    "hits": [
+     269020,
+     360368
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "JIRUI GNWRZ FGBKL OOSZC WLUKG",
+    "sec": 9.24695086479187,
+    "steps": 17,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 11,
+   "refs": [
+    "YWFHH",
+    "UPMKN",
+    "XHXXM",
+    "WRMCR",
+    "WFTBM"
+   ],
+   "sha256_input": "181b5d76035be45d0aa125f2094373d6fad7f5a930d4e770ca94ab3ea89fa265",
+   "n_tokens": 32745,
+   "prefix_tokens": 32489,
+   "prefill_sec": 71.47623562812805,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "YWFHH UPMKN XHXXM WRMCR WFTBM",
+    "sec": 8.982380151748657,
+    "steps": 17,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "YWFHH UPMKN XHXXM WRMCR WFTBM",
+    "sec": 4.496213674545288,
+    "steps": 17,
+    "hits": [
+     270159,
+     363081
+    ]
+   },
+   "ssa2": {
+    "score": 0.6,
+    "pred": "YWFHH WRMCR WFTBM",
+    "sec": 10.229702472686768,
+    "steps": 10,
+    "hits": [
+     142450,
+     204416
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "YWFHH UPMKN XHXXM WRMCR WFTBM",
+    "sec": 9.230441331863403,
+    "steps": 17,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 12,
+   "refs": [
+    "VGDDM",
+    "MHPTW",
+    "BILZS",
+    "NOGDM",
+    "VBZAC"
+   ],
+   "sha256_input": "ff66b7d09c83aa4a3465e3beb1dfb1d85eda66a0b1300dda76796a4b966beeff",
+   "n_tokens": 32745,
+   "prefix_tokens": 32489,
+   "prefill_sec": 71.40392899513245,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "VGDDM MHPTW BILZS NOGDM VBZAC",
+    "sec": 9.003788709640503,
+    "steps": 17,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "VGDDM MHPTW BILZS NOGDM VBZAC",
+    "sec": 4.491579294204712,
+    "steps": 17,
+    "hits": [
+     276037,
+     369271
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "VGDDM MHPTW NOGDM VBZAC BILZS",
+    "sec": 12.787379503250122,
+    "steps": 17,
+    "hits": [
+     273957,
+     367337
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "VGDDM MHPTW NOGDM VBZAC BILZS",
+    "sec": 9.2395179271698,
+    "steps": 17,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 13,
+   "refs": [
+    "KDWST",
+    "WLGAQ",
+    "UJWIR",
+    "UFYIT",
+    "LOLEW"
+   ],
+   "sha256_input": "b1f7891bc15757def71f495427ce36b6480a0afc40bac3233ccdf02a152d1f37",
+   "n_tokens": 32745,
+   "prefix_tokens": 32489,
+   "prefill_sec": 71.37405347824097,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "KDWST WLGAQ UJWIR UFYIT LOLEW",
+    "sec": 8.985580921173096,
+    "steps": 17,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "KDWST WLGAQ UJWIR UFYIT LOLEW",
+    "sec": 4.476167678833008,
+    "steps": 17,
+    "hits": [
+     272089,
+     356928
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "KDWST WLGAQ UJWIR UFYIT LOLEW",
+    "sec": 12.406116962432861,
+    "steps": 17,
+    "hits": [
+     271523,
+     356874
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "KDWST WLGAQ UJWIR UFYIT LOLEW",
+    "sec": 9.242563247680664,
+    "steps": 17,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 14,
+   "refs": [
+    "MXUQA",
+    "TEZAR",
+    "WRSXU",
+    "KHFQP",
+    "SRYZF"
+   ],
+   "sha256_input": "e8c1cd4b55e826f513aaca78add846ced7594522d479a0eb67ce399957a50fd9",
+   "n_tokens": 32742,
+   "prefix_tokens": 32486,
+   "prefill_sec": 71.54273772239685,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "MXUQA TEZAR WRSXU KHFQP SRYZF",
+    "sec": 8.981151342391968,
+    "steps": 17,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "MXUQA TEZAR WRSXU KHFQP SRYZF",
+    "sec": 4.556673049926758,
+    "steps": 17,
+    "hits": [
+     269410,
+     359238
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "MXUQA WRSXU TEZAR KHFQP SRYZF",
+    "sec": 12.69580864906311,
+    "steps": 17,
+    "hits": [
+     268460,
+     359521
+    ]
+   },
+   "all16-all": {
+    "score": 0.6,
+    "pred": "MXUQA WRSXU SRYZF",
+    "sec": 7.043430805206299,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 15,
+   "refs": [
+    "SMEZL",
+    "HESDJ",
+    "YNZSA",
+    "PFQXN",
+    "EUIAK"
+   ],
+   "sha256_input": "bfb7d3b2807b2c2e58fe0d821dcea87894199021a466b0bc712ce4ce2b94a253",
+   "n_tokens": 32745,
+   "prefix_tokens": 32489,
+   "prefill_sec": 71.6156873703003,
+   "exact-all": {
+    "score": 0.8,
+    "pred": "SMEZL HESDJ PFQXN EUIAK",
+    "sec": 7.908039808273315,
+    "steps": 14,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "SMEZL HESDJ PFQXN EUIAK YNZSA",
+    "sec": 4.549716472625732,
+    "steps": 17,
+    "hits": [
+     274185,
+     364125
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "SMEZL HESDJ PFQXN EUIAK YNZSA",
+    "sec": 12.532418727874756,
+    "steps": 17,
+    "hits": [
+     271330,
+     359680
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "SMEZL HESDJ PFQXN EUIAK YNZSA",
+    "sec": 9.242180109024048,
+    "steps": 17,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 16,
+   "refs": [
+    "VPJDP",
+    "GIXSP",
+    "TSOGO",
+    "VNRBE",
+    "NOVME"
+   ],
+   "sha256_input": "f8189671e2769e66fed3055e3d7be39d955e7b56f5812498dd4295c749a7fb1b",
+   "n_tokens": 32743,
+   "prefix_tokens": 32487,
+   "prefill_sec": 71.42618012428284,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "VPJDP GIXSP TSOGO VNRBE NOVME",
+    "sec": 8.637862920761108,
+    "steps": 16,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "VPJDP GIXSP TSOGO VNRBE NOVME",
+    "sec": 4.311714172363281,
+    "steps": 16,
+    "hits": [
+     243530,
+     327315
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "VPJDP GIXSP TSOGO VNRBE NOVME",
+    "sec": 12.028079986572266,
+    "steps": 16,
+    "hits": [
+     241491,
+     323201
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "VPJDP GIXSP TSOGO VNRBE NOVME",
+    "sec": 8.866495370864868,
+    "steps": 16,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 17,
+   "refs": [
+    "IFHNL",
+    "IYDLB",
+    "PISGT",
+    "AGWNB",
+    "BGZDM"
+   ],
+   "sha256_input": "6532945276c87ce277b3cab03f94b1d77e15cae1c7550238fd1aa568a8d24c1f",
+   "n_tokens": 32745,
+   "prefix_tokens": 32489,
+   "prefill_sec": 71.38647794723511,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "IFHNL IYDLB PISGT AGWNB BGZDM",
+    "sec": 8.999769926071167,
+    "steps": 17,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "IFHNL IYDLB PISGT AGWNB BGZDM",
+    "sec": 4.462496519088745,
+    "steps": 17,
+    "hits": [
+     278781,
+     373781
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "IFHNL IYDLB PISGT AGWNB BGZDM",
+    "sec": 12.795126914978027,
+    "steps": 17,
+    "hits": [
+     277597,
+     370761
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "IFHNL IYDLB PISGT AGWNB BGZDM",
+    "sec": 9.266159296035767,
+    "steps": 17,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 18,
+   "refs": [
+    "SVUST",
+    "RZMCI",
+    "FCLSN",
+    "RQQUN",
+    "WFNWW"
+   ],
+   "sha256_input": "1ba8ed8b3de84f7350867250eb2daa373edcedc474aedbb941e4be14961d496d",
+   "n_tokens": 32743,
+   "prefix_tokens": 32487,
+   "prefill_sec": 71.43284630775452,
+   "exact-all": {
+    "score": 0.4,
+    "pred": "SVUST WFNWW",
+    "sec": 5.000147104263306,
+    "steps": 6,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.4,
+    "pred": "SVUST WFNWW",
+    "sec": 2.461743116378784,
+    "steps": 6,
+    "hits": [
+     71404,
+     115018
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "SVUST WFNWW RQQUN FCLSN RZMCI",
+    "sec": 12.443445682525635,
+    "steps": 16,
+    "hits": [
+     251238,
+     342334
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "SVUST WFNWW RQQUN FCLSN RZMCI",
+    "sec": 8.837854146957397,
+    "steps": 16,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 19,
+   "refs": [
+    "EASBR",
+    "ZXIRU",
+    "QGAMS",
+    "VAESF",
+    "NUXBM"
+   ],
+   "sha256_input": "6c5fec3b66c3289654f4bdf71e8bbd7b32b80e5f460dee7512a087595753e741",
+   "n_tokens": 32746,
+   "prefix_tokens": 32490,
+   "prefill_sec": 71.55980229377747,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "EASBR ZXIRU QGAMS VAESF NUXBM",
+    "sec": 8.617725133895874,
+    "steps": 16,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.8,
+    "pred": "EASBR ZXIRU QGAMS VAESF NAMB",
+    "sec": 4.122187852859497,
+    "steps": 15,
+    "hits": [
+     241383,
+     327753
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "EASBR ZXIRU VAESF NUXBM QGAMS",
+    "sec": 12.495857000350952,
+    "steps": 16,
+    "hits": [
+     258131,
+     348287
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "EASBR ZXIRU NUXBM VAESF QGAMS",
+    "sec": 8.844618558883667,
+    "steps": 16,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 20,
+   "refs": [
+    "SMEHL",
+    "IABPW",
+    "BDAXK",
+    "BQKJF",
+    "SONFD"
+   ],
+   "sha256_input": "3b655a9a7f9330a5c432b08b32aa709a717ab56d17f22f39eadfa15c851bb760",
+   "n_tokens": 32744,
+   "prefix_tokens": 32488,
+   "prefill_sec": 71.18316674232483,
+   "exact-all": {
+    "score": 0.6,
+    "pred": "SMEHL BDAXK SONFD",
+    "sec": 5.698683261871338,
+    "steps": 8,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.8,
+    "pred": "SMEHL BDAXK BQKJF SONFD",
+    "sec": 3.6958651542663574,
+    "steps": 13,
+    "hits": [
+     197328,
+     268807
+    ]
+   },
+   "ssa2": {
+    "score": 0.8,
+    "pred": "SMEHL BDAXK BQKJF SONFD",
+    "sec": 11.06658411026001,
+    "steps": 13,
+    "hits": [
+     196026,
+     267500
+    ]
+   },
+   "all16-all": {
+    "score": 0.8,
+    "pred": "SMEHL BDAXK SONFD BQKJF",
+    "sec": 7.721495866775513,
+    "steps": 13,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 21,
+   "refs": [
+    "JQYMT",
+    "OZROO",
+    "BUCZA",
+    "YZBWA",
+    "QVLOO"
+   ],
+   "sha256_input": "5936f93987852752eea4725c89a17a8024198de44ff5238e2fa5ef07fbb0e618",
+   "n_tokens": 32745,
+   "prefix_tokens": 32489,
+   "prefill_sec": 71.46496677398682,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "JQYMT OZROO BUCZA YZBWA QVLOO",
+    "sec": 10.065436601638794,
+    "steps": 20,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "JQYMT OZROO YZBWA QVLOO BUCZA",
+    "sec": 5.069113254547119,
+    "steps": 20,
+    "hits": [
+     326788,
+     427931
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "JQYMT OZROO BUCZA YZBWA QVLOO",
+    "sec": 13.53826117515564,
+    "steps": 20,
+    "hits": [
+     325876,
+     427500
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "JQYMT OZROO BUCZA YZBWA QVLOO",
+    "sec": 10.340818405151367,
+    "steps": 20,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 22,
+   "refs": [
+    "GEBWP",
+    "QUETT",
+    "IPCDK",
+    "HAJYM",
+    "YNEEN"
+   ],
+   "sha256_input": "9558b5c52c7f9a6fa2be8c08e9b618d811e279b03a94e26459f0beaa1eaf5bef",
+   "n_tokens": 32741,
+   "prefix_tokens": 32485,
+   "prefill_sec": 71.42838382720947,
+   "exact-all": {
+    "score": 0.6,
+    "pred": "GEBWP IPCDK YNEEN",
+    "sec": 6.089047908782959,
+    "steps": 9,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "GEBWP IPCDK YNEEN HAJYM QUETT",
+    "sec": 4.097587823867798,
+    "steps": 15,
+    "hits": [
+     241651,
+     331313
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "GEBWP IPCDK YNEEN HAJYM QUETT",
+    "sec": 12.335064888000488,
+    "steps": 15,
+    "hits": [
+     240972,
+     331320
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "GEBWP IPCDK YNEEN HAJYM QUETT",
+    "sec": 8.510244607925415,
+    "steps": 15,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 23,
+   "refs": [
+    "RVIDE",
+    "CHSAS",
+    "ROYVH",
+    "YKQPG",
+    "LUZMB"
+   ],
+   "sha256_input": "9404c48634f961d7b2e3df56ef73f66f3db7768cd1fb471f62ff001de894d280",
+   "n_tokens": 32751,
+   "prefix_tokens": 32495,
+   "prefill_sec": 71.61870312690735,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "RVIDE CHSAS ROYVH YKQPG LUZMB",
+    "sec": 9.359107732772827,
+    "steps": 18,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "RVIDE CHSAS ROYVH YKQPG LUZMB",
+    "sec": 4.651352643966675,
+    "steps": 18,
+    "hits": [
+     296991,
+     393252
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "RVIDE CHSAS LUZMB YKQPG ROYVH",
+    "sec": 12.972446203231812,
+    "steps": 18,
+    "hits": [
+     296846,
+     391466
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "RVIDE CHSAS LUZMB YKQPG ROYVH",
+    "sec": 9.617680072784424,
+    "steps": 18,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 24,
+   "refs": [
+    "SPCFY",
+    "XDUKX",
+    "UVMQU",
+    "AAKAY",
+    "QGRNS"
+   ],
+   "sha256_input": "580b1fd5827951992fa602638fafec5434b36b070b23866a698cd02d642a9948",
+   "n_tokens": 32745,
+   "prefix_tokens": 32489,
+   "prefill_sec": 71.30281591415405,
+   "exact-all": {
+    "score": 0.6,
+    "pred": "UVMQU AAKAY QGRNS",
+    "sec": 6.456813097000122,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.8,
+    "pred": "SPCFY UVMQU AAKAY QGRNS",
+    "sec": 3.7391228675842285,
+    "steps": 13,
+    "hits": [
+     199731,
+     272280
+    ]
+   },
+   "ssa2": {
+    "score": 0.8,
+    "pred": "SPCFY UVMQU AAKAY QGRNS",
+    "sec": 11.142400741577148,
+    "steps": 13,
+    "hits": [
+     199048,
+     271873
+    ]
+   },
+   "all16-all": {
+    "score": 0.8,
+    "pred": "SPCFY UVMQU AAKAY QGRNS",
+    "sec": 7.755781650543213,
+    "steps": 13,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 25,
+   "refs": [
+    "HDPUV",
+    "KEZOY",
+    "ZOTKB",
+    "NQIFE",
+    "MILAG"
+   ],
+   "sha256_input": "45b8a181613ad68cb9f55311dba46d4559a585de58c048276a55c4835086e36a",
+   "n_tokens": 32742,
+   "prefix_tokens": 32486,
+   "prefill_sec": 71.45549297332764,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "HDPUV KEZOY ZOTKB NQIFE MILAG",
+    "sec": 8.259068250656128,
+    "steps": 15,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "HDPUV KEZOY ZOTKB NQIFE MILAG",
+    "sec": 4.161012887954712,
+    "steps": 15,
+    "hits": [
+     241734,
+     330755
+    ]
+   },
+   "ssa2": {
+    "score": 0.8,
+    "pred": "HDPUV MILAG NQIFE TAC ZOTKB",
+    "sec": 11.823456525802612,
+    "steps": 14,
+    "hits": [
+     220195,
+     304086
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "HDPUV KEZOY ZOTKB NQIFE MILAG",
+    "sec": 8.467230796813965,
+    "steps": 15,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 26,
+   "refs": [
+    "XSZMO",
+    "JXEJX",
+    "YNHWG",
+    "GIUZM",
+    "AFDRG"
+   ],
+   "sha256_input": "9385473660f1839c6d3a8008543d377ed23108b0f2e1a3acc0b942640c2fec7e",
+   "n_tokens": 32749,
+   "prefix_tokens": 32493,
+   "prefill_sec": 71.58582472801208,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "XSZMO JXEJX YNHWG GIUZM AFDRG",
+    "sec": 9.705955743789673,
+    "steps": 19,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "XSZMO JXEJX YNHWG GIUZM AFDRG",
+    "sec": 4.7959816455841064,
+    "steps": 19,
+    "hits": [
+     314192,
+     410194
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "XSZMO JXEJX YNHWG AFDRG GIUZM",
+    "sec": 13.274124383926392,
+    "steps": 19,
+    "hits": [
+     313279,
+     411453
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "XSZMO JXEJX YNHWG AFDRG GIUZM",
+    "sec": 9.988008260726929,
+    "steps": 19,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 27,
+   "refs": [
+    "KGGWU",
+    "MIJMW",
+    "ZRNMV",
+    "OWPDP",
+    "MCWVM"
+   ],
+   "sha256_input": "62f30f6fd905eb5ca5edf182572c4dbe4252a7ec1d49cc3877f72816cc440e04",
+   "n_tokens": 32744,
+   "prefix_tokens": 32488,
+   "prefill_sec": 71.15031671524048,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "KGGWU MIJMW ZRNMV OWPDP MCWVM",
+    "sec": 9.326030731201172,
+    "steps": 18,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "KGGWU MIJMW ZRNMV OWPDP MCWVM",
+    "sec": 4.667645454406738,
+    "steps": 18,
+    "hits": [
+     298742,
+     394357
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "KGGWU MCWVM MIJMW OWPDP ZRNMV",
+    "sec": 13.078014850616455,
+    "steps": 18,
+    "hits": [
+     292547,
+     389400
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "KGGWU MCWVM MIJMW OWPDP ZRNMV",
+    "sec": 9.594607830047607,
+    "steps": 18,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 28,
+   "refs": [
+    "MMGQI",
+    "FJFXK",
+    "VGLVO",
+    "YJYDI",
+    "QLJTU"
+   ],
+   "sha256_input": "8988b7f393a19909b0d45d4614aaa201ff0c9f062e4c6fc01ebf3c3afbe188da",
+   "n_tokens": 32750,
+   "prefix_tokens": 32494,
+   "prefill_sec": 71.45336031913757,
+   "exact-all": {
+    "score": 0.6,
+    "pred": "MMGQI YJYDI QLJTU",
+    "sec": 7.557259559631348,
+    "steps": 13,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.2,
+    "pred": "MMGQI",
+    "sec": 2.2897231578826904,
+    "steps": 5,
+    "hits": [
+     56176,
+     91494
+    ]
+   },
+   "ssa2": {
+    "score": 0.2,
+    "pred": "MMGQI",
+    "sec": 8.270360231399536,
+    "steps": 5,
+    "hits": [
+     55972,
+     91169
+    ]
+   },
+   "all16-all": {
+    "score": 0.8,
+    "pred": "MMGQI YJYDI VGLVO QLJTU",
+    "sec": 8.843122243881226,
+    "steps": 16,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 29,
+   "refs": [
+    "SRPZP",
+    "XOCJB",
+    "JOKFQ",
+    "AJGMV",
+    "FULVW"
+   ],
+   "sha256_input": "54c7812653def8ba2e13da99f17328fb2879ab4a7a68abd9aa14bcaf46969b6c",
+   "n_tokens": 32751,
+   "prefix_tokens": 32495,
+   "prefill_sec": 71.46140599250793,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "SRPZP XOCJB JOKFQ AJGMV FULVW",
+    "sec": 9.708922624588013,
+    "steps": 19,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "SRPZP XOCJB JOKFQ AJGMV FULVW",
+    "sec": 4.866022348403931,
+    "steps": 19,
+    "hits": [
+     320626,
+     422056
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "SRPZP XOCJB JOKFQ AJGMV FULVW",
+    "sec": 13.49907922744751,
+    "steps": 19,
+    "hits": [
+     320686,
+     422194
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "SRPZP XOCJB JOKFQ AJGMV FULVW",
+    "sec": 10.000713586807251,
+    "steps": 19,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 30,
+   "refs": [
+    "FMGGF",
+    "NDJKJ",
+    "PRQYG",
+    "TSVYF",
+    "WZQQL"
+   ],
+   "sha256_input": "21863fe9209bb7e8197b5f226a95f81d8880214521a02601be71ccf71e0c84a8",
+   "n_tokens": 32749,
+   "prefix_tokens": 32493,
+   "prefill_sec": 71.52869582176208,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "FMGGF NDJKJ PRQYG TSVYF WZQQL",
+    "sec": 9.363142967224121,
+    "steps": 18,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "FMGGF NDJKJ PRQYG TSVYF WZQQL",
+    "sec": 4.663212060928345,
+    "steps": 18,
+    "hits": [
+     298624,
+     396238
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "FMGGF NDJKJ PRQYG TSVYF WZQQL",
+    "sec": 13.081445217132568,
+    "steps": 18,
+    "hits": [
+     297425,
+     393890
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "FMGGF NDJKJ PRQYG TSVYF WZQQL",
+    "sec": 9.646726369857788,
+    "steps": 18,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "vt",
+   "index": 31,
+   "refs": [
+    "QYPPG",
+    "KFOBU",
+    "SVWSA",
+    "DGYSJ",
+    "GIUOO"
+   ],
+   "sha256_input": "bb27d9d23d35fd5a6586ba0a876f64e0ee969fce394a6199cc2e393e3bd70094",
+   "n_tokens": 32745,
+   "prefix_tokens": 32489,
+   "prefill_sec": 71.27381563186646,
+   "exact-all": {
+    "score": 0.8,
+    "pred": "QYPPG SVWSA DGYSJ GIUOO",
+    "sec": 7.9222540855407715,
+    "steps": 14,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.8,
+    "pred": "QYPPG SVWSA DGYSJ GIUOO",
+    "sec": 3.9392807483673096,
+    "steps": 14,
+    "hits": [
+     222059,
+     298889
+    ]
+   },
+   "ssa2": {
+    "score": 0.8,
+    "pred": "QYPPG SVWSA DGYSJ GIUOO CHC",
+    "sec": 12.311865091323853,
+    "steps": 16,
+    "hits": [
+     256757,
+     343641
+    ]
+   },
+   "all16-all": {
+    "score": 0.8,
+    "pred": "QYPPG SVWSA DGYSJ GIUOO CHC",
+    "sec": 8.853551626205444,
+    "steps": 16,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 0,
+   "refs": [
+    "counselling",
+    "paper",
+    "plea",
+    "dysfunctional",
+    "inventory",
+    "walker",
+    "blanket",
+    "trader",
+    "pendant",
+    "grant"
+   ],
+   "sha256_input": "aa12f91e0045fa8b639dfbffa23a47413fbae54e5879d2509630b13c4877c894",
+   "n_tokens": 32602,
+   "prefix_tokens": 32346,
+   "prefill_sec": 71.16548776626587,
+   "exact-all": {
+    "score": 0.8,
+    "pred": "1. paper  \n2. walker  \n3. trader  \n4. inventory  \n5. plea  \n6. counseling (or counselling)  \n7. grant  \n8. blanket  \n9. dolphin  \n10. domicile (or home)  \n\nNote: The word \"dolphin\" appears frequently in the provided list, and \"domicile\" or \"home\" could be considered if \"dolphin\" is not the intended ",
+    "sec": 45.43067145347595,
+    "steps": 118,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.4,
+    "pred": "1. paper  \n2. walker  \n3. trader  \n4. counselling  \n5. walker  \n6. paper  \n7. walker  \n8. trader  \n9. walker  \n10. counselling  \n\nIt appears that \"walker\" and \"counselling\" are the most common words, each appearing multiple times, with \"paper\" and \"trader\" also appearing frequently.",
+    "sec": 15.882451057434082,
+    "steps": 79,
+    "hits": [
+     1461949,
+     1855358
+    ]
+   },
+   "ssa2": {
+    "score": 0.3,
+    "pred": "1. paper  \n2. trader  \n3. walker  \n4. walker  \n5. walker  \n6. counseling  \n7. paper  \n8. paper  \n9. paper  \n10. counseling  \n\nIt appears that \"paper\" and \"walker\" are the most common words, with \"paper\" appearing 9 times and \"walker\" appearing 3 times. The word \"counseling\" appears 2 times.",
+    "sec": 39.950847864151,
+    "steps": 88,
+    "hits": [
+     1623211,
+     2060507
+    ]
+   },
+   "all16-all": {
+    "score": 0.6,
+    "pred": "1. paper  \n2. trader  \n3. walker  \n4. plea  \n5. inventory  \n6. grant  \n7. counseling  \n8. walker  \n9. paper  \n10. trader  \n\nIt appears that \"paper\" and \"trader\" are tied for the highest frequency, each appearing multiple times, and \"walker\" and \"counseling\" are also tied for frequency.",
+    "sec": 33.0425181388855,
+    "steps": 82,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 1,
+   "refs": [
+    "postage",
+    "ambulance",
+    "neighbour",
+    "armpit",
+    "enzyme",
+    "basin",
+    "courthouse",
+    "disposal",
+    "news",
+    "nappy"
+   ],
+   "sha256_input": "d52905e62efce44db323a6d5b0bd8ccde9086f71087862d3b562dbb58c114b1f",
+   "n_tokens": 32444,
+   "prefix_tokens": 32188,
+   "prefill_sec": 68.09736013412476,
+   "exact-all": {
+    "score": 0.9,
+    "pred": "1. **postage**  \n2. **armpit**  \n3. **neighbour**  \n4. **news**  \n5. **courthouse**  \n6. **enzyme**  \n7. **nappy**  \n8. **basin**  \n9. **disposal**  \n10. **safety**",
+    "sec": 28.506331205368042,
+    "steps": 71,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.8,
+    "pred": "1. **postage**  \n2. **armpit**  \n3. **news**  \n4. **neighbour**  \n5. **courthouse**  \n6. **nappy**  \n7. **enzyme**  \n8. **basin**  \n9. **expansionism**  \n10. **premeditation**",
+    "sec": 14.789253950119019,
+    "steps": 73,
+    "hits": [
+     1342924,
+     1706539
+    ]
+   },
+   "ssa2": {
+    "score": 0.8,
+    "pred": "1. **postage**  \n2. **armpit**  \n3. **news**  \n4. **neighbour**  \n5. **court-house** (or **courthouse**)  \n6. **nappy**  \n7. **enzyme**  \n8. **basin**  \n9. **process**  \n10. **tactile**\n\nThese words appear frequently across the provided list of terms.",
+    "sec": 39.91649341583252,
+    "steps": 88,
+    "hits": [
+     1616429,
+     2055200
+    ]
+   },
+   "all16-all": {
+    "score": 0.9,
+    "pred": "1. **postage**  \n2. **neighbour**  \n3. **armpit**  \n4. **news**  \n5. **courthouse**  \n6. **enzyme**  \n7. **nappy**  \n8. **basin**  \n9. **safety**  \n10. **ambulance**",
+    "sec": 28.903364419937134,
+    "steps": 71,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 2,
+   "refs": [
+    "congo",
+    "dashboard",
+    "hulking",
+    "contention",
+    "corridor",
+    "modify",
+    "yahoo",
+    "literature",
+    "schnitzel",
+    "deer"
+   ],
+   "sha256_input": "aace3efe1496ee3b9ac299397a6fa20b1a379d5a572ebf2d69ce278dfe2b38c9",
+   "n_tokens": 32595,
+   "prefix_tokens": 32339,
+   "prefill_sec": 68.32987999916077,
+   "exact-all": {
+    "score": 0.7,
+    "pred": "1. **congo**  \n2. **schnitzel**  \n3. **corridor**  \n4. **yahoo**  \n5. **deer**  \n6. **literature**  \n7. **dashboard**  \n8. **schnitzel**  \n9. **schnitzel**  \n10. **schnitzel**\n\nIt appears that \"schnitzel\" is the most common word, appearing multiple times in the list.",
+    "sec": 38.830379486083984,
+    "steps": 99,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.8,
+    "pred": "1. congo  \n2. schnitzel  \n3. corridor  \n4. hulking  \n5. yahoo  \n6. deer  \n7. literature  \n8. dashboard  \n9. foray  \n10. congo  \n\nNote: The word \"congo\" appears most frequently, followed by \"schnitzel,\" \"corridor,\" \"hulking,\" and \"yahoo.\"",
+    "sec": 16.97316336631775,
+    "steps": 83,
+    "hits": [
+     1542036,
+     1967030
+    ]
+   },
+   "ssa2": {
+    "score": 0.7,
+    "pred": "1. congo  \n2. yahoo  \n3. hulking  \n4. literature  \n5. schnitzel  \n6. corridor  \n7. deer  \n8. hulking  \n9. hulking  \n10. hulking  \n\nNote: The word \"hulking\" appears multiple times in the list, which is why it is listed multiple times in the top 10.",
+    "sec": 38.355222940444946,
+    "steps": 85,
+    "hits": [
+     1576688,
+     1990509
+    ]
+   },
+   "all16-all": {
+    "score": 0.7,
+    "pred": "1. **congo**  \n2. **schnitzel**  \n3. **corridor**  \n4. **yahoo**  \n5. **deer**  \n6. **literature**  \n7. **dashboard**  \n8. **schnitzel** (appears multiple times, likely a repetition or typo)  \n9. **schnitzel** (appears multiple times, likely a repetition or typo)  \n10. **schnitzel** (appears multipl",
+    "sec": 47.46795177459717,
+    "steps": 120,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 3,
+   "refs": [
+    "pomelo",
+    "hardhat",
+    "crawl",
+    "demonstrate",
+    "romance",
+    "familiar",
+    "arm-rest",
+    "city",
+    "unlock",
+    "post"
+   ],
+   "sha256_input": "86cbb29618279924a6522a9cd34765623035462696290a39f36c5cf3293aa932",
+   "n_tokens": 32542,
+   "prefix_tokens": 32286,
+   "prefill_sec": 67.93090295791626,
+   "exact-all": {
+    "score": 0.5,
+    "pred": "1. **arm-rest**  \n2. **pomelo**  \n3. **city**  \n4. **post**  \n5. **romance**  \n6. **romance** (appears multiple times, so it's listed again)  \n7. **arm-rest** (appears multiple times, so it's listed again)  \n8. **pomelo** (appears multiple times, so it's listed again)  \n9. **city** (appears multiple",
+    "sec": 46.66265082359314,
+    "steps": 120,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.6,
+    "pred": "1. pomelo  \n2. arm-rest  \n3. city  \n4. unlock  \n5. post  \n6. race  \n7. hardhat  \n8. arm-rest  \n9. city  \n10. city  \n\nIt appears there are some duplications and inconsistencies in the list, particularly with the word \"city\" and \"arm-rest\" being repeated multiple times. If you can provide a corrected ",
+    "sec": 19.30302619934082,
+    "steps": 98,
+    "hits": [
+     1821871,
+     2292176
+    ]
+   },
+   "ssa2": {
+    "score": 0.7,
+    "pred": "1. pomelo  \n2. arm-rest  \n3. city  \n4. post  \n5. unlock  \n6. romance  \n7. take-out  \n8. hardhat  \n9. processor  \n10. pomelo  \n\nNote: The word \"pomelo\" appears twice in the top 10 list, which is likely a result of data repetition.",
+    "sec": 35.4953191280365,
+    "steps": 76,
+    "hits": [
+     1378553,
+     1760371
+    ]
+   },
+   "all16-all": {
+    "score": 0.5,
+    "pred": "1. **pomelo**  \n2. **arm-rest**  \n3. **city**  \n4. **post**  \n5. **romance**  \n6. **romance** (repeated)  \n7. **arm-rest** (repeated)  \n8. **city** (repeated)  \n9. **post** (repeated)  \n10. **romance** (repeated)\n\nIt appears that \"pomelo,\" \"arm-rest,\" \"city,\" \"post,\" and \"romance\" are the most frequ",
+    "sec": 47.411351919174194,
+    "steps": 120,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 4,
+   "refs": [
+    "appreciation",
+    "annoy",
+    "market",
+    "east",
+    "mambo",
+    "larder",
+    "mast",
+    "armchair",
+    "divider",
+    "weakness"
+   ],
+   "sha256_input": "677e56db8131f6f95241cc07507c71e57427221be5d7357222265089d9e600bd",
+   "n_tokens": 32639,
+   "prefix_tokens": 32383,
+   "prefill_sec": 68.12573719024658,
+   "exact-all": {
+    "score": 0.7,
+    "pred": "1. market  \n2. armchair  \n3. east  \n4. weakness  \n5. larder  \n6. mast  \n7. divider  \n8. mango  \n9. mango  \n10. mango  \n\nIt appears there is an error in the provided list, as \"mango\" is listed three times consecutively and does not appear elsewhere in the list. If you can provide the correct list, I ",
+    "sec": 39.183104276657104,
+    "steps": 100,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.6,
+    "pred": "1. **armchair**  \n2. **market**  \n3. **east**  \n4. **weakness**  \n5. **larder**  \n6. **mambo**  \n7. **armchair** (appears multiple times, reinforcing its high frequency)  \n8. **market** (appears multiple times)  \n9. **armchair** (appears multiple times)  \n10. **armchair** (appears multiple times)\n\nG",
+    "sec": 23.459795236587524,
+    "steps": 120,
+    "hits": [
+     2303824,
+     2870315
+    ]
+   },
+   "ssa2": {
+    "score": 0.5,
+    "pred": "1. **armchair**  \n2. **east**  \n3. **market**  \n4. **weakness**  \n5. **mambo**  \n6. **diverse** (Note: \"diverse\" is not in the list, so this might be a typo or error in the question. The closest word is \"mambo.\")  \n7. **tension** (Note: \"tension\" is not in the list, so this might be a typo or error ",
+    "sec": 49.86738705635071,
+    "steps": 120,
+    "hits": [
+     2254393,
+     2795084
+    ]
+   },
+   "all16-all": {
+    "score": 0.9,
+    "pred": "1. market  \n2. east  \n3. larder  \n4. weakness  \n5. divider  \n6. armchair  \n7. mast  \n8. mango  \n9. appreciation  \n10. committee  \n\nNote: There seems to be an error in the provided list as \"mango\" does not appear in the text. It's possible that \"mambo\" was intended instead of \"mango.\" If \"mango\" is i",
+    "sec": 47.528396129608154,
+    "steps": 120,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 5,
+   "refs": [
+    "larch",
+    "boy",
+    "legume",
+    "equation",
+    "fleece",
+    "leopard",
+    "modern",
+    "noisy",
+    "lemonade",
+    "keystone"
+   ],
+   "sha256_input": "d96cbac2444b48c304f4f72933de1a69b46f2bec9fe635f74e6695bfe49e4f75",
+   "n_tokens": 32508,
+   "prefix_tokens": 32252,
+   "prefill_sec": 67.69754028320312,
+   "exact-all": {
+    "score": 0.3,
+    "pred": "1. **lemonade**  \n2. **boy**  \n3. **larch**  \n4. **leather**  \n5. **lewd**  \n6. **lemonade**  \n7. **lemonade**  \n8. **lemonade**  \n9. **lemonade**  \n10. **lemonade**\n\nIt appears that \"lemonade\" is the most frequently occurring word in the list, appearing multiple times. The next most common words ar",
+    "sec": 46.70395469665527,
+    "steps": 120,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.3,
+    "pred": "1. **lemonade**  \n2. **boy**  \n3. **larch**  \n4. **lemonade**  \n5. **lemonade**  \n6. **lemonade**  \n7. **lemonade**  \n8. **lemonade**  \n9. **lemonade**  \n10. **lemonade**\n\nIt appears that \"lemonade\" is overwhelmingly the most common word in this list, appearing 10 times. The next most common word is",
+    "sec": 23.17702054977417,
+    "steps": 116,
+    "hits": [
+     2194231,
+     2720177
+    ]
+   },
+   "ssa2": {
+    "score": 0.4,
+    "pred": "1. **lemonade**  \n2. **boy**  \n3. **legume**  \n4. **larch**  \n5. **lemonade**  \n6. **lemonade**  \n7. **lemonade**  \n8. **lemonade**  \n9. **lemonade**  \n10. **lemonade**\n\nIt appears that \"lemonade\" is the overwhelmingly most common word in this list, appearing multiple times. The next most common wor",
+    "sec": 49.134276151657104,
+    "steps": 118,
+    "hits": [
+     2208753,
+     2740855
+    ]
+   },
+   "all16-all": {
+    "score": 0.3,
+    "pred": "1. **lemonade**  \n2. **boy**  \n3. **legume**  \n4. **lemonade**  \n5. **lemonade**  \n6. **lemonade**  \n7. **lemonade**  \n8. **lemonade**  \n9. **lemonade**  \n10. **lemonade**\n\nIt appears that \"lemonade\" is overwhelmingly the most common word in this list, appearing multiple times. The next most common ",
+    "sec": 47.30733299255371,
+    "steps": 120,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 6,
+   "refs": [
+    "cautious",
+    "imitation",
+    "stimulating",
+    "doorpost",
+    "alloy",
+    "flesh",
+    "gel",
+    "admission",
+    "abdomen",
+    "reservoir"
+   ],
+   "sha256_input": "231727a62e4ab7022b4e29ecbe7e7462878aad2e4764f62dca4a11931ede2131",
+   "n_tokens": 32387,
+   "prefix_tokens": 32131,
+   "prefill_sec": 67.34810471534729,
+   "exact-all": {
+    "score": 0.6,
+    "pred": "1. **admission**  \n2. **doorpost**  \n3. **gel**  \n4. **reservoir**  \n5. **stimulating**  \n6. **caution**  \n7. **flesh**  \n8. **alley**  \n9. **doorpost**  \n10. **admission**\n\nIt appears that \"admission\" and \"doorpost\" are repeated due to the structure of the list. If we remove duplicates, the unique ",
+    "sec": 46.60796308517456,
+    "steps": 120,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.3,
+    "pred": "1. doorpost  \n2. gel  \n3. imitation  \n4. gel  \n5. gel  \n6. doorpost  \n7. doorpost  \n8. gel  \n9. gel  \n10. doorpost  \n\nIt appears that \"gel\" and \"doorpost\" are the most common words, with \"gel\" appearing 9 times and \"doorpost\" appearing 10 times.",
+    "sec": 16.74439764022827,
+    "steps": 83,
+    "hits": [
+     1521111,
+     1932702
+    ]
+   },
+   "ssa2": {
+    "score": 0.7,
+    "pred": "1. **doorpost**  \n2. **gel**  \n3. **imitation**  \n4. **reservoir**  \n5. **cautious**  \n6. **abdomen**  \n7. **flesh**  \n8. **pumpkin**  \n9. **solicitor**  \n10. **puzzle**  \n\nThese words appear frequently across the provided list.",
+    "sec": 38.026384115219116,
+    "steps": 85,
+    "hits": [
+     1543016,
+     1950588
+    ]
+   },
+   "all16-all": {
+    "score": 0.4,
+    "pred": "1. doorpost  \n2. gel  \n3. admission  \n4. flesh  \n5. stimulation  \n6. gel  \n7. doorpost  \n8. stimulation  \n9. doorpost  \n10. gel  \n\nIt appears that \"gel\" and \"doorpost\" are the most frequent words, each appearing multiple times. \"Stimulation\" also appears frequently.",
+    "sec": 30.819681406021118,
+    "steps": 76,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 7,
+   "refs": [
+    "runway",
+    "screwdriver",
+    "welcome",
+    "emergence",
+    "unibody",
+    "dune",
+    "stroke",
+    "halt",
+    "soy",
+    "eyebrows"
+   ],
+   "sha256_input": "5a99ab364bf879c0f73a5c1e81a84e8fb2acef683982b7344c08424d26cc54d9",
+   "n_tokens": 32643,
+   "prefix_tokens": 32387,
+   "prefill_sec": 67.84273433685303,
+   "exact-all": {
+    "score": 0.3,
+    "pred": "1. **emergence**  \n2. **screwdriver**  \n3. **runway**  \n4. **emergence**  \n5. **emergence**  \n6. **screwdriver**  \n7. **screwdriver**  \n8. **emergence**  \n9. **screwdriver**  \n10. **emergence**\n\nIt appears that \"emergence\" is the most common word, appearing 5 times, while \"screwdriver\" is the second",
+    "sec": 46.82557988166809,
+    "steps": 120,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.2,
+    "pred": "1. **emergence**  \n2. **screwdriver**  \n3. **emergence** (appears twice)  \n4. **emergence** (appears three times)  \n5. **emergence** (appears four times)  \n6. **emergence** (appears five times)  \n7. **emergence** (appears six times)  \n8. **emergence** (appears seven times)  \n9. **emergence** (appear",
+    "sec": 23.59033703804016,
+    "steps": 120,
+    "hits": [
+     2262892,
+     2810344
+    ]
+   },
+   "ssa2": {
+    "score": 0.3,
+    "pred": "1. **screwdriver**  \n2. **runway**  \n3. **emergence**  \n4. **emergence** (appears twice)  \n5. **emergence** (appears twice)  \n6. **emergence** (appears twice)  \n7. **emergence** (appears twice)  \n8. **emergence** (appears twice)  \n9. **emergence** (appears twice)  \n10. **emergence** (appears twice)\n",
+    "sec": 50.2147102355957,
+    "steps": 120,
+    "hits": [
+     2237691,
+     2784883
+    ]
+   },
+   "all16-all": {
+    "score": 0.3,
+    "pred": "1. **emergence**  \n2. **soy**  \n3. **runway**  \n4. **emergence** (appears again, indicating it's the most common word)  \n5. **emergence** (appears a third time)  \n6. **emergence** (appears a fourth time)  \n7. **emergence** (appears a fifth time)  \n8. **emergence** (appears a sixth time)  \n9. **emerg",
+    "sec": 47.450459241867065,
+    "steps": 120,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 8,
+   "refs": [
+    "attacker",
+    "slider",
+    "political",
+    "apartment",
+    "trap",
+    "mayor",
+    "priest",
+    "bedrock",
+    "ludicrous",
+    "transaction"
+   ],
+   "sha256_input": "f93d8af611a1fe1cf9337bf5b43d02f51fd126d4e15b5fa1ffa45f815397c283",
+   "n_tokens": 32462,
+   "prefix_tokens": 32206,
+   "prefill_sec": 67.43616390228271,
+   "exact-all": {
+    "score": 0.6,
+    "pred": "1. **trap**  \n2. **transaction**  \n3. **apartment**  \n4. **plugin**  \n5. **bedrock**  \n6. **political**  \n7. **priest**  \n8. **transaction**  \n9. **apartment**  \n10. **transaction**\n\nIt appears that \"transaction\" and \"apartment\" are repeated multiple times due to the list's structure. If we focus on",
+    "sec": 46.63796329498291,
+    "steps": 120,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.6,
+    "pred": "1. **trap**  \n2. **transaction**  \n3. **apartment**  \n4. **priest**  \n5. **bedrock**  \n6. **plugin** (Note: This appears as \"plunger\" in the list, but it seems like a typo and should be \"plugin\" or \"plunger\")  \n7. **attacker**  \n8. **councilman**  \n9. **mouton**  \n10. **fishing**  \n\nIf \"plunger\" is ",
+    "sec": 23.839478969573975,
+    "steps": 120,
+    "hits": [
+     2255257,
+     2833074
+    ]
+   },
+   "ssa2": {
+    "score": 0.5,
+    "pred": "1. **bedrock**  \n2. **transaction**  \n3. **political**  \n4. **apartment**  \n5. **priest**  \n6. **dollar**  \n7. **transaction**  \n8. **transaction**  \n9. **transaction**  \n10. **transaction**\n\nIt appears that \"transaction\" is the most common word, appearing four times in the list.",
+    "sec": 38.553016662597656,
+    "steps": 85,
+    "hits": [
+     1589407,
+     2003427
+    ]
+   },
+   "all16-all": {
+    "score": 0.7,
+    "pred": "1. apartment  \n2. political  \n3. transaction  \n4. priest  \n5. slider  \n6. bedrock  \n7. trap  \n8. slider  \n9. transaction  \n10. transaction  \n\nIt appears that \"transaction\" is the most common word, appearing multiple times in the list.",
+    "sec": 26.040949821472168,
+    "steps": 63,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 9,
+   "refs": [
+    "overnighter",
+    "rostrum",
+    "formula",
+    "sheet",
+    "wannabe",
+    "beg",
+    "sexuality",
+    "fax",
+    "appendix",
+    "real"
+   ],
+   "sha256_input": "9b53a8e90e98c7bf519b3bc07aecbb5553ac22f6a4b15d8750794063aeb8bf7a",
+   "n_tokens": 32493,
+   "prefix_tokens": 32237,
+   "prefill_sec": 67.075674533844,
+   "exact-all": {
+    "score": 0.8,
+    "pred": "1. sheet  \n2. formula  \n3. rostrum  \n4. overnighter  \n5. fax  \n6. beg  \n7. real  \n8. appendix  \n9. beg  \n10. beg  \n\nIt appears that the word \"beg\" is repeated multiple times in the list, which is why it appears three times in the top 10.",
+    "sec": 30.386338710784912,
+    "steps": 76,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.7,
+    "pred": "1. overnighter  \n2. sheet  \n3. formula  \n4. rostrum  \n5. rooster  \n6. real  \n7. beg  \n8. fax  \n9. rostrum  \n10. rostrum  \n\nNote: The word \"rostrum\" appears three times in the top 10, making it the most frequent single word.",
+    "sec": 15.95504093170166,
+    "steps": 78,
+    "hits": [
+     1424062,
+     1813311
+    ]
+   },
+   "ssa2": {
+    "score": 0.7,
+    "pred": "1. **overnighter**  \n2. **sheet**  \n3. **formula**  \n4. **rostrum**  \n5. **wannabe**  \n6. **beg**  \n7. **real**  \n8. **yelling**  \n9. **spectrum**  \n10. **tense**  \n\nNote: The word \"yelling\" and \"tense\" are not present in the provided text, but these are the closest matches based on frequency. If yo",
+    "sec": 47.98197960853577,
+    "steps": 115,
+    "hits": [
+     2122696,
+     2647956
+    ]
+   },
+   "all16-all": {
+    "score": 0.9,
+    "pred": "1. sheet  \n2. formula  \n3. rostrum  \n4. overnighter  \n5. appendix  \n6. fax  \n7. beg  \n8. real  \n9. sexuality  \n10. beg",
+    "sec": 19.48764705657959,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 10,
+   "refs": [
+    "independent",
+    "hamburger",
+    "sanctity",
+    "bitten",
+    "nightlife",
+    "blog",
+    "pleasure",
+    "comportment",
+    "embryo",
+    "codon"
+   ],
+   "sha256_input": "f855d220bba95cc6dbde1232b75044e0aba14b61817084930ecd50d24e9743ca",
+   "n_tokens": 32544,
+   "prefix_tokens": 32288,
+   "prefill_sec": 67.62777543067932,
+   "exact-all": {
+    "score": 0.8,
+    "pred": "1. **codon**  \n2. **blog**  \n3. **nightlife**  \n4. **embryo**  \n5. **pleasure**  \n6. **independent**  \n7. **hamburger**  \n8. **comportment**  \n9. **sightseeing**  \n10. **codon**  \n\nNote: The word \"codon\" appears twice in the top 10 list, which is likely due to its high frequency in the list.",
+    "sec": 40.547470569610596,
+    "steps": 104,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.7,
+    "pred": "1. **independent**  \n2. **codon**  \n3. **blog**  \n4. **nightlife**  \n5. **pleasure**  \n6. **embryo**  \n7. **comportment**  \n8. **blog**  \n9. **embryo**  \n10. **blog**  \n\nNote: The word \"blog\" appears multiple times in the list, making it the most frequent word.",
+    "sec": 18.382749557495117,
+    "steps": 92,
+    "hits": [
+     1718747,
+     2157672
+    ]
+   },
+   "ssa2": {
+    "score": 0.7,
+    "pred": "1. **independent**  \n2. **pleasure**  \n3. **codon**  \n4. **nightlife**  \n5. **embryo**  \n6. **blog**  \n7. **comportment**  \n8. **embryo** (appears twice)  \n9. **embryo** (appears twice)  \n10. **embryo** (appears twice)\n\nNote: The word \"embryo\" appears multiple times, making it the most frequent word",
+    "sec": 45.72995209693909,
+    "steps": 109,
+    "hits": [
+     1986032,
+     2483478
+    ]
+   },
+   "all16-all": {
+    "score": 0.7,
+    "pred": "1. **bitten**  \n2. **codon**  \n3. **pleasure**  \n4. **nightlife**  \n5. **embryo**  \n6. **independent**  \n7. **blog**  \n8. **sunset** (Note: \"sunset\" is not in the provided text, so this is a placeholder for a word that appears frequently but is not listed in the text provided)  \n9. **embryo** (repea",
+    "sec": 47.33435583114624,
+    "steps": 120,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 11,
+   "refs": [
+    "light",
+    "prune",
+    "intelligence",
+    "currant",
+    "facilitate",
+    "godly",
+    "particle",
+    "matter",
+    "mozzarella",
+    "robe"
+   ],
+   "sha256_input": "af89e844208af87a680dc9eef58f35115ff7b01dde08eaee9684a6c24a6b2aa3",
+   "n_tokens": 32369,
+   "prefix_tokens": 32113,
+   "prefill_sec": 67.3101077079773,
+   "exact-all": {
+    "score": 0.7,
+    "pred": "1. **mozzarella**  \n2. **currant**  \n3. **particle**  \n4. **light**  \n5. **prune**  \n6. **rob**  \n7. **intelligence**  \n8. **matter**  \n9. **currant**  \n10. **light**  \n\nNote: There are some duplicates in the list for \"currant\" and \"light,\" so the exact frequency count may vary slightly depending on",
+    "sec": 38.95596647262573,
+    "steps": 100,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.4,
+    "pred": "1. **particle**  \n2. **currant**  \n3. **light**  \n4. **mozzarella**  \n5. **moor**  \n6. **light**  \n7. **light**  \n8. **currant**  \n9. **light**  \n10. **light**  \n\nIt appears that \"light\" is the most common word, appearing multiple times. The word \"currant\" is also very frequent, appearing four times",
+    "sec": 19.39108157157898,
+    "steps": 98,
+    "hits": [
+     1821223,
+     2283921
+    ]
+   },
+   "ssa2": {
+    "score": 0.5,
+    "pred": "1. **particle**  \n2. **currant**  \n3. **mozzarella**  \n4. **light**  \n5. **godly**  \n6. **mozzarella**  \n7. **light**  \n8. **light**  \n9. **currant**  \n10. **particle**\n\nIt appears that \"particle\" and \"currant\" are the most frequent words, each appearing multiple times. The word \"light\" and \"mozzare",
+    "sec": 44.0062894821167,
+    "steps": 103,
+    "hits": [
+     1885495,
+     2363641
+    ]
+   },
+   "all16-all": {
+    "score": 0.7,
+    "pred": "1. **matter**  \n2. **currant**  \n3. **particle**  \n4. **mozzarella**  \n5. **light**  \n6. **prune**  \n7. **rob**  \n8. **intelligence**  \n9. **society**  \n10. **light**  \n\nNote: The word \"light\" appears twice in the top 10, so it is listed twice.",
+    "sec": 35.500112533569336,
+    "steps": 89,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 12,
+   "refs": [
+    "characterization",
+    "riding",
+    "ram",
+    "entertaining",
+    "bitter",
+    "septicaemia",
+    "metro",
+    "niece",
+    "building",
+    "perp"
+   ],
+   "sha256_input": "4a0a115ce522463fa0787089f5fe34f622c24e9f0ad13768ff8a28bc59747316",
+   "n_tokens": 32541,
+   "prefix_tokens": 32285,
+   "prefill_sec": 67.61315941810608,
+   "exact-all": {
+    "score": 0.6,
+    "pred": "1. riding  \n2. niece  \n3. metro  \n4. characterization  \n5. building  \n6. entertainment  \n7. perp  \n8. meter  \n9. meter  \n10. meter  \n\nIt appears there might be a typo or repetition in the word \"entertainment\" not being present in the list, and the word \"meter\" is repeated multiple times. The correct",
+    "sec": 39.106226205825806,
+    "steps": 100,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.6,
+    "pred": "1. riding  \n2. niece  \n3. metro  \n4. characterization  \n5. building  \n6. perp  \n7. entertainment  \n8. meter  \n9. meter  \n10. meter  \n\nIt seems there are some inconsistencies and repetitions in the list, particularly with the word \"meter\" which appears multiple times. If you can provide the corrected",
+    "sec": 17.415833711624146,
+    "steps": 87,
+    "hits": [
+     1599930,
+     2025525
+    ]
+   },
+   "ssa2": {
+    "score": 0.5,
+    "pred": "1. riding  \n2. niece  \n3. metro  \n4. building  \n5. characterization  \n6. metro  \n7. riding  \n8. riding  \n9. metro  \n10. riding  \n\nIt appears that \"riding\" and \"metro\" are the most common words, each appearing multiple times.",
+    "sec": 30.845438241958618,
+    "steps": 64,
+    "hits": [
+     1152428,
+     1477999
+    ]
+   },
+   "all16-all": {
+    "score": 0.5,
+    "pred": "1. riding  \n2. niece  \n3. metro  \n4. building  \n5. characterizatio  \n6. entertainment  \n7. ram  \n8. meter  \n9. meter  \n10. meter  \n\nIt appears there are some errors or inconsistencies in the list, such as repeated or misspelled words like \"meter\" appearing multiple times. If you can provide a correc",
+    "sec": 38.91822028160095,
+    "steps": 98,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 13,
+   "refs": [
+    "boolean",
+    "education",
+    "recognition",
+    "ram",
+    "stir-fry",
+    "subsidence",
+    "founder",
+    "artery",
+    "dragonfly",
+    "furniture"
+   ],
+   "sha256_input": "67da00bdd034fadeebadce929e937a5581161725056b9ee34ed5537efc6d0a43",
+   "n_tokens": 32417,
+   "prefix_tokens": 32161,
+   "prefill_sec": 67.21614170074463,
+   "exact-all": {
+    "score": 0.3,
+    "pred": "1. **stir-fry**  \n2. **education**  \n3. **recognition**  \n4. **education** (appears multiple times, likely due to repetition)  \n5. **recognition**  \n6. **stir-fry**  \n7. **education**  \n8. **recognition**  \n9. **stir-fry**  \n10. **education**\n\nIt appears that \"stir-fry\" and \"education\" are the most ",
+    "sec": 46.51738429069519,
+    "steps": 120,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.4,
+    "pred": "1. **stir-fry**  \n2. **education**  \n3. **recognition**  \n4. **founder**  \n5. **alley** (Note: \"alley\" appears to be a typo and should likely be \"arbitrary\" or another word)  \n6. **arbitrary** (Note: \"arbitrary\" appears to be a typo and should likely be \"alley\" or another word)  \n7. **alley** (Note:",
+    "sec": 23.551750898361206,
+    "steps": 120,
+    "hits": [
+     2264797,
+     2809324
+    ]
+   },
+   "ssa2": {
+    "score": 0.6,
+    "pred": "1. stir-fry  \n2. founder  \n3. education  \n4. recognition  \n5. ram  \n6. boolean  \n7. street  \n8. troop  \n9. recognition  \n10. recognition  \n\nNote: There are a few ties, but these are the most frequent words based on the provided list.",
+    "sec": 31.82519030570984,
+    "steps": 66,
+    "hits": [
+     1195938,
+     1532283
+    ]
+   },
+   "all16-all": {
+    "score": 0.7,
+    "pred": "1. stir-fry  \n2. education  \n3. founder  \n4. recognition  \n5. ram  \n6. artery  \n7. boolean  \n8. stir-fry  \n9. stir-fry  \n10. education  \n\nIt appears that \"stir-fry\" and \"education\" are the most common words, each appearing multiple times, with \"founder\" and \"recognition\" also appearing frequently.",
+    "sec": 34.83599257469177,
+    "steps": 87,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 14,
+   "refs": [
+    "downfall",
+    "business",
+    "booking",
+    "anniversary",
+    "rice",
+    "colonialism",
+    "news",
+    "reporting",
+    "corridor",
+    "book"
+   ],
+   "sha256_input": "bc7e7c11069028c80edaaf33b9bd0bc5988b81c4f1fb79335f195c16954af1f2",
+   "n_tokens": 32344,
+   "prefix_tokens": 32088,
+   "prefill_sec": 66.95334529876709,
+   "exact-all": {
+    "score": 0.7,
+    "pred": "1. **business**  \n2. **news**  \n3. **corridor**  \n4. **anniversary**  \n5. **downfall**  \n6. **rice**  \n7. **reporting**  \n8. **anniversary** (appears multiple times)  \n9. **rice** (appears multiple times)  \n10. **business** (appears multiple times)\n\nNote: Some words like \"anniversary\" and \"rice\" app",
+    "sec": 42.82955241203308,
+    "steps": 111,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.9,
+    "pred": "1. **business**  \n2. **news**  \n3. **corridor**  \n4. **anniversary**  \n5. **rice**  \n6. **downfall**  \n7. **booking**  \n8. **reporting**  \n9. **business** (appears multiple times, but distinct from the first entry)  \n10. **business** (appears multiple times, but distinct from the first entry)  \n\nNot",
+    "sec": 23.144776582717896,
+    "steps": 117,
+    "hits": [
+     2165175,
+     2700167
+    ]
+   },
+   "ssa2": {
+    "score": 0.8,
+    "pred": "1. **rice**  \n2. **business**  \n3. **news**  \n4. **anniversary**  \n5. **corridor**  \n6. **downfall**  \n7. **book**  \n8. **reporting**  \n9. **papaya**  \n10. **dancer**",
+    "sec": 32.197221517562866,
+    "steps": 69,
+    "hits": [
+     1238927,
+     1574983
+    ]
+   },
+   "all16-all": {
+    "score": 0.8,
+    "pred": "1. **rice**  \n2. **business**  \n3. **corridor**  \n4. **reporting**  \n5. **anniversary**  \n6. **downfall**  \n7. **news**  \n8. **book**  \n9. **anniversary** (appears multiple times, likely due to repetition)  \n10. **rice** (appears multiple times, likely due to repetition)\n\nNote: The word \"anniversary",
+    "sec": 47.25110697746277,
+    "steps": 120,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 15,
+   "refs": [
+    "disappear",
+    "chalk",
+    "chives",
+    "impression",
+    "coaster",
+    "saffron",
+    "spectacular",
+    "garrulous",
+    "eddy",
+    "example"
+   ],
+   "sha256_input": "1a9f88626d0c6a8405fa15e3b6ab40fe68c34bf5f34e137f8eb641570794b25e",
+   "n_tokens": 32556,
+   "prefix_tokens": 32300,
+   "prefill_sec": 68.05061435699463,
+   "exact-all": {
+    "score": 0.2,
+    "pred": "1. **chives**  \n2. **chives**  \n3. **chives**  \n4. **chives**  \n5. **chives**  \n6. **coaster**  \n7. **coaster**  \n8. **coaster**  \n9. **coaster**  \n10. **coaster**\n\nIt appears that \"chives\" and \"coaster\" are the most frequently occurring words in this list, each appearing multiple times.",
+    "sec": 38.709771394729614,
+    "steps": 99,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.4,
+    "pred": "1. **chives**  \n2. **eddy**  \n3. **coaster**  \n4. **saffron**  \n5. **chives** (appears multiple times, confirming its high frequency)  \n6. **chives**  \n7. **coaster**  \n8. **saffron**  \n9. **chives**  \n10. **coaster**  \n\nThe word \"chives\" appears the most frequently, followed closely by \"coaster\" an",
+    "sec": 21.685108423233032,
+    "steps": 110,
+    "hits": [
+     2058839,
+     2566453
+    ]
+   },
+   "ssa2": {
+    "score": 0.5,
+    "pred": "1. **chives**  \n2. **eddy**  \n3. **coaster**  \n4. **saffron**  \n5. **garrulous**  \n6. **tortilla**  \n7. **tortoise**  \n8. **tortellini**  \n9. **tights**  \n10. **television** (Note: \"television\" is not in the provided list, but if we were to continue the pattern, \"tortellini\" is the 10th most common ",
+    "sec": 50.246060371398926,
+    "steps": 120,
+    "hits": [
+     2262902,
+     2811372
+    ]
+   },
+   "all16-all": {
+    "score": 0.1,
+    "pred": "1. chives  \n2. chives  \n3. chives  \n4. chives  \n5. chives  \n6. chives  \n7. chives  \n8. chives  \n9. chives  \n10. chives  \n\nIt appears that \"chives\" is the overwhelmingly most common word in this list, appearing 105 times.",
+    "sec": 31.18861222267151,
+    "steps": 77,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 16,
+   "refs": [
+    "pint",
+    "professor",
+    "fringe",
+    "arrangement",
+    "outlaw",
+    "jogging",
+    "behaviour",
+    "calico",
+    "woolens",
+    "fetch"
+   ],
+   "sha256_input": "b540903600a8452550f32b5382420a13b95b9e02b867918619a98ed526644664",
+   "n_tokens": 32624,
+   "prefix_tokens": 32368,
+   "prefill_sec": 67.46300292015076,
+   "exact-all": {
+    "score": 0.8,
+    "pred": "1. **jogging**  \n2. **woolens**  \n3. **arrangement**  \n4. **fringe**  \n5. **pint**  \n6. **behaviour**  \n7. **outlaw**  \n8. **calico**  \n9. **pint**  \n10. **pint**  \n\nNote: The word \"pint\" appears three times in the top 10, making it the most frequent word in the list.",
+    "sec": 40.2299370765686,
+    "steps": 103,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.6,
+    "pred": "1. **pint**  \n2. **arrangement**  \n3. **fringe**  \n4. **jogging**  \n5. **woolens**  \n6. **outlaw**  \n7. **behavior**  \n8. **pint**  \n9. **pint**  \n10. **pint**  \n\nIt appears that \"pint\" is the most common word, appearing multiple times in the list. The next most common words are \"arrangement,\" \"frin",
+    "sec": 22.24496078491211,
+    "steps": 114,
+    "hits": [
+     2145299,
+     2676296
+    ]
+   },
+   "ssa2": {
+    "score": 0.8,
+    "pred": "1. **pint**  \n2. **arrangement**  \n3. **woolens**  \n4. **fringe**  \n5. **professor**  \n6. **outlet** (misspelled as \"outlet\" in the list, likely meant to be \"outlet\")  \n7. **behaviour** (likely meant to be \"behavior\")  \n8. **jogging**  \n9. **calico**  \n10. **youthful** (likely meant to be \"youthful\"",
+    "sec": 48.85515546798706,
+    "steps": 114,
+    "hits": [
+     2132088,
+     2674528
+    ]
+   },
+   "all16-all": {
+    "score": 0.7,
+    "pred": "1. woolens  \n2. professor  \n3. pint  \n4. fringe  \n5. arrangement  \n6. behavior  \n7. jogging  \n8. calico  \n9. underwriting  \n10. behavior",
+    "sec": 19.52207922935486,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 17,
+   "refs": [
+    "ear",
+    "sick",
+    "hazel",
+    "legislation",
+    "mineral",
+    "work",
+    "lawn",
+    "halloween",
+    "fusarium",
+    "tepee"
+   ],
+   "sha256_input": "d420eed6ccacaf6adaca5fe933e010c915f5c0a4ed043dc55fd1ef89faf2e5d4",
+   "n_tokens": 32623,
+   "prefix_tokens": 32367,
+   "prefill_sec": 67.74335622787476,
+   "exact-all": {
+    "score": 0.9,
+    "pred": "1. **halloween**  \n2. **work**  \n3. **law**  \n4. **tepee**  \n5. **mineral**  \n6. **lawn**  \n7. **hazel**  \n8. **legislation**  \n9. **sick**  \n10. **ear**",
+    "sec": 28.05587339401245,
+    "steps": 69,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.8,
+    "pred": "1. **halloween**  \n2. **lawn**  \n3. **work**  \n4. **legislation**  \n5. **tepee**  \n6. **sick**  \n7. **hazel**  \n8. **ear**  \n9. **puzzle**  \n10. **policeman** (Note: \"policeman\" appears as \"police\" in the list, but if you consider \"police\" as a standalone word, it might be higher depending on the ex",
+    "sec": 23.307187795639038,
+    "steps": 112,
+    "hits": [
+     2089674,
+     2613481
+    ]
+   },
+   "ssa2": {
+    "score": 0.1,
+    "pred": "1. **halloween**  \n2. **lawrence** (misspelled as \"halloween\" in the list, but if corrected, it would be the most frequent word)  \n3. **lawrence** (misspelled as \"halloween\" in the list, but if corrected, it would be the second most frequent word)  \n4. **lawrence** (misspelled as \"halloween\" in the ",
+    "sec": 49.1107542514801,
+    "steps": 120,
+    "hits": [
+     2242610,
+     2768426
+    ]
+   },
+   "all16-all": {
+    "score": 0.8,
+    "pred": "1. **halloween**  \n2. **law**  \n3. **work**  \n4. **tepee**  \n5. **mineral**  \n6. **lawn**  \n7. **legislation**  \n8. **hazel**  \n9. **sick**  \n10. **puzzle**",
+    "sec": 28.733813047409058,
+    "steps": 70,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 18,
+   "refs": [
+    "mailbox",
+    "reporter",
+    "tranquil",
+    "jewelry",
+    "salute",
+    "amuck",
+    "unpack",
+    "kick",
+    "raincoat",
+    "label"
+   ],
+   "sha256_input": "7ff754b5220c53cdba02b8518e01ce0119d0c6726bb218675fda779a7956e5ab",
+   "n_tokens": 32487,
+   "prefix_tokens": 32231,
+   "prefill_sec": 67.03516006469727,
+   "exact-all": {
+    "score": 0.4,
+    "pred": "1. **kick**  \n2. **raincoat**  \n3. **reporter**  \n4. **mail** or **mailbox**  \n5. **jacket** or **coat**  \n6. **coat**  \n7. **coat**  \n8. **coat**  \n9. **coat**  \n10. **coat**\n\nIt appears there is a repetition or typo in the list where \"coat\" is listed multiple times. If you can provide the exact li",
+    "sec": 42.74786305427551,
+    "steps": 110,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.5,
+    "pred": "1. **kick**  \n2. **raincoat**  \n3. **reporter**  \n4. **mail** (or **mailbox**)  \n5. **amuck**  \n6. **jacket** (or **coat**)  \n7. **rain**  \n8. **coat**  \n9. **mail**  \n10. **mail**",
+    "sec": 15.510874271392822,
+    "steps": 76,
+    "hits": [
+     1420985,
+     1809246
+    ]
+   },
+   "ssa2": {
+    "score": 0.5,
+    "pred": "1. **raincoat**  \n2. **kick**  \n3. **reporter**  \n4. **mail** (or **mailbox**)  \n5. **amuck**  \n6. **jacket** (or **pajamas**)  \n7. **the** (or **a**)  \n8. **of**  \n9. **and**  \n10. **to**  \n\nThese words are the most frequently occurring based on the provided list.",
+    "sec": 42.541141986846924,
+    "steps": 97,
+    "hits": [
+     1792612,
+     2258469
+    ]
+   },
+   "all16-all": {
+    "score": 0.4,
+    "pred": "1. **kick**  \n2. **raincoat**  \n3. **reporter**  \n4. **mail** (or **mailbox**)  \n5. **tr** (or **tr** in various forms like **trunk**, **truck**, etc.)  \n6. **mail** (or **mailbox**)  \n7. **tr** (or **tr** in various forms like **trunk**, **truck**, etc.)  \n8. **mail** (or **mailbox**)  \n9. **tr** (",
+    "sec": 47.404218912124634,
+    "steps": 120,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 19,
+   "refs": [
+    "head",
+    "paddock",
+    "cheque",
+    "prefer",
+    "championship",
+    "handover",
+    "carpeting",
+    "wastebasket",
+    "armadillo",
+    "training"
+   ],
+   "sha256_input": "5dd8e67cca306e17c1fd29db7ffbb9e594a93387541ab04ee6e53b7588abe3c1",
+   "n_tokens": 32642,
+   "prefix_tokens": 32386,
+   "prefill_sec": 68.12177753448486,
+   "exact-all": {
+    "score": 0.8,
+    "pred": "1. **handover**  \n2. **training**  \n3. **paddock**  \n4. **cheque**  \n5. **armadillo**  \n6. **prefer**  \n7. **championship**  \n8. **carpeting**  \n9. **puzzle** (Note: \"puzzle\" appears to be a typo and should likely be \"problem\" or another word)  \n10. **problem**  \n\nIf \"puzzle\" is indeed a typo, the c",
+    "sec": 46.878034830093384,
+    "steps": 120,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.6,
+    "pred": "1. **training**  \n2. **paddock**  \n3. **prefer**  \n4. **handover**  \n5. **cheque**  \n6. **armadillo**  \n7. **chowder**  \n8. **pence**  \n9. **chow**  \n10. **bassoon**",
+    "sec": 14.971182823181152,
+    "steps": 73,
+    "hits": [
+     1371013,
+     1748313
+    ]
+   },
+   "ssa2": {
+    "score": 0.4,
+    "pred": "1. **handover**  \n2. **paddock**  \n3. **training**  \n4. **cheese** (assuming \"cheese\" is a typo for \"carpeting\")  \n5. **pumpkin** (assuming \"pumpkin\" is a typo for \"carpeting\")  \n6. **carpeting**  \n7. **chowder**  \n8. **chow**  \n9. **penny** (assuming \"penny\" is a typo for \"carpeting\")  \n10. **carpe",
+    "sec": 51.25779318809509,
+    "steps": 120,
+    "hits": [
+     2261158,
+     2830961
+    ]
+   },
+   "all16-all": {
+    "score": 0.9,
+    "pred": "1. **training**  \n2. **paddock**  \n3. **cheque**  \n4. **armadillo**  \n5. **prefer**  \n6. **head**  \n7. **handover**  \n8. **carpeting**  \n9. **championship**  \n10. **sunset**",
+    "sec": 29.116513967514038,
+    "steps": 71,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 20,
+   "refs": [
+    "decorous",
+    "sofa",
+    "visitor",
+    "nun",
+    "morbidity",
+    "carport",
+    "tour",
+    "blank",
+    "robe",
+    "inventor"
+   ],
+   "sha256_input": "cb6a8709edb8e662c8f24495118e74a146d4061e580250bef430405deb52bf15",
+   "n_tokens": 32387,
+   "prefix_tokens": 32131,
+   "prefill_sec": 66.86058282852173,
+   "exact-all": {
+    "score": 0.7,
+    "pred": "1. tour  \n2. robe  \n3. inventor  \n4. sofa  \n5. carport  \n6. nun  \n7. visitor  \n8. robe  \n9. robe  \n10. robe  \n\nIt appears that \"robe\" is the most common word, appearing 10 times in the list. The next most common words are \"tour,\" \"inventor,\" \"sofa,\" \"carport,\" \"nun,\" and \"visitor.\"",
+    "sec": 37.19316339492798,
+    "steps": 95,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.9,
+    "pred": "1. tour  \n2. nun  \n3. carport  \n4. robe  \n5. inventor  \n6. visitor  \n7. sofa  \n8. morbidity  \n9. safety  \n10. decorous",
+    "sec": 9.69088339805603,
+    "steps": 45,
+    "hits": [
+     804120,
+     1058866
+    ]
+   },
+   "ssa2": {
+    "score": 0.7,
+    "pred": "1. **tour**  \n2. **nun**  \n3. **carport**  \n4. **decorous**  \n5. **visitor**  \n6. **inventor**  \n7. **morbidity**  \n8. **rob**  \n9. **sunset**  \n10. **rob**  \n\nIt appears there might be a typo or repetition in the word \"rob\" and \"sunset,\" which should be corrected for a more accurate analysis.",
+    "sec": 43.56127667427063,
+    "steps": 101,
+    "hits": [
+     1868009,
+     2345742
+    ]
+   },
+   "all16-all": {
+    "score": 0.5,
+    "pred": "1. **tour**  \n2. **nun**  \n3. **rob**  \n4. **carport**  \n5. **morbidity**  \n6. **visitor**  \n7. **rob**  \n8. **morbidity**  \n9. **carport**  \n10. **nun**\n\nIt appears there are some duplicates in the word \"rob\" and \"morbidity,\" which are likely due to transcription or input errors. If we correct thes",
+    "sec": 47.22353172302246,
+    "steps": 120,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 21,
+   "refs": [
+    "title",
+    "protocol",
+    "everybody",
+    "upstairs",
+    "character",
+    "nursing",
+    "grip",
+    "welcome",
+    "case",
+    "rent"
+   ],
+   "sha256_input": "605d34d06e44748a94d9a1fb0c79965d3c30037adc769a00c42b0c1d65a99751",
+   "n_tokens": 32563,
+   "prefix_tokens": 32307,
+   "prefill_sec": 67.73243379592896,
+   "exact-all": {
+    "score": 0.9,
+    "pred": "1. character  \n2. protocol  \n3. rent  \n4. everybody  \n5. nursing  \n6. upstairs  \n7. grip  \n8. title  \n9. welcome  \n10. protocol  \n\nThese words appear frequently across the provided list of terms.",
+    "sec": 22.49377131462097,
+    "steps": 54,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.7,
+    "pred": "1. character  \n2. rent  \n3. upstairs  \n4. everybody  \n5. protocol  \n6. nursing  \n7. grip  \n8. everybody  \n9. everybody  \n10. character  \n\nNote: There is some repetition of \"character\" and \"everybody\" in the list, which is why they appear multiple times in the top 10.",
+    "sec": 15.486486196517944,
+    "steps": 76,
+    "hits": [
+     1392284,
+     1772623
+    ]
+   },
+   "ssa2": {
+    "score": 0.6,
+    "pred": "1. **everybody** - 44 times  \n2. **upstairs** - 36 times  \n3. **rent** - 35 times  \n4. **nobody** - 34 times  \n5. **character** - 33 times  \n6. **protocol** - 32 times  \n7. **upstairs** - 32 times (repeated)  \n8. **welcome** - 31 times  \n9. **tattler** - 30 times  \n10. **tattler** -",
+    "sec": 50.27779030799866,
+    "steps": 120,
+    "hits": [
+     2256684,
+     2810418
+    ]
+   },
+   "all16-all": {
+    "score": 0.5,
+    "pred": "1. **everybody**  \n2. **upstairs**  \n3. **upstairs** (appears twice)  \n4. **title**  \n5. **nursing**  \n6. **upstairs** (appears three times)  \n7. **protocol**  \n8. **upstairs** (appears four times)  \n9. **nursing** (appears twice)  \n10. **upstairs** (appears five times)\n\nGiven the frequency, \"upstai",
+    "sec": 47.42678117752075,
+    "steps": 120,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 22,
+   "refs": [
+    "designer",
+    "mineshaft",
+    "moment",
+    "medium",
+    "medication",
+    "galley",
+    "ossified",
+    "prestige",
+    "cocktail",
+    "majority"
+   ],
+   "sha256_input": "012355b79499e9c784b30caaa591987efc99dcd26d328a8bc029363437b07fbe",
+   "n_tokens": 32452,
+   "prefix_tokens": 32196,
+   "prefill_sec": 67.01249408721924,
+   "exact-all": {
+    "score": 0.8,
+    "pred": "1. **moment**  \n2. **medium**  \n3. **mineshaft**  \n4. **designer**  \n5. **galley**  \n6. **cocktail**  \n7. **majority**  \n8. **medication**  \n9. **coastline** (Note: \"coastline\" does not appear in the list, so this is a placeholder for a word that might appear frequently but is not present in the pro",
+    "sec": 46.54741334915161,
+    "steps": 120,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.6,
+    "pred": "1. **moment**  \n2. **mineshaft**  \n3. **medium**  \n4. **designer**  \n5. **galley**  \n6. **medication**  \n7. **puzzle**  \n8. **mineshaft** (repeated)  \n9. **mineshaft** (repeated)  \n10. **mineshaft** (repeated)\n\nIt appears that \"mineshaft\" is the most common word, appearing multiple times in the list",
+    "sec": 21.0936496257782,
+    "steps": 107,
+    "hits": [
+     2006922,
+     2509858
+    ]
+   },
+   "ssa2": {
+    "score": 0.6,
+    "pred": "1. **medium**  \n2. **moment**  \n3. **medication**  \n4. **mineshaft**  \n5. **designer**  \n6. **galley**  \n7. **puzzle**  \n8. **meditation**  \n9. **meddle**  \n10. **meditation**  \n\nIt appears there might be some repetition or typo in the list, as \"meditation\" is listed twice. If you can clarify or cor",
+    "sec": 47.15587306022644,
+    "steps": 111,
+    "hits": [
+     2048392,
+     2564318
+    ]
+   },
+   "all16-all": {
+    "score": 0.8,
+    "pred": "1. **moment**  \n2. **medium**  \n3. **medication**  \n4. **designer**  \n5. **galley**  \n6. **majority**  \n7. **mineshaft**  \n8. **cocktail**  \n9. **nurse**  \n10. **galley**  \n\nNote: The word \"galley\" appears twice in the top 10, but it is the same word.",
+    "sec": 38.07765007019043,
+    "steps": 96,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 23,
+   "refs": [
+    "saucer",
+    "operator",
+    "anime",
+    "brushfire",
+    "pace",
+    "garment",
+    "woman",
+    "arcade",
+    "bout",
+    "emerald"
+   ],
+   "sha256_input": "be04aac7a1b0c09cc93969fc973ff8e8c5dd73e41870cfdac3b5d6922e4487d4",
+   "n_tokens": 32649,
+   "prefix_tokens": 32393,
+   "prefill_sec": 68.09870028495789,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "1. **operator**  \n2. **woman**  \n3. **bout**  \n4. **emerald**  \n5. **saucer**  \n6. **pace**  \n7. **garment**  \n8. **anime**  \n9. **brushfire**  \n10. **arcade**",
+    "sec": 27.265368461608887,
+    "steps": 67,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.8,
+    "pred": "1. woman  \n2. operator  \n3. bout  \n4. saucer  \n5. arcade  \n6. brushfire  \n7. pace  \n8. emerald  \n9. pain  \n10. pencil",
+    "sec": 9.827045679092407,
+    "steps": 45,
+    "hits": [
+     807261,
+     1061505
+    ]
+   },
+   "ssa2": {
+    "score": 0.8,
+    "pred": "1. woman  \n2. operator  \n3. bout  \n4. saucer  \n5. arcade  \n6. emerald  \n7. pace  \n8. brushfire  \n9. testy  \n10. operator  \n\nIt appears that \"operator\" is the most common word, appearing multiple times in the list.",
+    "sec": 32.2505087852478,
+    "steps": 66,
+    "hits": [
+     1211672,
+     1558355
+    ]
+   },
+   "all16-all": {
+    "score": 0.7,
+    "pred": "1. woman  \n2. operator  \n3. arcade  \n4. bout  \n5. saucer  \n6. emerald  \n7. pace  \n8. pain  \n9. emery  \n10. pain",
+    "sec": 19.46491050720215,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 24,
+   "refs": [
+    "cravat",
+    "generation",
+    "landmine",
+    "pirate",
+    "railway",
+    "custom",
+    "temp",
+    "basketball",
+    "open",
+    "raspy"
+   ],
+   "sha256_input": "871f3f8d154b3264c0b005ac47877bd6c8fe7eaf5f5d8b83dd721a8895f60fad",
+   "n_tokens": 32455,
+   "prefix_tokens": 32199,
+   "prefill_sec": 68.46178770065308,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "1. **temp**  \n2. **generation**  \n3. **custom**  \n4. **landmine**  \n5. **cravat**  \n6. **railway**  \n7. **basketball**  \n8. **raspy**  \n9. **pirate**  \n10. **open**",
+    "sec": 27.911839246749878,
+    "steps": 69,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.8,
+    "pred": "1. **temp**  \n2. **generation**  \n3. **custom**  \n4. **railway**  \n5. **landmine**  \n6. **cravat**  \n7. **open**  \n8. **pirate**  \n9. **tumble**  \n10. **trend**",
+    "sec": 14.074871301651001,
+    "steps": 69,
+    "hits": [
+     1275653,
+     1617023
+    ]
+   },
+   "ssa2": {
+    "score": 0.8,
+    "pred": "1. **temp**  \n2. **generation**  \n3. **custom**  \n4. **railway**  \n5. **cravat**  \n6. **landmine**  \n7. **open**  \n8. **pirate**  \n9. **tumble**  \n10. **landmine**  \n\nNote: The word \"landmine\" appears twice in the top 10, but it is the same word. If you want distinct words, \"tumble\" would be the 11t",
+    "sec": 48.109928131103516,
+    "steps": 115,
+    "hits": [
+     2135590,
+     2662927
+    ]
+   },
+   "all16-all": {
+    "score": 0.7,
+    "pred": "1. temp  \n2. generation  \n3. pirate  \n4. landmine  \n5. cravat  \n6. open  \n7. railway  \n8. pirate  \n9. temp  \n10. temp  \n\nThe word \"temp\" appears the most frequently, followed closely by \"generation\" and \"pirate.\"",
+    "sec": 27.479111433029175,
+    "steps": 67,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 25,
+   "refs": [
+    "bias",
+    "frighten",
+    "blackbird",
+    "dark",
+    "force",
+    "decoder",
+    "trumpet",
+    "drip",
+    "fearless",
+    "committee"
+   ],
+   "sha256_input": "1dbe3bbe2f1e610fcae93d4dfca05e291032bed16bd305710724f56fe5a1b04c",
+   "n_tokens": 32535,
+   "prefix_tokens": 32279,
+   "prefill_sec": 68.07162547111511,
+   "exact-all": {
+    "score": 0.5,
+    "pred": "1. blackbird  \n2. force  \n3. fear  \n4. committee  \n5. dark  \n6. drip  \n7. fear  \n8. blackbird  \n9. fear  \n10. blackbird  \n\nIt appears that \"blackbird\" is the most common word, appearing multiple times, followed closely by \"force\" and \"fear.\"",
+    "sec": 29.750672578811646,
+    "steps": 74,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.7,
+    "pred": "1. **blackbird**  \n2. **force**  \n3. **frighten**  \n4. **committee**  \n5. **dark**  \n6. **decoder**  \n7. **trumpet**  \n8. **sleeve** (Note: \"sleeve\" appears to be a typo and should likely be \"sleuth\" or another word)  \n9. **tote** (Note: \"tote\" appears to be a typo and should likely be \"tote\" or ano",
+    "sec": 23.511770963668823,
+    "steps": 120,
+    "hits": [
+     2289154,
+     2853485
+    ]
+   },
+   "ssa2": {
+    "score": 0.5,
+    "pred": "1. blackbird  \n2. fear  \n3. force  \n4. committee  \n5. frighten  \n6. dark  \n7. fear  \n8. dark  \n9. fear  \n10. dark  \n\nIt appears that \"dark\" and \"fear\" are the most common words, each appearing multiple times.",
+    "sec": 32.095606327056885,
+    "steps": 67,
+    "hits": [
+     1220000,
+     1561807
+    ]
+   },
+   "all16-all": {
+    "score": 0.5,
+    "pred": "1. blackbird  \n2. force  \n3. committee  \n4. fear  \n5. dark  \n6. drip  \n7. fear  \n8. dark  \n9. fear  \n10. dark  \n\nIt appears that \"dark\" and \"fear\" are the most frequently occurring words, each appearing multiple times, with \"dark\" being the most common overall.",
+    "sec": 31.21327543258667,
+    "steps": 77,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 26,
+   "refs": [
+    "agreeable",
+    "helicopter",
+    "oar",
+    "fertilizer",
+    "pollution",
+    "basket",
+    "disappear",
+    "kitty",
+    "sow",
+    "gherkin"
+   ],
+   "sha256_input": "70188a748f8426c168f07265069830cf0a1bedaa4c4573fccc460880a9bb6915",
+   "n_tokens": 32576,
+   "prefix_tokens": 32320,
+   "prefill_sec": 67.62521815299988,
+   "exact-all": {
+    "score": 0.5,
+    "pred": "1. **oar**  \n2. **kitty**  \n3. **pollution**  \n4. **kettle** (Note: \"kettle\" is not in the provided list, so this might be a typo or error in the question. The correct word could be \"kite,\" \"kit,\" or another word that was likely intended but misspelled.)  \n5. **gherkin**  \n6. **sow**  \n7. **agreemen",
+    "sec": 46.65513896942139,
+    "steps": 120,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.6,
+    "pred": "1. gherkin  \n2. oar  \n3. agreeable  \n4. pollution  \n5. kitty  \n6. basket  \n7. disagree  \n8. mechanic  \n9. oar  \n10. oar  \n\nNote: The word \"oar\" appears three times in the list, making it the most frequent word.",
+    "sec": 14.39670467376709,
+    "steps": 71,
+    "hits": [
+     1309897,
+     1678925
+    ]
+   },
+   "ssa2": {
+    "score": 0.6,
+    "pred": "1. **oar**  \n2. **kitty**  \n3. **pollution**  \n4. **sow**  \n5. **agreeable**  \n6. **basket**  \n7. **giraffe**  \n8. **towel** (Note: \"towel\" appears as \"towel\" in the list, but it seems to be a typo and should be \"tortilla\" based on the context)  \n9. **garden** (Note: \"garden\" appears as \"garden\" in ",
+    "sec": 50.07460021972656,
+    "steps": 120,
+    "hits": [
+     2226558,
+     2775950
+    ]
+   },
+   "all16-all": {
+    "score": 0.6,
+    "pred": "1. **oar** - 44 occurrences  \n2. **kitty** - 43 occurrences  \n3. **pollution** - 42 occurrences  \n4. **sow** - 41 occurrences  \n5. **gherkin** - 40 occurrences  \n6. **agreement** - 39 occurrences  \n7. **basket** - 38 occurrences  \n8. **poll** - 37 occurrences  \n9. **caterpillar** - 36 occurrences  \n",
+    "sec": 47.347529888153076,
+    "steps": 120,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 27,
+   "refs": [
+    "coyote",
+    "tilt",
+    "molar",
+    "accelerator",
+    "dolphin",
+    "pavement",
+    "jealousy",
+    "iris",
+    "workable",
+    "chairman"
+   ],
+   "sha256_input": "17164976e5a0bebc62a94c76e3be43a6e7cb9e37118c6f188677b55b163b4432",
+   "n_tokens": 32533,
+   "prefix_tokens": 32277,
+   "prefill_sec": 68.1392149925232,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "1. **accelerator**  \n2. **pavement**  \n3. **jealousy**  \n4. **iris**  \n5. **coyote**  \n6. **molar**  \n7. **tilt**  \n8. **workable**  \n9. **chairman**  \n10. **dolphin**",
+    "sec": 30.101386070251465,
+    "steps": 75,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.6,
+    "pred": "1. **pavement**  \n2. **coyote**  \n3. **iris**  \n4. **accelerator**  \n5. **workable**  \n6. **jealousy**  \n7. **pavement** (repeated)  \n8. **coyote** (repeated)  \n9. **iris** (repeated)  \n10. **pavement** (repeated)  \n\nIt appears that \"pavement\" is the most common word, appearing multiple times in the",
+    "sec": 22.25853157043457,
+    "steps": 114,
+    "hits": [
+     2150512,
+     2677986
+    ]
+   },
+   "ssa2": {
+    "score": 0.6,
+    "pred": "1. **pavement**  \n2. **coyote**  \n3. **iris**  \n4. **accelerator**  \n5. **workable**  \n6. **jealousy**  \n7. **pavement** (repeated)  \n8. **pavement** (repeated)  \n9. **pavement** (repeated)  \n10. **pavement** (repeated)\n\nIt appears that \"pavement\" is the most frequently occurring word, appearing mul",
+    "sec": 48.490304946899414,
+    "steps": 116,
+    "hits": [
+     2171879,
+     2702621
+    ]
+   },
+   "all16-all": {
+    "score": 0.7,
+    "pred": "1. **pavement**  \n2. **coyote**  \n3. **iris**  \n4. **accelerator**  \n5. **jealousy**  \n6. **molar**  \n7. **chairman**  \n8. **iris**  \n9. **iris**  \n10. **pavement**  \n\nIt appears that \"pavement\" and \"iris\" are tied for the second and third most common words, each appearing multiple times.",
+    "sec": 40.3902952671051,
+    "steps": 102,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 28,
+   "refs": [
+    "conceive",
+    "puggle",
+    "fedelini",
+    "foal",
+    "cry",
+    "exposition",
+    "survival",
+    "crime",
+    "damaging",
+    "guerrilla"
+   ],
+   "sha256_input": "034efff4dc34080e7779e3e26149a5758e9ef5ceb59e93b735cd3e5b22efb355",
+   "n_tokens": 32608,
+   "prefix_tokens": 32352,
+   "prefill_sec": 67.51990151405334,
+   "exact-all": {
+    "score": 0.3,
+    "pred": "1. **foal**  \n2. **cry**  \n3. **foal**  \n4. **foal**  \n5. **cry**  \n6. **guerrilla**  \n7. **foal**  \n8. **cry**  \n9. **foal**  \n10. **cry**\n\nIt appears that \"foal\" and \"cry\" are the most frequently occurring words in the list, each appearing multiple times.",
+    "sec": 37.29818844795227,
+    "steps": 95,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.4,
+    "pred": "1. **foal**  \n2. **cry**  \n3. **guerrilla**  \n4. **fedelini**  \n5. **puzzle**  \n6. **foal**  \n7. **foal**  \n8. **cry**  \n9. **cry**  \n10. **foal**  \n\nIt appears that \"foal\" is the most common word, appearing multiple times in the list. The word \"cry\" is also very frequent, appearing four times. The ",
+    "sec": 23.77929139137268,
+    "steps": 120,
+    "hits": [
+     2295771,
+     2858907
+    ]
+   },
+   "ssa2": {
+    "score": 0.6,
+    "pred": "1. foal  \n2. fedelini  \n3. puggle  \n4. cry  \n5. survival  \n6. guerrilla  \n7. fedelini  \n8. fedelini  \n9. fedelini  \n10. fedelini  \n\nIt appears that \"fedelini\" is the most common word, appearing 10 times. The next most common words are \"foal\" and \"puggle,\" each appearing twice.",
+    "sec": 42.38802933692932,
+    "steps": 95,
+    "hits": [
+     1761958,
+     2229416
+    ]
+   },
+   "all16-all": {
+    "score": 0.8,
+    "pred": "1. foal  \n2. fedelini  \n3. survival  \n4. crime  \n5. puggle  \n6. cry  \n7. exposition  \n8. guerrilla  \n9. fedelini  \n10. fedelini  \n\nNote: The word \"fedelini\" appears three times in the top 10, which is likely an error in the provided list.",
+    "sec": 32.72953772544861,
+    "steps": 81,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 29,
+   "refs": [
+    "raffle",
+    "rhetorical",
+    "separation",
+    "punishment",
+    "peaceful",
+    "enactment",
+    "thread",
+    "illusion",
+    "likelihood",
+    "mysterious"
+   ],
+   "sha256_input": "1e449eb4b240034d06fc4475c6a869e09b63836692314b5ad9c73c2135adf343",
+   "n_tokens": 32372,
+   "prefix_tokens": 32116,
+   "prefill_sec": 66.8189344406128,
+   "exact-all": {
+    "score": 0.1,
+    "pred": "1. **thread**  \n2. **thread**  \n3. **thread**  \n4. **thread**  \n5. **thread**  \n6. **thread**  \n7. **thread**  \n8. **thread**  \n9. **thread**  \n10. **thread**\n\nIt appears that \"thread\" is the overwhelmingly most common word in this list, appearing more than any other word.",
+    "sec": 33.540913820266724,
+    "steps": 85,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.5,
+    "pred": "1. **thread**  \n2. **likelihood**  \n3. **raffle**  \n4. **punishment**  \n5. **spectrum**  \n6. **reduction**  \n7. **mysterious**  \n8. **childhood**  \n9. **enforcement**  \n10. **rethinking**  \n\nNote: The word \"spectrum\" and \"reduction\" are not present in the provided list, so the actual top 10 words wo",
+    "sec": 23.531314373016357,
+    "steps": 118,
+    "hits": [
+     2221905,
+     2775525
+    ]
+   },
+   "ssa2": {
+    "score": 0.3,
+    "pred": "1. **thread**  \n2. **likelihood**  \n3. **punishment**  \n4. **spectrum**  \n5. **thread** (appears again)  \n6. **thread** (appears again)  \n7. **thread** (appears again)  \n8. **thread** (appears again)  \n9. **thread** (appears again)  \n10. **thread** (appears again)\n\nIt appears that \"thread\" is the mo",
+    "sec": 47.56496000289917,
+    "steps": 113,
+    "hits": [
+     2083445,
+     2603406
+    ]
+   },
+   "all16-all": {
+    "score": 0.2,
+    "pred": "1. **thread**  \n2. **punishment**  \n3. **thread** (appears multiple times, likely a repetition or typo)  \n4. **thread**  \n5. **thread**  \n6. **thread**  \n7. **thread**  \n8. **thread**  \n9. **thread**  \n10. **thread**  \n\nIt appears that \"thread\" is overwhelmingly the most common word, likely due to r",
+    "sec": 44.962498903274536,
+    "steps": 115,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 30,
+   "refs": [
+    "cartload",
+    "grammar",
+    "pilgrim",
+    "tooth",
+    "mama",
+    "church",
+    "movement",
+    "brass",
+    "redirect",
+    "rugby"
+   ],
+   "sha256_input": "577f888b6e185510f06848287a7f3cedbddce073a52f280b6688d5c4e3ac335b",
+   "n_tokens": 32393,
+   "prefix_tokens": 32137,
+   "prefill_sec": 67.25813508033752,
+   "exact-all": {
+    "score": 0.8,
+    "pred": "1. movement  \n2. mama  \n3. cartload  \n4. grammar  \n5. church  \n6. rugby  \n7. tooth  \n8. pilot  \n9. brass  \n10. pulley  \n\n(Note: The word \"pilot\" was not present in the original list provided, so it may be a typo or an error in the generated list. The correct word could be \"pulp\" or another word that",
+    "sec": 38.011494159698486,
+    "steps": 97,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.7,
+    "pred": "1. movement  \n2. cartload  \n3. mama  \n4. church  \n5. grammar  \n6. tooth  \n7. rugby  \n8. watermelon  \n9. day  \n10. pilot",
+    "sec": 10.594939708709717,
+    "steps": 44,
+    "hits": [
+     769175,
+     1012783
+    ]
+   },
+   "ssa2": {
+    "score": 0.7,
+    "pred": "1. **movement**  \n2. **mama**  \n3. **cartload**  \n4. **pilgrim**  \n5. **brass**  \n6. **tooth**  \n7. **church**  \n8. **student**  \n9. **process**  \n10. **tongue** (Note: \"tongue\" is not in the list, but \"process\" appears frequently)",
+    "sec": 39.82013463973999,
+    "steps": 91,
+    "hits": [
+     1660566,
+     2087509
+    ]
+   },
+   "all16-all": {
+    "score": 0.9,
+    "pred": "1. movement  \n2. mama  \n3. church  \n4. cartload  \n5. grammar  \n6. rugby  \n7. tooth  \n8. pilgrim  \n9. brass  \n10. temple",
+    "sec": 19.08873438835144,
+    "steps": 44,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "cwe",
+   "index": 31,
+   "refs": [
+    "heaven",
+    "screeching",
+    "leg",
+    "drug",
+    "divert",
+    "godly",
+    "arena",
+    "patent",
+    "enterprise",
+    "stuff"
+   ],
+   "sha256_input": "2f35976e662b5899a654cf196f52f2df24326ee8fadb0e7bcbd101e53d8efd6b",
+   "n_tokens": 32469,
+   "prefix_tokens": 32213,
+   "prefill_sec": 67.56392765045166,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "1. **screeching**  \n2. **leg**  \n3. **stuff**  \n4. **arena**  \n5. **drug**  \n6. **godly**  \n7. **enterprise**  \n8. **patent**  \n9. **divert**  \n10. **heaven**",
+    "sec": 27.50491166114807,
+    "steps": 68,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.9,
+    "pred": "1. screeching  \n2. enterprise  \n3. leg  \n4. heaven  \n5. stuff  \n6. divert  \n7. drug  \n8. arena  \n9. godly  \n10. leg",
+    "sec": 9.80879831314087,
+    "steps": 45,
+    "hits": [
+     810897,
+     1059298
+    ]
+   },
+   "ssa2": {
+    "score": 0.7,
+    "pred": "1. **screeching**  \n2. **leg**  \n3. **stuff**  \n4. **enterprise**  \n5. **arena**  \n6. **drug**  \n7. **godly**  \n8. **soda** (Note: \"soda\" appears to be a typo and should likely be \"godly\" or another word)  \n9. **godly** (repeated)  \n10. **screeching** (repeated)\n\nIt appears there are some repeated o",
+    "sec": 49.879003286361694,
+    "steps": 120,
+    "hits": [
+     2261138,
+     2806563
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "1. **divert**  \n2. **leg**  \n3. **stuff**  \n4. **arena**  \n5. **screeching**  \n6. **drug**  \n7. **enterprise**  \n8. **patent**  \n9. **godly**  \n10. **heaven**",
+    "sec": 27.905224323272705,
+    "steps": 68,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 0,
+   "refs": [
+    "France",
+    "France",
+    "France",
+    "France"
+   ],
+   "sha256_input": "1e1cb4aa4493c156c4fd1c68573f5d289c967019486baa1be8e962bd4cfc2d91",
+   "n_tokens": 29832,
+   "prefix_tokens": 29576,
+   "prefill_sec": 58.84719967842102,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "Normandy is located in France.",
+    "sec": 5.379454135894775,
+    "steps": 8,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "Normandy is located in France.",
+    "sec": 2.711049795150757,
+    "steps": 8,
+    "hits": [
+     101660,
+     142601
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "Normandy is located in France.",
+    "sec": 8.72602367401123,
+    "steps": 8,
+    "hits": [
+     101698,
+     142788
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "Normandy is located in France.",
+    "sec": 5.65182638168335,
+    "steps": 8,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 1,
+   "refs": [
+    "10th and 11th centuries",
+    "in the 10th and 11th centuries",
+    "10th and 11th centuries",
+    "10th and 11th centuries"
+   ],
+   "sha256_input": "421baa9040d985c9fb3d92bec8f5c2f342f187bab7c737c0543ee40484599c3f",
+   "n_tokens": 30561,
+   "prefix_tokens": 30305,
+   "prefill_sec": 62.624094009399414,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "The Normans were in Normandy from the 10th and 11th centuries.",
+    "sec": 9.944707155227661,
+    "steps": 21,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "The Normans were in Normandy from the 10th and 11th centuries.",
+    "sec": 5.171517610549927,
+    "steps": 21,
+    "hits": [
+     320082,
+     411313
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "The Normans were in Normandy from the 10th and 11th centuries.",
+    "sec": 13.17447566986084,
+    "steps": 21,
+    "hits": [
+     321029,
+     412467
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "The Normans were in Normandy from the 10th and 11th centuries.",
+    "sec": 10.192872524261475,
+    "steps": 21,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 2,
+   "refs": [
+    "Denmark, Iceland and Norway",
+    "Denmark, Iceland and Norway",
+    "Denmark, Iceland and Norway",
+    "Denmark, Iceland and Norway"
+   ],
+   "sha256_input": "738321ed07ce8aa0154930eaa17ce04d117800e28bbe1acfb8604b7d7341114b",
+   "n_tokens": 31563,
+   "prefix_tokens": 31307,
+   "prefill_sec": 66.29915237426758,
+   "exact-all": {
+    "score": 0.0,
+    "pred": "The Norse originated from Denmark, Iceland, and Norway.",
+    "sec": 7.044891119003296,
+    "steps": 12,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.0,
+    "pred": "Denmark, Iceland, and Norway.",
+    "sec": 2.833630084991455,
+    "steps": 8,
+    "hits": [
+     106614,
+     154112
+    ]
+   },
+   "ssa2": {
+    "score": 0.0,
+    "pred": "Denmark, Iceland, and Norway.",
+    "sec": 9.200586557388306,
+    "steps": 8,
+    "hits": [
+     106117,
+     153836
+    ]
+   },
+   "all16-all": {
+    "score": 0.0,
+    "pred": "The Norse originated from Denmark, Iceland, and Norway.",
+    "sec": 7.180402040481567,
+    "steps": 12,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 3,
+   "refs": [
+    "Rollo",
+    "Rollo",
+    "Rollo",
+    "Rollo"
+   ],
+   "sha256_input": "450f899d3d558b8b85057475dd18726640b5a0ede211ee934cdb6b4fba0657af",
+   "n_tokens": 32482,
+   "prefix_tokens": 32226,
+   "prefill_sec": 69.70524621009827,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "Rollo",
+    "sec": 3.890124797821045,
+    "steps": 3,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "Rollo",
+    "sec": 1.9062516689300537,
+    "steps": 3,
+    "hits": [
+     17031,
+     42530
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "Rollo",
+    "sec": 7.295294284820557,
+    "steps": 3,
+    "hits": [
+     17201,
+     42643
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "Rollo",
+    "sec": 4.003084897994995,
+    "steps": 3,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 4,
+   "refs": [
+    "10th century",
+    "the first half of the 10th century",
+    "10th",
+    "10th"
+   ],
+   "sha256_input": "8ae48522ce194c8e5538cbba504afb86fcd7f1a7f37e71d508ec25488203c19f",
+   "n_tokens": 31858,
+   "prefix_tokens": 31602,
+   "prefill_sec": 68.31531763076782,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "The distinct cultural and ethnic identity of the Normans emerged initially in the first half of the 10th century.",
+    "sec": 11.60126781463623,
+    "steps": 25,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "10th century",
+    "sec": 2.4078216552734375,
+    "steps": 6,
+    "hits": [
+     72021,
+     105949
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "The distinct cultural and ethnic identity of the Normans emerged initially in the first half of the 10th century.",
+    "sec": 14.428343772888184,
+    "steps": 25,
+    "hits": [
+     411408,
+     521235
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "The distinct cultural and ethnic identity of the Normans emerged initially in the first half of the 10th century.",
+    "sec": 11.900797605514526,
+    "steps": 25,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 5,
+   "refs": [
+    "William the Conqueror",
+    "William the Conqueror",
+    "William the Conqueror"
+   ],
+   "sha256_input": "41c3bbc11ea9fe2c20bd2864c4eeb176daa0e9d1cd645f0cc9699784e9c2020e",
+   "n_tokens": 32420,
+   "prefix_tokens": 32164,
+   "prefill_sec": 70.57392740249634,
+   "exact-all": {
+    "score": 0.0,
+    "pred": "Duke William II of Normandy",
+    "sec": 5.2753212451934814,
+    "steps": 7,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.0,
+    "pred": "Duke William II of Normandy",
+    "sec": 2.628061056137085,
+    "steps": 7,
+    "hits": [
+     82114,
+     119659
+    ]
+   },
+   "ssa2": {
+    "score": 0.0,
+    "pred": "Duke William II of Normandy",
+    "sec": 8.519819498062134,
+    "steps": 7,
+    "hits": [
+     82812,
+     120873
+    ]
+   },
+   "all16-all": {
+    "score": 0.0,
+    "pred": "Duke William II of Normandy",
+    "sec": 5.426581382751465,
+    "steps": 7,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 6,
+   "refs": [
+    "Richard I",
+    "Richard I",
+    "Richard I"
+   ],
+   "sha256_input": "9df398ab2b5feb50f518d31a47266a9c37dd27abb8ee5365f62166b99672c965",
+   "n_tokens": 30559,
+   "prefix_tokens": 30303,
+   "prefill_sec": 64.17976427078247,
+   "exact-all": {
+    "score": 0.0,
+    "pred": "The duchy of Normandy was ruled by the Norman rulers, who included Duke William II of Normandy (also known as William the Conqueror)",
+    "sec": 13.946714401245117,
+    "steps": 32,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.0,
+    "pred": "The duchy of Normandy was ruled by the Norman rulers, with Duke William II of Normandy (also known as William the Conqueror) being",
+    "sec": 7.267067193984985,
+    "steps": 32,
+    "hits": [
+     536776,
+     667723
+    ]
+   },
+   "ssa2": {
+    "score": 0.0,
+    "pred": "The duchy of Normandy was ruled by the Norman rulers, with Duke William II of Normandy conquering England in 1066.",
+    "sec": 16.361124753952026,
+    "steps": 32,
+    "hits": [
+     514092,
+     644296
+    ]
+   },
+   "all16-all": {
+    "score": 0.0,
+    "pred": "The duchy of Normandy was ruled by Duke William II of Normandy, also known as William the Conqueror, who conquered England in 1",
+    "sec": 14.33924412727356,
+    "steps": 32,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 7,
+   "refs": [
+    "Catholic",
+    "Catholic orthodoxy",
+    "Catholic"
+   ],
+   "sha256_input": "3395b426443e5b2f7bdaaa8dda1c27ae1e1a6497b388ff3b5cd601f18d2bbd26",
+   "n_tokens": 31525,
+   "prefix_tokens": 31269,
+   "prefill_sec": 67.14707708358765,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "The Normans adopted Catholic orthodoxy into which they assimilated.",
+    "sec": 7.66978120803833,
+    "steps": 14,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "The Normans adopted Catholic orthodoxy and became exponents of the Catholic faith.",
+    "sec": 4.406804084777832,
+    "steps": 17,
+    "hits": [
+     271209,
+     354260
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "The Normans adopted Catholic orthodoxy and became exponents of the Catholic faith.",
+    "sec": 12.040625810623169,
+    "steps": 17,
+    "hits": [
+     272028,
+     355235
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "The Normans adopted Catholic orthodoxy into which they assimilated.",
+    "sec": 7.8668787479400635,
+    "steps": 14,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 8,
+   "refs": [
+    "Viking",
+    "Norseman, Viking",
+    "Norseman, Viking"
+   ],
+   "sha256_input": "801150866205183fbcba1e1bfb935d2dbf0804d12f462b1c91c5cdc0657d2b5d",
+   "n_tokens": 32703,
+   "prefix_tokens": 32447,
+   "prefill_sec": 71.03195691108704,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "The original meaning of the word Norman is \"Norseman, Viking.\"",
+    "sec": 8.619633436203003,
+    "steps": 16,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "The original meaning of the word Norman is \"Norseman, Viking.\"",
+    "sec": 4.276090621948242,
+    "steps": 16,
+    "hits": [
+     248717,
+     327977
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "The original meaning of the word Norman is \"Norseman, Viking.\"",
+    "sec": 11.885253190994263,
+    "steps": 16,
+    "hits": [
+     248727,
+     327909
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "The original meaning of the word Norman is \"Norseman, Viking.\"",
+    "sec": 8.863323211669922,
+    "steps": 16,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 9,
+   "refs": [
+    "9th century",
+    "9th century",
+    "9th century"
+   ],
+   "sha256_input": "a3aeea8873e540c924b985483f0b6864452520df7b14ae8e76bb5a29feea70ae",
+   "n_tokens": 31679,
+   "prefix_tokens": 31423,
+   "prefill_sec": 67.96099519729614,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "9th century",
+    "sec": 4.500879287719727,
+    "steps": 5,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "9th century",
+    "sec": 2.241184949874878,
+    "steps": 5,
+    "hits": [
+     54352,
+     86619
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "9th century",
+    "sec": 7.768972396850586,
+    "steps": 5,
+    "hits": [
+     54537,
+     86803
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "9th century",
+    "sec": 4.62426233291626,
+    "steps": 5,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 10,
+   "refs": [
+    "911",
+    "911",
+    "911"
+   ],
+   "sha256_input": "d6b5e0861391c5a0a7fcc6495482b551b84c3e587ffba1af82e7d6d732114531",
+   "n_tokens": 30926,
+   "prefix_tokens": 30670,
+   "prefill_sec": 65.15610194206238,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "The Duchy of Normandy was founded in 911.",
+    "sec": 7.86896538734436,
+    "steps": 15,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "The Duchy of Normandy was founded in 911.",
+    "sec": 4.1865174770355225,
+    "steps": 15,
+    "hits": [
+     225339,
+     294137
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "The Duchy of Normandy was founded in 911.",
+    "sec": 10.993957042694092,
+    "steps": 15,
+    "hits": [
+     225076,
+     294088
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "The Duchy of Normandy was founded in 911.",
+    "sec": 8.058934450149536,
+    "steps": 15,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 11,
+   "refs": [
+    "King Charles III",
+    "King Charles III",
+    "King Charles III"
+   ],
+   "sha256_input": "3589de003e76d161841acce7bc56f39ac9fa00168c2f79e51149175505c5ae5b",
+   "n_tokens": 32389,
+   "prefix_tokens": 32133,
+   "prefill_sec": 70.37980628013611,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "King Charles III of West Francia.",
+    "sec": 6.053664207458496,
+    "steps": 9,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "King Charles III of West Francia.",
+    "sec": 3.0369205474853516,
+    "steps": 9,
+    "hits": [
+     124337,
+     172277
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "King Charles III of West Francia.",
+    "sec": 9.19612431526184,
+    "steps": 9,
+    "hits": [
+     124291,
+     172727
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "King Charles III of West Francia.",
+    "sec": 6.197140455245972,
+    "steps": 9,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 12,
+   "refs": [
+    "Seine",
+    "Epte",
+    "Seine"
+   ],
+   "sha256_input": "ec9f4b4996ffe30705dd91bf00389cfe8a48d2567801c2ea109a01866c33561b",
+   "n_tokens": 31859,
+   "prefix_tokens": 31603,
+   "prefill_sec": 68.49970531463623,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "river Epte",
+    "sec": 4.168462514877319,
+    "steps": 4,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "River Epte",
+    "sec": 2.0755321979522705,
+    "steps": 4,
+    "hits": [
+     35842,
+     67075
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "river Epte",
+    "sec": 7.592530965805054,
+    "steps": 4,
+    "hits": [
+     36013,
+     67410
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "river Epte",
+    "sec": 4.285045862197876,
+    "steps": 4,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 13,
+   "refs": [
+    "Rollo",
+    "Rollo",
+    "Rollo"
+   ],
+   "sha256_input": "d5bc0705f7677853c203258bfc55c426ae4327846294db5b07b7811a2b694e8b",
+   "n_tokens": 32245,
+   "prefix_tokens": 31989,
+   "prefill_sec": 69.35814452171326,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "Rollo",
+    "sec": 3.8587706089019775,
+    "steps": 3,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "Rollo",
+    "sec": 1.9034171104431152,
+    "steps": 3,
+    "hits": [
+     17209,
+     42958
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "Rollo",
+    "sec": 7.273719787597656,
+    "steps": 3,
+    "hits": [
+     17132,
+     42761
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "Rollo",
+    "sec": 3.9522764682769775,
+    "steps": 3,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 14,
+   "refs": [
+    "Catholicism",
+    "Catholicism",
+    "Catholicism"
+   ],
+   "sha256_input": "99bf2d9e113856fc370aa32a8bf34d7235e472ff0242bed28d626f087bab08de",
+   "n_tokens": 30982,
+   "prefix_tokens": 30726,
+   "prefill_sec": 65.21644043922424,
+   "exact-all": {
+    "score": 0.0,
+    "pred": "The descendants of Rollo's Vikings and their Frankish wives replaced the Norse religion with Christianity.",
+    "sec": 9.617525339126587,
+    "steps": 20,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "The Norman religion was Catholicism (Christianity).",
+    "sec": 3.3418149948120117,
+    "steps": 11,
+    "hits": [
+     155775,
+     212038
+    ]
+   },
+   "ssa2": {
+    "score": 0.0,
+    "pred": "The descendants of Rollo's Vikings and their Frankish wives replaced the Norse religion with Christianity.",
+    "sec": 12.835841417312622,
+    "steps": 20,
+    "hits": [
+     308882,
+     402413
+    ]
+   },
+   "all16-all": {
+    "score": 0.0,
+    "pred": "The descendants of Rollo's Vikings and their Frankish wives replaced the Norse religion with Christianity.",
+    "sec": 9.839789152145386,
+    "steps": 20,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 15,
+   "refs": [
+    "north",
+    "the north",
+    "north"
+   ],
+   "sha256_input": "506088031f90801dad380ecef2874d73cb2f7abf4f729c2a55919e8390199821",
+   "n_tokens": 31782,
+   "prefix_tokens": 31526,
+   "prefill_sec": 68.41899061203003,
+   "exact-all": {
+    "score": 0.0,
+    "pred": "Normandy",
+    "sec": 3.7935218811035156,
+    "steps": 3,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.0,
+    "pred": "Normandy",
+    "sec": 1.8934986591339111,
+    "steps": 3,
+    "hits": [
+     17114,
+     41293
+    ]
+   },
+   "ssa2": {
+    "score": 0.0,
+    "pred": "Normandy",
+    "sec": 7.1069416999816895,
+    "steps": 3,
+    "hits": [
+     17250,
+     41485
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "The Normans were located in the north of France.",
+    "sec": 7.145344257354736,
+    "steps": 12,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 16,
+   "refs": [
+    "fighting horsemen",
+    "fighting horsemen",
+    "fighting horsemen"
+   ],
+   "sha256_input": "0683db3a367521987f853457bcfba2d913e353b02df2fe181aa2cc42c1f2d3fe",
+   "n_tokens": 32045,
+   "prefix_tokens": 31789,
+   "prefill_sec": 69.04983973503113,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "fighting horsemen",
+    "sec": 4.193885564804077,
+    "steps": 4,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "fighting horsemen",
+    "sec": 2.07271409034729,
+    "steps": 4,
+    "hits": [
+     37124,
+     68157
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "fighting horsemen",
+    "sec": 7.606779098510742,
+    "steps": 4,
+    "hits": [
+     37044,
+     68197
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "fighting horsemen",
+    "sec": 4.29694128036499,
+    "steps": 4,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 17,
+   "refs": [
+    "Seljuk Turks",
+    "the Pechenegs, the Bulgars, and especially the Seljuk Turks",
+    "the Seljuk Turks"
+   ],
+   "sha256_input": "c43aa6ca77ba82d7cb04d8fdd0110f0f6dc255d9b2c823a15c8d2c6b5d46e0a6",
+   "n_tokens": 30575,
+   "prefix_tokens": 30319,
+   "prefill_sec": 63.76918315887451,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "The Seljuk Turks.",
+    "sec": 5.052143335342407,
+    "steps": 7,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "The Seljuk Turks.",
+    "sec": 2.5878970623016357,
+    "steps": 7,
+    "hits": [
+     87407,
+     127390
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "The Normans' main enemies in Italy, the Byzantine Empire, and Armenia were the Seljuk Turks.",
+    "sec": 13.850616455078125,
+    "steps": 24,
+    "hits": [
+     387674,
+     491429
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "The Normans' main enemies in Italy, the Byzantine Empire, and Armenia were the Seljuk Turks.",
+    "sec": 11.119034051895142,
+    "steps": 24,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 18,
+   "refs": [
+    "1050s",
+    "in the 1050s",
+    "in the 1050s"
+   ],
+   "sha256_input": "fc8fd2fd757af163a1443a1d1a09eddf013e62c2ed048af2b6263e35ea51d120",
+   "n_tokens": 32132,
+   "prefix_tokens": 31876,
+   "prefill_sec": 69.56740832328796,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "Herv\u00e9 served as a Byzantine general in the 1050s.",
+    "sec": 9.519440174102783,
+    "steps": 19,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "Herv\u00e9 served as a Byzantine general in the 1050s.",
+    "sec": 4.8104918003082275,
+    "steps": 19,
+    "hits": [
+     306241,
+     391617
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "Herv\u00e9 served as a Byzantine general in the 1050s.",
+    "sec": 12.526261329650879,
+    "steps": 19,
+    "hits": [
+     306586,
+     392043
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "Herv\u00e9 served as a Byzantine general in the 1050s.",
+    "sec": 9.773318767547607,
+    "steps": 19,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 19,
+   "refs": [
+    "1060s",
+    "In the 1060s",
+    "In the 1060s"
+   ],
+   "sha256_input": "9bb825625d37b715a58eaf23f930713f29add62bd95e3f1401b746e3428e5d36",
+   "n_tokens": 31096,
+   "prefix_tokens": 30840,
+   "prefill_sec": 66.0561249256134,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "In the 1060s.",
+    "sec": 6.156029939651489,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "The 1060s",
+    "sec": 2.7602884769439697,
+    "steps": 8,
+    "hits": [
+     107238,
+     151789
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "In the 1060s.",
+    "sec": 9.431837797164917,
+    "steps": 10,
+    "hits": [
+     142640,
+     195456
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "In the 1060s.",
+    "sec": 6.317473411560059,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 20,
+   "refs": [
+    "Alexius Komnenos",
+    "Alexius Komnenos",
+    "Alexius Komnenos"
+   ],
+   "sha256_input": "620f86c3e72e8895085688053d912696d1a427c2d43cf358102d4a8824cf92b5",
+   "n_tokens": 31842,
+   "prefix_tokens": 31586,
+   "prefill_sec": 68.6347074508667,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "The Byzantine general Alexius Komnenos.",
+    "sec": 6.640657186508179,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "The Byzantine general Alexius Komnenos.",
+    "sec": 3.3488070964813232,
+    "steps": 11,
+    "hits": [
+     165445,
+     227334
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "The Byzantine general Alexius Komnenos.",
+    "sec": 10.10775351524353,
+    "steps": 11,
+    "hits": [
+     165434,
+     227420
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "The Byzantine general Alexius Komnenos.",
+    "sec": 6.80515456199646,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 21,
+   "refs": [
+    "Afranji",
+    "Afranji",
+    "Afranji"
+   ],
+   "sha256_input": "8a434883a38b34afb409539b4d5a076831320f503179ac3d82bd5243cc58c06b",
+   "n_tokens": 30603,
+   "prefix_tokens": 30347,
+   "prefill_sec": 64.66347122192383,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "Afranji",
+    "sec": 4.024468660354614,
+    "steps": 4,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "Afranji",
+    "sec": 2.033156633377075,
+    "steps": 4,
+    "hits": [
+     35823,
+     64591
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "Afranji",
+    "sec": 7.412249565124512,
+    "steps": 4,
+    "hits": [
+     35910,
+     64735
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "Afranji",
+    "sec": 4.127774715423584,
+    "steps": 4,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 22,
+   "refs": [
+    "Oursel",
+    "Oursel",
+    "Oursel"
+   ],
+   "sha256_input": "1f8e853e46b2fb8ba9b1f145333ff768b2b400f288769903e77b1d177d603a8d",
+   "n_tokens": 31836,
+   "prefix_tokens": 31580,
+   "prefill_sec": 68.17793869972229,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "Oursel",
+    "sec": 4.128345489501953,
+    "steps": 4,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "Oursel",
+    "sec": 2.0584521293640137,
+    "steps": 4,
+    "hits": [
+     35087,
+     63766
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "Oursel",
+    "sec": 7.470873117446899,
+    "steps": 4,
+    "hits": [
+     35060,
+     63756
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "Oursel",
+    "sec": 4.23398756980896,
+    "steps": 4,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 23,
+   "refs": [
+    "Turkish forces",
+    "Turkish forces",
+    "Turkish forces"
+   ],
+   "sha256_input": "5924d41b16f570da5d3f0b887232a3a756b0bdc024f7bfcefeefb919e2e48b24",
+   "n_tokens": 30620,
+   "prefix_tokens": 30364,
+   "prefill_sec": 64.15219068527222,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "The Normans team up with Turkish forces in Anatolia.",
+    "sec": 7.088628768920898,
+    "steps": 13,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "The Normans team up with Turkish forces in Anatolia.",
+    "sec": 3.633099317550659,
+    "steps": 13,
+    "hits": [
+     187651,
+     251686
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "The Normans joined Turkish forces.",
+    "sec": 8.704932928085327,
+    "steps": 8,
+    "hits": [
+     101016,
+     146217
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "The Normans joined Turkish forces.",
+    "sec": 5.499667644500732,
+    "steps": 8,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 24,
+   "refs": [
+    "Norman mercenary",
+    "an Italo-Norman named Raoul",
+    "descended from an Italo-Norman named Raoul"
+   ],
+   "sha256_input": "7808afb7f449607f082105649afed211b558e2f9d31b0c4acb2a9244b1b1e845",
+   "n_tokens": 30518,
+   "prefix_tokens": 30262,
+   "prefill_sec": 63.976446866989136,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "The Raoulii were descended from an Italo-Norman named Raoul.",
+    "sec": 8.802722930908203,
+    "steps": 18,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "The Raoulii were descended from an Italo-Norman named Raoul.",
+    "sec": 4.581414222717285,
+    "steps": 18,
+    "hits": [
+     280796,
+     362360
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "The Raoulii were descended from an Italo-Norman named Raoul.",
+    "sec": 11.927255630493164,
+    "steps": 18,
+    "hits": [
+     280856,
+     362030
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "The Raoulii were descended from an Italo-Norman named Raoul.",
+    "sec": 9.016762495040894,
+    "steps": 18,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 25,
+   "refs": [
+    "Robert Guiscard",
+    "Robert Guiscard",
+    "Robert Guiscard"
+   ],
+   "sha256_input": "4ffb8d1d167353d71bb7144e906171f6b4d161cfa7e91c2361fce595b77eaeb3",
+   "n_tokens": 30928,
+   "prefix_tokens": 30672,
+   "prefill_sec": 65.51146078109741,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "Robert Guiscard",
+    "sec": 4.048985958099365,
+    "steps": 4,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "Robert Guiscard",
+    "sec": 2.0264225006103516,
+    "steps": 4,
+    "hits": [
+     33734,
+     62243
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "Robert Guiscard",
+    "sec": 7.42803430557251,
+    "steps": 4,
+    "hits": [
+     33495,
+     62177
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "Robert Guiscard",
+    "sec": 4.1469056606292725,
+    "steps": 4,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 26,
+   "refs": [
+    "1082",
+    "February 1082",
+    "February 1082"
+   ],
+   "sha256_input": "86c979171d38b6a68f1ccc8a5fb5ad61fcf3b96d3824ff1feacf2316660d203c",
+   "n_tokens": 32151,
+   "prefix_tokens": 31895,
+   "prefill_sec": 69.232497215271,
+   "exact-all": {
+    "score": 0.0,
+    "pred": "Dyrrachium fell to the Normans in 1081.",
+    "sec": 8.844849824905396,
+    "steps": 17,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.0,
+    "pred": "Dyrrachium fell to the Normans in 1081.",
+    "sec": 4.415679454803467,
+    "steps": 17,
+    "hits": [
+     270800,
+     356018
+    ]
+   },
+   "ssa2": {
+    "score": 0.0,
+    "pred": "Dyrrachium fell to the Normans in 1081.",
+    "sec": 12.170137405395508,
+    "steps": 17,
+    "hits": [
+     271377,
+     356218
+    ]
+   },
+   "all16-all": {
+    "score": 0.0,
+    "pred": "Dyrrachium fell to the Normans in 1081.",
+    "sec": 9.066759824752808,
+    "steps": 17,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 27,
+   "refs": [
+    "30,000",
+    "30,000",
+    "30,000"
+   ],
+   "sha256_input": "3ed377e596f35650c87925ec2c3df0aff409ee825edb9b9e6403e9bbd1bc11ca",
+   "n_tokens": 31804,
+   "prefix_tokens": 31548,
+   "prefill_sec": 68.58166646957397,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "30,000",
+    "sec": 5.5425615310668945,
+    "steps": 8,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "30,000",
+    "sec": 2.828057289123535,
+    "steps": 8,
+    "hits": [
+     111720,
+     157567
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "30,000",
+    "sec": 8.927757263183594,
+    "steps": 8,
+    "hits": [
+     109972,
+     156800
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "30,000",
+    "sec": 5.688117504119873,
+    "steps": 8,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 28,
+   "refs": [
+    "Deabolis",
+    "Deabolis",
+    "Deabolis"
+   ],
+   "sha256_input": "77db9fe99691ddf3c4022588ee899b3213d56c46543ffa1c1f2e13d672e1bea9",
+   "n_tokens": 31064,
+   "prefix_tokens": 30808,
+   "prefill_sec": 65.7732195854187,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "Deabolis.",
+    "sec": 4.4083921909332275,
+    "steps": 5,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "Deabolis.",
+    "sec": 2.248485803604126,
+    "steps": 5,
+    "hits": [
+     52204,
+     86678
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "Deabolis.",
+    "sec": 7.851869583129883,
+    "steps": 5,
+    "hits": [
+     51890,
+     86557
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "Deabolis.",
+    "sec": 4.522065162658691,
+    "steps": 5,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 29,
+   "refs": [
+    "Bohemond",
+    "Bohemond",
+    "Bohemond"
+   ],
+   "sha256_input": "365552b5efd5a094134ccc4e63485ad219900530ea81dfa35faed48c1e42d773",
+   "n_tokens": 32186,
+   "prefix_tokens": 31930,
+   "prefill_sec": 69.2665741443634,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "Bohemond",
+    "sec": 4.195194721221924,
+    "steps": 4,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "Bohemond",
+    "sec": 2.068495035171509,
+    "steps": 4,
+    "hits": [
+     34462,
+     62965
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "Bohemond",
+    "sec": 7.532129526138306,
+    "steps": 4,
+    "hits": [
+     34381,
+     63138
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "Bohemond",
+    "sec": 4.306091785430908,
+    "steps": 4,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 30,
+   "refs": [
+    "Deabolis",
+    "the river Deabolis",
+    "Deabolis"
+   ],
+   "sha256_input": "c622a17a9de249805cc662eda3524d18e0bab98077c51bf8b19f54525f1bf10c",
+   "n_tokens": 31711,
+   "prefix_tokens": 31455,
+   "prefill_sec": 67.4880895614624,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "Petrela was located at the banks of the river Deabolis.",
+    "sec": 8.384052276611328,
+    "steps": 16,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "Petrela was located by the river Deabolis.",
+    "sec": 3.742995023727417,
+    "steps": 13,
+    "hits": [
+     200551,
+     266053
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "Petrela was located by the river Deabolis.",
+    "sec": 10.568638324737549,
+    "steps": 13,
+    "hits": [
+     200318,
+     265751
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "Petrela was located by the banks of the river Deabolis.",
+    "sec": 8.590054750442505,
+    "steps": 16,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "qa_1",
+   "index": 31,
+   "refs": [
+    "1185",
+    "in 1185",
+    "1185"
+   ],
+   "sha256_input": "189770a73ed76e072753fc6c854bc14bcf5957b1f71260f6778cec2c4a510981",
+   "n_tokens": 31005,
+   "prefix_tokens": 30749,
+   "prefill_sec": 65.69500088691711,
+   "exact-all": {
+    "score": 0.0,
+    "pred": "The Normans attacked Dyrrachium in 1081 and again in 1085.",
+    "sec": 11.017330884933472,
+    "steps": 24,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.0,
+    "pred": "The Normans attacked Dyrrachium in 1081 and again in 1085.",
+    "sec": 5.68980860710144,
+    "steps": 24,
+    "hits": [
+     383191,
+     489021
+    ]
+   },
+   "ssa2": {
+    "score": 0.0,
+    "pred": "The Normans attacked Dyrrachium in 1081 and again in 1085.",
+    "sec": 14.074022054672241,
+    "steps": 24,
+    "hits": [
+     382289,
+     488146
+    ]
+   },
+   "all16-all": {
+    "score": 0.0,
+    "pred": "The Normans attacked Dyrrachium in 1081 and again in 1085.",
+    "sec": 11.315704345703125,
+    "steps": 24,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "time_limit_hit": false,
+ "peak_bytes_run": 13112061952,
+ "total_sec": 15925.639086723328,
+ "analysis": {
+  "per_task": {
+   "vt": {
+    "exact-all": 0.90625,
+    "exact-ssa": 0.91875,
+    "ssa2": 0.91875,
+    "all16-all": 0.95
+   },
+   "cwe": {
+    "exact-all": 0.65625,
+    "exact-ssa": 0.6062500000000001,
+    "ssa2": 0.578125,
+    "all16-all": 0.6375
+   },
+   "qa_1": {
+    "exact-all": 0.78125,
+    "exact-ssa": 0.8125,
+    "ssa2": 0.78125,
+    "all16-all": 0.8125
+   }
+  },
+  "eligible": [
+   "vt",
+   "cwe",
+   "qa_1"
+  ],
+  "stopped_tasks": {},
+  "mean_score": {
+   "exact-all": 0.78125,
+   "exact-ssa": 0.7791666666666667,
+   "ssa2": 0.759375,
+   "all16-all": 0.8000000000000002
+  },
+  "pairs": {
+   "exact-all - ssa2": {
+    "mean": 0.021875000000000006,
+    "ci95": [
+     -0.012499999999999997,
+     0.05625
+    ],
+    "n": 96,
+    "up": 21,
+    "down": 15,
+    "same": 60
+   },
+   "exact-all - exact-ssa": {
+    "mean": 0.0020833333333333307,
+    "ci95": [
+     -0.03229166666666667,
+     0.03333333333333333
+    ],
+    "n": 96,
+    "up": 20,
+    "down": 16,
+    "same": 60
+   },
+   "exact-ssa - ssa2": {
+    "mean": 0.01979166666666667,
+    "ci95": [
+     -0.012499999999999997,
+     0.05520833333333334
+    ],
+    "n": 96,
+    "up": 17,
+    "down": 11,
+    "same": 68
+   },
+   "exact-all - all16-all": {
+    "mean": -0.01875,
+    "ci95": [
+     -0.05520833333333334,
+     0.013541666666666672
+    ],
+    "n": 96,
+    "up": 13,
+    "down": 17,
+    "same": 66
+   }
+  },
+  "pairs_per_task": {
+   "vt": {
+    "exact-all - ssa2": {
+     "mean": -0.012500000000000006,
+     "ci95": [
+      -0.07500000000000001,
+      0.04999999999999999
+     ],
+     "n": 32,
+     "up": 4,
+     "down": 5,
+     "same": 23
+    },
+    "exact-all - exact-ssa": {
+     "mean": -0.012500000000000006,
+     "ci95": [
+      -0.05625000000000001,
+      0.03124999999999999
+     ],
+     "n": 32,
+     "up": 2,
+     "down": 4,
+     "same": 26
+    },
+    "exact-ssa - ssa2": {
+     "mean": 0.0,
+     "ci95": [
+      -0.05,
+      0.04375
+     ],
+     "n": 32,
+     "up": 3,
+     "down": 2,
+     "same": 27
+    },
+    "exact-all - all16-all": {
+     "mean": -0.043750000000000004,
+     "ci95": [
+      -0.1,
+      0.006250000000000002
+     ],
+     "n": 32,
+     "up": 1,
+     "down": 6,
+     "same": 25
+    }
+   },
+   "cwe": {
+    "exact-all - ssa2": {
+     "mean": 0.078125,
+     "ci95": [
+      -0.0031249999999999802,
+      0.165625
+     ],
+     "n": 32,
+     "up": 17,
+     "down": 10,
+     "same": 5
+    },
+    "exact-all - exact-ssa": {
+     "mean": 0.05,
+     "ci95": [
+      -0.015624999999999995,
+      0.115625
+     ],
+     "n": 32,
+     "up": 18,
+     "down": 11,
+     "same": 3
+    },
+    "exact-ssa - ssa2": {
+     "mean": 0.028125000000000004,
+     "ci95": [
+      -0.031249999999999993,
+      0.096875
+     ],
+     "n": 32,
+     "up": 13,
+     "down": 9,
+     "same": 10
+    },
+    "exact-all - all16-all": {
+     "mean": 0.018750000000000006,
+     "ci95": [
+      -0.046874999999999986,
+      0.08125000000000002
+     ],
+     "n": 32,
+     "up": 12,
+     "down": 10,
+     "same": 10
+    }
+   },
+   "qa_1": {
+    "exact-all - ssa2": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 32,
+     "up": 0,
+     "down": 0,
+     "same": 32
+    },
+    "exact-all - exact-ssa": {
+     "mean": -0.03125,
+     "ci95": [
+      -0.09375,
+      0.0
+     ],
+     "n": 32,
+     "up": 0,
+     "down": 1,
+     "same": 31
+    },
+    "exact-ssa - ssa2": {
+     "mean": 0.03125,
+     "ci95": [
+      0.0,
+      0.09375
+     ],
+     "n": 32,
+     "up": 1,
+     "down": 0,
+     "same": 31
+    },
+    "exact-all - all16-all": {
+     "mean": -0.03125,
+     "ci95": [
+      -0.09375,
+      0.0
+     ],
+     "n": 32,
+     "up": 0,
+     "down": 1,
+     "same": 31
+    }
+   }
+  },
+  "verdict": "SSA2 within 0.15 beyond NIAH (tasks: vt, cwe, qa_1)"
+ }
+}

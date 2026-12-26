@@ -28,6 +28,8 @@ SOURCES = {                                          # run -> folder
     "db63": "db63-20261225T143107Z",                 # 7B-1M, 64K, real prefill (E-085)
     "db64a": "db64-20261225T175205Z",                # 7B-1M, 128K / 256K (E-086)
     "db64b": "db64-20261225T175327Z",                # 7B-1M, 512K (E-086)
+    "db65": "db65-20261226T115923Z",                 # 7B-1M, 32K, vt / cwe / qa_1 (E-098)
+    "db66": "db66-20261226T095440Z",                 # 1.5B, 32K, PG-19-only calibration (E-097)
 }
 EXACT_BYTES = {"db58": 2 * 28 * 2 * 128 * 2, "db60": 2 * 36 * 2 * 128 * 2, "db62": 2 * 28 * 4 * 128 * 2}   # 2 L H_kv d x fp16
 
@@ -174,7 +176,37 @@ def t_length():
     return s + "\\bottomrule\n\\end{tabular}\n"
 
 
-TABLES = {"main": t_main, "diff": t_diff, "xkv": t_xkv, "onem": t_onem, "length": t_length}
+
+def t_beyond():
+    """7B-1M at 32K, dense prefix, RULER tasks other than NIAH: score per arm and the loss of SSA2 per task and pooled."""
+    a = R["db65"]["analysis"]
+    arms = ["exact-all", "exact-ssa", "ssa2", "all16-all"]
+    names = {"vt": "variable tracking (vt)", "cwe": "common words (cwe)", "qa_1": "QA, SQuAD (qa\\_1)"}
+    s = header(["db65"]) + "\\begin{tabular}{lrrrrrr}\n\\toprule\n"
+    s += "task & prompts & exact & exact + SSA & \\textbf{SSA2} & code, read all & exact $-$ SSA2 \\\\\n\\midrule\n"
+    for t in ("vt", "cwe", "qa_1"):
+        pt, pp = a["per_task"][t], a["pairs_per_task"][t]["exact-all - ssa2"]
+        s += f"{names[t]} & {pp['n']} & " + " & ".join(num(pt[x]) for x in arms) + f" & {diff(pp)} \\\\\n"
+    pp = a["pairs"]["exact-all - ssa2"]
+    s += "\\midrule\n" + f"all three & {pp['n']} & " + " & ".join(num(a["mean_score"][x]) for x in arms) + f" & {diff(pp)} \\\\\n"
+    return s + "\\bottomrule\n\\end{tabular}\n"
+
+
+def t_calib():
+    """1.5B at 32K, NIAH: the code of the paper (calibration with records) against a code fitted on PG-19 alone."""
+    a = R["db66"]["analysis"]
+    rows = [("exact cache, read all", "exact-all"), ("SSA2, paper calibration", "ssa2"), ("SSA2, PG-19 only", "ssa2-pg"),
+            ("code read all, paper calibration", "all16-all"), ("code read all, PG-19 only", "all16pg-all")]
+    s = header(["db66"]) + "\\begin{tabular}{lr}\n\\toprule\narm & score \\\\\n\\midrule\n"
+    s += "".join(f"{lab} & {num(a['mean_score'][k])} \\\\\n" for lab, k in rows)
+    s += "\\midrule\n"
+    for lab, k in (("exact $-$ SSA2 (PG-19 only)", "exact-all - ssa2-pg"), ("exact $-$ SSA2 (paper calibration)", "exact-all - ssa2"),
+                   ("SSA2: paper $-$ PG-19 only", "ssa2 - ssa2-pg"), ("code read all: paper $-$ PG-19 only", "all16-all - all16pg-all")):
+        s += f"{lab} & {diff(a['pairs'][k])} \\\\\n"
+    return s + "\\bottomrule\n\\end{tabular}\n"
+
+
+TABLES = {"main": t_main, "diff": t_diff, "xkv": t_xkv, "onem": t_onem, "length": t_length, "beyond": t_beyond, "calib": t_calib}
 
 
 def main():

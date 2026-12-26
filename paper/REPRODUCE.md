@@ -11,7 +11,7 @@ rerun those runs. Nothing in the paper's tables is typed by hand.
 | `.local-tools/audit/` | local audits of the store and its paths (CPU); the kernels run the same audits in their smoke versions |
 | `.local-tools/kaggle/compose_db*.py` | one composer per run: writes the Kaggle notebook and its `kernel-metadata.json` |
 | `research/PREREG_DB*.md` | the pre-registration of each run (question, data, arms, decision rule, acceptance, cost), frozen before the GPU run |
-| `paper/results/` | copies of the 12 result files used by the paper (2.3 MB) and `db64b_needles.json` |
+| `paper/results/` | copies of the 14 result files used by the paper (2.8 MB) and `db64b_needles.json` |
 | `paper/make_tables.py`, `paper/make_figures.py` | the paper's tables (`paper/tables/`) and figure (`paper/figures/`) from the result files |
 | `paper/audit_claims.py` | checks every measured number of the text against the result files |
 | `paper/CLAIMS.md` | the claim registry (in Russian): each number → result file; E-0xx refer to the internal research log |
@@ -24,7 +24,7 @@ Python 3.11+, `numpy`, `matplotlib`; a LaTeX distribution with `adjustbox`.
 python paper/make_tables.py            # writes paper/tables/*.tex
 python paper/make_tables.py --check    # fails if a committed table differs from the result files
 python paper/make_figures.py           # writes paper/figures/length_7b.pdf
-python paper/audit_claims.py           # 76 checks: every measured number of the text against the JSON
+python paper/audit_claims.py           # 87 checks: every measured number of the text against the JSON
 cd paper && pdflatex main.tex && pdflatex main.tex
 ```
 
@@ -51,6 +51,8 @@ RULER commit and the haystack hash.
 | §5.5 7B at 64K | db63 | `compose_db63.py` | `ssa2-db-63-qwen7b-1m-length-v1` | `PREREG_DB63.md` | `db63-20261225T143107Z` a2d964cc11efbdff |
 | §5.5 7B at 128K / 256K | db64a | `compose_db64.py --hay`, then `--part a` | `ssa2-db-64-haystack-v1`, `ssa2-db-64-qwen7b-long-a-v1` | `PREREG_DB64.md` | `db64-20261225T175205Z` cf0c41566ed1ea15 |
 | §5.5 7B at 512K; needle depth | db64b | `compose_db64.py --part b` | `ssa2-db-64-qwen7b-long-b-v1` | `PREREG_DB64.md` | `db64-20261225T175327Z` be8d35ae0bb63042 |
+| §5.5b beyond NIAH, 7B (Table beyond) | db65 | `compose_db65.py` | `ssa2-db-65-qwen7b-beyond-niah-v1` | `PREREG_DB65.md` | `db65-20261226T115923Z` 9a33640576c9f25e |
+| §5.5c calibration text, 1.5B (Table calib) | db66 | `compose_db66.py` | `ssa2-db-66-pg19-calibration-v1` | `PREREG_DB66.md` | `db66-20261226T095440Z` 825e673762387cec |
 | §5.4 whole-store decoding (older code) | db51 | `compose_db51.py` | `ssa2-db-51-real-store-v1` | `PREREG_DB51.md` | `db51-20261217T160439Z` 7ac7302ce97522fd |
 
 Changes of plan made after seeing data are disclosed in the paper: the prefill rule (Sec. 2.5) and the reach of 256K after the
@@ -69,7 +71,7 @@ pre-registered length criterion failed at 512K (Sec. 5.5).
 4. Each kernel writes `dbNN_results.json`; its analysis cell applies the pre-registered rule and prints `FINAL VERDICT`.
 
 Measured run time (`total_sec` of each result file, without the model download): db58 6.8 h, db59 9.2 h, db60 4.6 h,
-db61a 3.8 h, db61b 5.7 h, db61d 1.9 h, db61e 1.2 h, db62 4.9 h, db63 8.9 h, db64a 8.0 h, db64b 8.5 h (db62–db64 on 2 × T4).
+db61a 3.8 h, db61b 5.7 h, db61d 1.9 h, db61e 1.2 h, db62 4.9 h, db63 8.9 h, db64a 8.0 h, db64b 8.5 h, db65 4.4 h, db66 2.6 h (db62–db65 on 2 × T4).
 Kaggle gives 30 GPU hours per account per week.
 
 Determinism: greedy decoding, fixed seeds for RULER and calibration; numbers can differ in the last digit across PyTorch / CUDA

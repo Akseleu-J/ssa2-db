@@ -49,6 +49,11 @@ def pair(run, key, d=3, neg=False):
     return f"{sg(p['mean'], d)} {lo_hi(p, d)}"
 
 
+def pair_t(run, task, key):
+    p = A[run]["pairs_per_task"][task][key]
+    return f"{sg(p['mean'])} {lo_hi(p)}"
+
+
 def ms(run, arm, d=3):
     return f(A[run]["mean_score"][arm], d)
 
@@ -180,6 +185,22 @@ CHECKS = [
     ("which at $2^{20}$ tokens is 2.3--5.5\\% of the store", f"which at $2^{{20}}$ tokens is {12 * 128 * 16 / 2 ** 20 * 100:.1f}--{28 * 128 * 16 / 2 ** 20 * 100:.1f}\\% of the store", "H_q = 12 (1.5B) .. 28 (7B)"),
     ("5 of the 10 answer needles there lie within 262\\,144 tokens of the question, between 15K and 214K tokens, and are missed as well",
      "{} of the {} answer needles there lie within 262\\,144 tokens of the question, between {}K and {}K tokens, and are missed {}".format(*needles_512k()[:4], "as well" if needles_512k()[4] else "NOT ALL"), "db64b ruler_data"),
+    # beyond NIAH (db65) and the calibration ablation (db66), E-099
+    ("beyond NIAH (variable tracking, common words, SQuAD QA) it is $+0.022$ [$-0.012$, 0.056]",
+     f"beyond NIAH (variable tracking, common words, SQuAD QA) it is {pair('db65', 'exact-all - ssa2')}", "db65"),
+    ("without the inserted records, gives $+0.115$ [0.060, 0.177], above the bound", f"without the inserted records, gives {pair('db66', 'exact-all - ssa2-pg')}, above the bound", "db66"),
+    ("loses $+0.022$ [$-0.012$, 0.056] against the exact cache", f"loses {pair('db65', 'exact-all - ssa2')} against the exact cache", "db65"),
+    ("all three qualify", "all three qualify" if A["db65"]["eligible"] == ["vt", "cwe", "qa_1"] else "eligible differs", "db65"),
+    ("loss is on common-word extraction, $+0.078$ [$-0.003$, 0.166]", f"loss is on common-word extraction, {pair_t('db65', 'cwe', 'exact-all - ssa2')}", "db65 per task"),
+    ("Selection on the exact cache loses $+0.002$ [$-0.032$, 0.033], and the code under selection $+0.020$ [$-0.012$, 0.055]",
+     f"Selection on the exact cache loses {pair('db65', 'exact-all - exact-ssa')}, and the code under selection {pair('db65', 'exact-ssa - ssa2')}", "db65"),
+    ("With the PG-19-only code the loss is $+0.115$ [0.060, 0.177]", f"With the PG-19-only code the loss is {pair('db66', 'exact-all - ssa2-pg')}", "db66"),
+    ("With the code of the paper it is $+0.078$ [0.023, 0.141] on the same prompts", f"With the code of the paper it is {pair('db66', 'exact-all - ssa2')} on the same prompts", "db66"),
+    ("$+0.036$ [$-0.021$, 0.094] under selection and $+0.021$ [$-0.013$, 0.052] read in full",
+     f"{pair('db66', 'ssa2 - ssa2-pg')} under selection and {pair('db66', 'all16-all - all16pg-all')} read in full", "db66"),
+    ("(equal bytes and tokens)", "(equal bytes and tokens)" if R["db66"]["codes"]["all16"]["bytes"] == R["db66"]["codes"]["all16pg"]["bytes"]
+     and R["db66"]["fit_pg"]["tokens"] == R["db66"]["fit"]["tokens"] else "codes differ", "db66 codes"),
+    ("384 for 7B beyond NIAH and 480 for the calibration ablation", f"{4 * len(R['db65']['samples'])} for 7B beyond NIAH and {5 * len(R['db66']['samples'])} for the calibration ablation", "db65 / db66 samples x arms"),
     ("(0.130 against 0.850 for SSA2)", f"({vt_mean('layer16-ssa')} against {vt_mean('ssa2')} for SSA2)", "db58 samples vt"),
     ("On a real 7B store at 512K the step is 1.07\\,s", f"On a real 7B store at 512K the step is {P64['524288']['decode_s_per_step']:.2f}\\,s", "db64b"),
     ("Decoding shows no measurable loss: with the dense prefix, $-0.016$ [$-0.068$, 0.021]",
@@ -197,7 +218,7 @@ WHITELIST = {   # number as in the text -> reason it is not a measurement of our
     "1.6": "PiedPiper's reported slowdown", "2.3": "PiedPiper's reported slowdown", "2.11": "PyTorch version", "4.57.1": "transformers version",
     "2.5": "pre-registered prefill budget (PREREG_DB63A s. 5)", "0.1": "pre-registered KL bound (PREREG_DB63A s. 5)",
     "0.5": "pre-registered comparability bound", "262\\,144": "model configuration (dual_chunk_attention_config)",
-    "1.5": "model name", "3.1": "model name (Llama-3.1)", "1908": "rescored answers, E-070", "864": "rescored answers, E-072", "1\\,764": "in a generated table",
+    "1.5": "model name", "3.1": "model name (Llama-3.1)", "2.0": "dataset version (SQuAD 2.0)", "1908": "rescored answers, E-070", "864": "rescored answers, E-072", "1\\,764": "in a generated table",
     "14\\,336": "in a generated table", "5.8": "fp16 weights of Qwen2.5-3B (3.09B parameters x 2 B)",
 }
 

@@ -18,7 +18,7 @@ import zipfile
 
 PAPER = pathlib.Path(__file__).resolve().parent
 DIST = PAPER / "dist"
-NAME = "ssa2-preprint-v1"
+NAME = "ssa2-preprint-v2"
 FILES = ["main.tex", *[f"tables/{p.name}" for p in sorted((PAPER / "tables").glob("*.tex"))], "figures/length_7b.pdf"]
 
 

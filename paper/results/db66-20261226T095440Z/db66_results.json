@@ -1,0 +1,6517 @@
+{
+ "kernel": "db66-pg19-calibration",
+ "gpu": "Tesla T4",
+ "boot_sha256": "7beb1f19825c91728030da37428cb0aec1ce9e0118d477009c9a0bed389dcf2d",
+ "ssa2_db_files_sha256": {
+  "__init__.py": "0a407f99014b260f62458843d31120013c7acc7d38545f15332a0574e276c816",
+  "attention.py": "18045c8ef274acb792d8cae24d13bed10f3bae5ec549a146d533a5a411c56124",
+  "banks.py": "cdcc06f45d17516acdd1057d8abb2fb68082ed1713a921df7898b52a2867b516",
+  "code_store.py": "397a13d52c895a16d0227201dd78f3e141dbe4b1af583112c396fbbcdfa4ff1a",
+  "compressor.py": "43035adca9a7f1f80f1187cf299bef922ac7ec183809ce133feb5ac136cabe32",
+  "config.py": "0dad39e2ad79fc859bca4095e53d088d69fa467adba04e4779ff560c3ab39d37",
+  "decode.py": "75d711c7bd8c85736eba168456760a805fd685c0fee15194c8cd24e390ffee33",
+  "latent_store.py": "e547bf6c9b5657587275d3012c4e06ee6123ff7e37e24c86beb13802b229f762",
+  "latent_train.py": "fe9dd8589ebda041f7c204f6f7bc2f974bdcba8f2d791debcfb0e3165dbf906a",
+  "mixed_text.py": "b1cae40d789baaf7441a19ffa1d7bc9d265142046495df81c5756084f32277aa",
+  "per_query.py": "9fc94b69df2dd3fd087c355a5031140d8e014f32f4ddbf3f9c12ca1506dd16f6",
+  "probe.py": "c415bededbf976473c1ed2cb20ff1eabc84404debbd55999c8ef2e8055e2c014",
+  "qwen_patch.py": "850f6497c4785ee6600d28279023fc80b8707fb104a6acc34e26fc12584ffd5a",
+  "real_store.py": "0b302450a0ffd9e5b30566c96fd8b7407295cc9cfebb66fbcc96b0ba08d18787",
+  "routers.py": "292a306eca196d3050bd58fef2d02e711349002e1221f13a9dc310e6723d7091",
+  "select_diag.py": "5807ca81e700906be674bb5ef24af40b72b5c49ac78eee9909edfa676f065f62",
+  "transform_code.py": "90ad57ea9230eafe04434b257c0ac74f9a623e2e6a30ff5085e2c0c8ca0557b1",
+  "triton_support.py": "658150fd2717a04e794b52731d261e3d66ada8c69bb8c7f6c9c7d38dff2bc4ae",
+  "xkv_code.py": "e0e7b5793b2bff105eed56be034019d36ef728e8519a8468f5ad6f49bf5e357e",
+  "yarn.py": "1336a3fc219cb1572f037a335346130dea59b1161d7429d59771fc920bbc40d3"
+ },
+ "ruler_lfs": {
+  "scripts/data/synthetic/json/english_words.json": "affcd6d45fdf3cc843d585c99c97ad615094e760e6c4756b654bab6c73bc2eca"
+ },
+ "haystack": {
+  "words": 130000,
+  "sha256": "49eaed37cfa13ab4326cbe645d90b0a56dac2c587a6d5472c1c8b203b02ba77e",
+  "of_file": "8d31e1b660e0f2180bcca6d238e18f77921df9d158611582b860da1762b6d3dd"
+ },
+ "ruler": {
+  "commit": "db43f92ff634bbce1c33d1fb15858aec4bba509a",
+  "essays_sha256": "fcf6ec836f1b41d8d417a1452902b383bfdc342fccda5f9ffa93400819dd355f",
+  "essays_chars": 750354
+ },
+ "dtype": "torch.float16",
+ "checks": {
+  "fit_val_overlap": 0,
+  "layer_loss_fullrank": 3.156950526834307e-12,
+  "ingest_tail_vs_hf": {
+   "kl": 8.73036333359778e-06,
+   "tokens_equal": 8,
+   "tokens": 8
+  },
+  "keep_exact_both_equals_exact_kl": 0.0,
+  "full_path_vs_hf_kl": 6.849666533526033e-06,
+  "selection_paths": {
+   "exact": {
+    "two_equals_flat_kl": 0.0,
+    "all_blocks_kl": 0.0,
+    "rot_vs_pre_max_logit_diff": 2.296875
+   },
+   "latent": {
+    "two_equals_flat_kl": 0.0,
+    "all_blocks_kl": 0.0,
+    "rot_vs_pre_max_logit_diff": 2.896484375
+   }
+  },
+  "rot_summary_rel_err": 0.0002094434603350237,
+  "code_paths": {
+   "all16 cache hits": [
+    57952,
+    74628
+   ],
+   "all16": {
+    "cache_kl": 1.6849255189299583e-05,
+    "recon_kl": 1.4301273040473461e-05
+   },
+   "all16pg cache hits": [
+    57767,
+    74418
+   ],
+   "all16pg": {
+    "cache_kl": 1.9427272491157055e-05,
+    "recon_kl": 2.1262443624436855e-05
+   }
+  },
+  "full_paths": {
+   "all16-s8-slow sec": 8.585342407226562,
+   "all16-s8 sec": 8.544937372207642,
+   "all16-s8-shift sec": 9.004668235778809,
+   "all16-fill sec": 6.536545038223267,
+   "exact-slow sec": 6.3636720180511475,
+   "exact sec": 6.089059352874756,
+   "all16-s8 vs all16-s8-slow": {
+    "kl": 3.4503242204664275e-05,
+    "tokens_equal": 8
+   },
+   "all16-s8-shift vs all16-s8": {
+    "kl": 0.0,
+    "tokens_equal": 8
+   },
+   "all16-fill vs all16-s8-slow": {
+    "kl": 3.152829594910145e-05,
+    "tokens_equal": 8
+   },
+   "exact vs exact-slow": {
+    "kl": 2.1361367544159293e-05,
+    "tokens_equal": 8
+   }
+  },
+  "real_forward_is_store": true,
+  "files_match_repo": {
+   "latent_store.py": true,
+   "real_store.py": true,
+   "latent_train.py": true,
+   "mixed_text.py": true,
+   "transform_code.py": true,
+   "code_store.py": true
+  },
+  "prompts": 96,
+  "prompts_overlap_old_seeds": 0
+ },
+ "config": {
+  "bench_lengths": [
+   32768,
+   1048576
+  ],
+  "base_len": 32768,
+  "warmup": 3,
+  "steps": 16,
+  "repeats": 2,
+  "tail": 256,
+  "prefill_chunk": 2048,
+  "check_len": 4096,
+  "gen_check": 8,
+  "cand": 64
+ },
+ "fit_pg": {
+  "tokens": 196608,
+  "books": 24,
+  "records": false
+ },
+ "eps2_pg": {
+  "raw": [
+   1.0,
+   0.3869779764232533,
+   0.13437291796520343,
+   0.04608439835964864,
+   0.01599053244274854,
+   0.005698657567685381,
+   0.0021404712554113727,
+   0.0007936443944454527,
+   0.00030791795044369244
+  ],
+  "layer": [
+   1.0,
+   0.40067525463977044,
+   0.14217542272250824,
+   0.05051767633922255,
+   0.018647755661006647,
+   0.007155731874539945,
+   0.002821797709386884,
+   0.0010974878943589132,
+   0.00039377762345385017
+  ],
+  "all": [
+   1.0,
+   0.3774566375626043,
+   0.1278440037068033,
+   0.04232798263659029,
+   0.014145679434662864,
+   0.004832323038489164,
+   0.0017475685782022878,
+   0.0007235206421367863,
+   0.00030021158332935
+  ]
+ },
+ "codes": {
+  "all16": {
+   "layout": "all",
+   "bytes": 1792.0,
+   "dirs": {
+    "k": 2962,
+    "v": 3644
+   }
+  },
+  "all16pg": {
+   "layout": "all",
+   "bytes": 1792.0,
+   "dirs": {
+    "k": 2966,
+    "v": 3643
+   }
+  }
+ },
+ "eps2": {
+  "raw": [
+   1.0,
+   0.38656095814573244,
+   0.13377366201724625,
+   0.045618888892840465,
+   0.015619052265673715,
+   0.005456039519480858,
+   0.0019994676861131463,
+   0.0007475694030764178,
+   0.000291362111550526
+  ],
+  "layer": [
+   1.0,
+   0.39809131443494733,
+   0.14016246526760606,
+   0.048727368131599974,
+   0.017339276472489066,
+   0.006493249921409199,
+   0.0025296665460495865,
+   0.0009230855961385818,
+   0.00033771707755352514
+  ],
+  "all": [
+   1.0,
+   0.3769545789453248,
+   0.1272821833016945,
+   0.04208924660883933,
+   0.014009138671213861,
+   0.0047721072419203035,
+   0.0017085454579853518,
+   0.0007031530832447375,
+   0.0002751408620847447
+  ]
+ },
+ "steps": {
+  "raw": {
+   "1": 1.6,
+   "2": 1.0,
+   "3": 0.625,
+   "4": 0.375,
+   "5": 0.21875,
+   "6": 0.125,
+   "7": 0.078125,
+   "8": 0.046875
+  },
+  "layer": {
+   "1": 1.6,
+   "2": 1.0,
+   "3": 0.625,
+   "4": 0.375,
+   "5": 0.21875,
+   "6": 0.15625,
+   "7": 0.09375,
+   "8": 0.0625
+  },
+  "all": {
+   "1": 1.6,
+   "2": 1.0,
+   "3": 0.625,
+   "4": 0.375,
+   "5": 0.21875,
+   "6": 0.125,
+   "7": 0.078125,
+   "8": 0.046875
+  }
+ },
+ "layer_loss": {
+  "lat8": {
+   "books": 0.008256554714535014,
+   "mixed": 0.010055105150968302
+  },
+  "lat4": {
+   "books": 0.004037625373712217,
+   "mixed": 0.004838122584715165
+  },
+  "all16": {
+   "books": 0.002775462422245515,
+   "mixed": 0.003407832966591481
+  },
+  "all16pg": {
+   "books": 0.0027411737929859165,
+   "mixed": 0.008146113168290217
+  }
+ },
+ "fit": {
+  "T": 8192,
+  "n_plain": 12,
+  "n_mixed": 12,
+  "n_val": 2,
+  "seed": 55,
+  "n_q": 128,
+  "q_lo": 1024,
+  "max_dist": 32768,
+  "tokens": 196608,
+  "source": "pg19-test@c5e39bf",
+  "mixed": {
+   "records": 367,
+   "questions": 162,
+   "record_tokens": 13359
+  },
+  "sec": 542.3043830394745
+ },
+ "arms": {
+  "exact-all": "store exact, select all, summary rot, 32 blocks, dense prefix",
+  "ssa2": "store all16-s8, select ssa, summary rot, 128 blocks, dense prefix",
+  "ssa2-pg": "store all16pg-s8, select ssa, summary rot, 128 blocks, dense prefix",
+  "all16-all": "store all16-recon, select all, summary rot, 32 blocks, dense prefix",
+  "all16pg-all": "store all16pg-recon, select all, summary rot, 32 blocks, dense prefix"
+ },
+ "samples": [
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 0,
+   "refs": [
+    "1268446"
+   ],
+   "sha256_input": "4e03dbdecd4d841be16e352f0d297082bb881968cd6aadd901321a030da5cd62",
+   "n_tokens": 32632,
+   "prefix_tokens": 32376,
+   "prefill_sec": 27.90040397644043,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "1268446.",
+    "sec": 2.899151563644409,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "1268446.",
+    "sec": 4.205866575241089,
+    "steps": 10,
+    "hits": [
+     98745,
+     135313
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "1268446.",
+    "sec": 4.21241569519043,
+    "steps": 10,
+    "hits": [
+     98639,
+     134955
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "1268446.",
+    "sec": 2.9078996181488037,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "1268446.",
+    "sec": 2.904315233230591,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 0,
+   "refs": [
+    "9037565"
+   ],
+   "sha256_input": "7660e3a98bc70c14a88b2c4f18f4164e3ce33171ff81a8e9fc85e5eb31bb2c5f",
+   "n_tokens": 32640,
+   "prefix_tokens": 32384,
+   "prefill_sec": 27.398336172103882,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "9037565.",
+    "sec": 2.858147144317627,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "9037565.",
+    "sec": 4.096742391586304,
+    "steps": 10,
+    "hits": [
+     90216,
+     123190
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "9037565.",
+    "sec": 4.126307964324951,
+    "steps": 10,
+    "hits": [
+     90518,
+     123559
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "9037565.",
+    "sec": 2.8947627544403076,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "9037565.",
+    "sec": 2.896383285522461,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 0,
+   "refs": [
+    "1139004",
+    "4555954",
+    "9257137",
+    "4376697"
+   ],
+   "sha256_input": "f182fd10f66c267dee9e0c9efbe1e59eb96ef28ca9782acfb918748a71ce4f60",
+   "n_tokens": 32630,
+   "prefix_tokens": 32374,
+   "prefill_sec": 27.864999771118164,
+   "exact-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 1139004\n2. 9257137\n3. 1139004\n4. 4555954\n\nCan you provide a summary of the main points discussed in the text material about startups and their founders? The main points discussed in the text material about startups and their founders include:\n\n1. The importance of determination in startup foun",
+    "sec": 20.232849597930908,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 1139004\n2. 9257137\n3. 4555954\n4. 4376697\n\nThese numbers are mentioned in the text as special magic numbers for certain things, such as the number of things that are moderately appealing and the number of things that are not appealing enough to be addictive.",
+    "sec": 17.751056909561157,
+    "steps": 85,
+    "hits": [
+     1005275,
+     1281022
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": ":\n\n1. 1139004\n2. 9257137\n3. 4555954\n4. 4376697\n\nThese numbers are mentioned in the text as special magic numbers for certain things, such as the number of things that are moderately appealing and the number of things that are moderately appealing and appealing to programmers specifically.",
+    "sec": 18.24134874343872,
+    "steps": 86,
+    "hits": [
+     1017438,
+     1300842
+    ]
+   },
+   "all16-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 1139004\n2. 9257137\n3. 107149\n4. 4555954\n\nCan you provide a summary of the main points discussed in the text material? The main points discussed in the text material are:\n\n1. The importance of using Lisp in a startup, as it is the most powerful language available.\n2. The need to be careful abou",
+    "sec": 20.41482138633728,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 1139004\n2. 9257137\n3. 107137\n4. 4555954\n\nCan you provide a summary of the main points discussed in the text material? The main points discussed in the text material are:\n\n1. The author's experience with Viaweb, a startup that used Lisp as its programming language, and how it helped the company",
+    "sec": 20.44945764541626,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 0,
+   "refs": [
+    "3810242",
+    "2905097",
+    "9773509",
+    "3636330"
+   ],
+   "sha256_input": "d3b2172ff058c730873c409ee7937a39ccf06d83822c0e212f830f9758a23e41",
+   "n_tokens": 32037,
+   "prefix_tokens": 31781,
+   "prefill_sec": 27.08930540084839,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3636330\n2. 9773509\n3. 2905097\n4. 3810242\n5. 25000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "sec": 19.905168056488037,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3636330\n2. 9773509\n3. 3810242\n4. 2905097\n\nThese numbers are mentioned in the context of the special magic numbers for gleaming-emergent, which are numbers that are special for the purpose of the text.",
+    "sec": 16.69318675994873,
+    "steps": 78,
+    "hits": [
+     912762,
+     1166979
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3636330\n2. 9773509\n3. 3810242\n4. 2905097\n5. 1073741824\n6. 2147483648\n7. 4294967296\n8. 8589934592\n9. 17179869184\n10. 34359738",
+    "sec": 26.18798589706421,
+    "steps": 128,
+    "hits": [
+     1527731,
+     1914574
+    ]
+   },
+   "all16-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 3636330\n2. 9773509\n3. 3810242\n4. 290509\n5. 1073741824\n6. 2147483648\n7. 4294967296\n8. 8388608\n9. 16777216\n10. 32768\n11. 65536",
+    "sec": 20.14247989654541,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3636330\n2. 9773509\n3. 3810242\n4. 2905097\n5. 3810242\n6. 3810242\n7. 3810242\n8. 3810242\n9. 3810242\n10. 3810242\n11. 3810242\n12.",
+    "sec": 20.16940999031067,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 1,
+   "refs": [
+    "4729711"
+   ],
+   "sha256_input": "f27052a4ac43931e199729bf50e8630c3e333f3a7351018e43ef3ad185183dac",
+   "n_tokens": 32635,
+   "prefix_tokens": 32379,
+   "prefill_sec": 27.891069412231445,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "4729711.",
+    "sec": 2.8810441493988037,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "4729711.",
+    "sec": 4.1409502029418945,
+    "steps": 10,
+    "hits": [
+     93019,
+     125857
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "4729711.",
+    "sec": 4.15645170211792,
+    "steps": 10,
+    "hits": [
+     92341,
+     125109
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "4729711.",
+    "sec": 2.9131593704223633,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "4729711.",
+    "sec": 2.9101269245147705,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 1,
+   "refs": [
+    "9625912"
+   ],
+   "sha256_input": "3a9243f8f3a193e80941f10aab84fe1744c94e464e431574704c1fb5abc57ad7",
+   "n_tokens": 32025,
+   "prefix_tokens": 31769,
+   "prefill_sec": 26.74217653274536,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "9625912.",
+    "sec": 2.8290505409240723,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "9625912.\n\nCan you summarize the main points of the article \"The Special Magic Number for Wild-Subtitle\" mentioned in the text material? The article \"The Special Magic Number for Wild-Subtitle\" discusses the importance of determination and flexibility in startup founders. It suggests that the number ",
+    "sec": 26.27371907234192,
+    "steps": 128,
+    "hits": [
+     1425182,
+     1788560
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "9625912.\n\nCan you summarize the main points of the article \"The Special Magic Number for Wild-Subtitle\" by Trevor Blackwell? The article \"The Special Magic Number for Wild-Subtitle\" by Trevor Blackwell discusses the importance of determination and flexibility in the startup world. Blackwell argues t",
+    "sec": 26.264058828353882,
+    "steps": 128,
+    "hits": [
+     1426681,
+     1803329
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "9625912.",
+    "sec": 2.8417017459869385,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "9625912.",
+    "sec": 2.8414416313171387,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 1,
+   "refs": [
+    "9677103",
+    "5925413",
+    "7639275",
+    "4646683"
+   ],
+   "sha256_input": "a74e9b2f67187c29cfffe526c9400a3a133915da4b855ca1cbb4da0e5e3b4ee7",
+   "n_tokens": 32624,
+   "prefix_tokens": 32368,
+   "prefill_sec": 27.387648105621338,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9677103\n2. 5925413\n3. 7639275\n4. 4646683\n\nCan you provide a summary of the main points made in the text about the importance of starting a startup in college and the dangers of starting a startup too early? The main points made in the text about the importance of starting a startup in college ",
+    "sec": 20.193606853485107,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9677103\n2. 5925413\n3. 7639275\n4. 4646683\n\nThese numbers are used to describe the special properties of these concepts and are not meant to be actual numbers.",
+    "sec": 14.714770078659058,
+    "steps": 67,
+    "hits": [
+     800860,
+     1023562
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": ":\n\n1. Broad-competitor: 9677103\n2. Psychedelic-lark: 5925413\n3. Efficient-nothing: 7639275\n4. Colossal-slot: 4646683\n\nThese numbers are used to describe the characteristics of the world and the way it works, and they are used to explain the counterintuitive nature of starting a startup.",
+    "sec": 20.559412002563477,
+    "steps": 98,
+    "hits": [
+     1163735,
+     1494816
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9677103\n2. 5925413\n3. 4646683\n4. 7639275\n\nCan you provide a summary of the main points made in the text material about the importance of starting a startup at a young age and the dangers of starting a startup too late? The main points made in the text material about the importance of starting ",
+    "sec": 20.380011558532715,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9677103\n2. 5925413\n3. 7639275\n4. 4646683\n\nCan you provide a summary of the main points made in the text material about the importance of starting a startup at a young age and the dangers of starting a startup too late? The main points made in the text material about the importance of starting ",
+    "sec": 20.39942979812622,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 1,
+   "refs": [
+    "2961030",
+    "6643709",
+    "3758036",
+    "6699279"
+   ],
+   "sha256_input": "7bb44dfaeec74550abd3212344dc34cadd332dc3512ab8d5f22e8b2faf9d10bb",
+   "n_tokens": 32025,
+   "prefix_tokens": 31769,
+   "prefill_sec": 26.948708057403564,
+   "exact-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 6699279\n2. 3758036\n3. 2961030\n4. 2527039\n5. 1000000000\n6. 100000000000000000000000000000000000000000000000000000000000000000",
+    "sec": 19.930321216583252,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.0,
+    "pred": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34,",
+    "sec": 26.01760196685791,
+    "steps": 128,
+    "hits": [
+     1507339,
+     1899901
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "6643709, 3758036, 2961030, and 6699279.\n\nCan you provide a summary of the main points discussed in the text material? The main points discussed in the text material are:\n\n1. The counterintuitive nature of startups and the importance of trusting instincts.\n2. The importance of learning about things t",
+    "sec": 25.968594551086426,
+    "steps": 128,
+    "hits": [
+     1510672,
+     1923736
+    ]
+   },
+   "all16-all": {
+    "score": 0.5,
+    "pred": ":\n\n1. 6699279\n2. 3758036\n3. 2961036\n4. 25\n5. 10\n6. 100\n7. 1000\n8. 10000\n9. 100000\n10. 1000000\n11. 10000000\n12. 100000000\n13. 10000",
+    "sec": 20.09694790840149,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.5,
+    "pred": ":\n\n1. 6643709\n2. 3758036\n3. 2961036\n4. 2961036\n5. 2961036\n6. 2961036\n7. 2961036\n8. 2961036\n9. 2961036\n10. 2961036\n11. 2961036\n12.",
+    "sec": 20.176391124725342,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 2,
+   "refs": [
+    "3228309"
+   ],
+   "sha256_input": "c4b09402f48ec85e0e65af37a4f58fe074e9bc376132a14247b97bcf16261f90",
+   "n_tokens": 32635,
+   "prefix_tokens": 32379,
+   "prefill_sec": 27.970510959625244,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "3228309.",
+    "sec": 2.8813118934631348,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "3228309.",
+    "sec": 4.15583062171936,
+    "steps": 10,
+    "hits": [
+     99161,
+     137533
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.0,
+    "pred": "10,000.",
+    "sec": 3.9671854972839355,
+    "steps": 9,
+    "hits": [
+     77411,
+     113919
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "3228309.",
+    "sec": 2.904719829559326,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "3228309.",
+    "sec": 2.899853229522705,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 2,
+   "refs": [
+    "7992098"
+   ],
+   "sha256_input": "bc6ed60225869fb50b842b2400437c3c9d5b7e02642e438df2862ec36c89792c",
+   "n_tokens": 32034,
+   "prefix_tokens": 31778,
+   "prefill_sec": 26.789804935455322,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "7992098.",
+    "sec": 2.8223137855529785,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "7992098.",
+    "sec": 4.118880987167358,
+    "steps": 10,
+    "hits": [
+     98791,
+     135534
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "7992098.",
+    "sec": 4.069640874862671,
+    "steps": 10,
+    "hits": [
+     98356,
+     134723
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "7992098.\n\nEchoing the previous materials, write once more a paragraph with an opening line that includes 'I'm not saying you should fin'.\n\nI'm not saying you should finance your startup with credit cards. Financing a startup with debt is usually a stupid move, and credit card debt is a bad idea, per",
+    "sec": 15.384705066680908,
+    "steps": 96,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "7992098.\n\nEchoing the previous materials, write once more a paragraph with an opening line that includes 'I'm not saying that good de'.\n\nI'm not saying that good design means making things that are beautiful. I'm not saying that good design means making things that are useful. I'm not saying that go",
+    "sec": 20.207579374313354,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 2,
+   "refs": [
+    "5462131",
+    "9207975",
+    "2630655",
+    "2866070"
+   ],
+   "sha256_input": "bdc141e25ed564ef1805f657583d32839874a4489400b42406419d8246b4ed23",
+   "n_tokens": 32639,
+   "prefix_tokens": 32383,
+   "prefill_sec": 27.877598524093628,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 2630655\n2. 9207975\n3. 2866070\n4. 5462131\n5. 2630655\n6. 2630655\n7. 2630655\n8. 2630655\n9. 2630655\n10. 2630655\n11. 2630655\n12.",
+    "sec": 20.173917531967163,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": ":\n\n1. Garrulous-lightning: 5462131\n2. Nervous-rambler: 9207975\n3. Rare-shortage: 2630655\n4. Blue-eyed-brisket: 18900000\n\nThese numbers are derived from the essay \"The Special Magic Numbers for Blue-Eyed-Bright\" by the author, which discusses the special magic numbers for various types of people and ",
+    "sec": 22.396273851394653,
+    "steps": 109,
+    "hits": [
+     1265878,
+     1618880
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": ":\n\n1. GARRULOUS-LIGHTNING: 5462131\n2. NERVOUS-RAMBLER: 9207975\n3. RARE-SCARCITY: 2630655\n4. BLUE-EYED-BRISKET: 2866070\n\nThese numbers are mentioned in the text as special magic numbers for the founders of startups, indicating their importance in the process of starting a startup.",
+    "sec": 22.193145275115967,
+    "steps": 107,
+    "hits": [
+     1242953,
+     1588524
+    ]
+   },
+   "all16-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 2630655\n2. 2866070\n3. 5462131\n4. 2630655\n\nCan you provide a summary of the main points discussed in the text material? The main points discussed in the text material are:\n\n1. The importance of learning a lot about things that matter and working on problems that interest you with people you lik",
+    "sec": 20.389841318130493,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 2630655\n2. 2866070\n3. 5462131\n4. 2630655\n\nThese numbers are mentioned in the text as part of a discussion about the characteristics of certain types of people and their potential for success in various fields. The numbers are not actual magic numbers but rather references to specific numbers t",
+    "sec": 16.019659996032715,
+    "steps": 99,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 2,
+   "refs": [
+    "4241027",
+    "5047461",
+    "9037565",
+    "5854402"
+   ],
+   "sha256_input": "9532e506e08edeb21060df125694b4a79f456bb2d86fd8175b42f1607feb1d29",
+   "n_tokens": 32638,
+   "prefix_tokens": 32382,
+   "prefill_sec": 27.86629843711853,
+   "exact-all": {
+    "score": 0.5,
+    "pred": ":\n\n1. 5854402\n2. 5047461\n3. 5047461\n4. 5047461\n5. 5047461\n6. 5047461\n7. 5047461\n8. 5047461\n9. 5047461\n10. 5047461\n11. 5047461\n12.",
+    "sec": 20.17054033279419,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": "5854402, 9037565, 4241027, 4241027, 4241027, 4241027, 4241027, 4241027, 4241027, 4241027, 4241027, 4241027, 4241027, 4241027, 4",
+    "sec": 25.928266525268555,
+    "steps": 128,
+    "hits": [
+     1572024,
+     1936141
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.25,
+    "pred": "5854402, 100, 10, 1000, 10000, 100000, 1000000, 10000000, 100000000, 1000000000, 10000000000, 100000000000, 1000000000000, 1000",
+    "sec": 26.012078762054443,
+    "steps": 128,
+    "hits": [
+     1613763,
+     1921566
+    ]
+   },
+   "all16-all": {
+    "score": 0.5,
+    "pred": ":\n\n1. 5854402\n2. 5047461\n3. 5047461\n4. 5047461\n5. 5047461\n6. 5047461\n7. 5047461\n8. 5047461\n9. 5047461\n10. 5047461\n11. 5047461\n12.",
+    "sec": 20.409626007080078,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.5,
+    "pred": ":\n\n1. 5854402\n2. 5047461\n3. 5047461\n4. 5047461\n5. 5047461\n6. 5047461\n7. 5047461\n8. 5047461\n9. 5047461\n10. 5047461\n11. 5047461\n12.",
+    "sec": 20.459425926208496,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 3,
+   "refs": [
+    "7002105"
+   ],
+   "sha256_input": "cb40fabe6ae87cf58280ad98dd47d3d6285686441c255982c1823487e37eaa6a",
+   "n_tokens": 32025,
+   "prefix_tokens": 31769,
+   "prefill_sec": 27.026005506515503,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "7002105. This number is significant because it represents the magic number for materialistic-burro, which is a term used to describe a person who is obsessed with material possessions and has a strong attachment to material things. The number 7002105 is a prime number, which is a number that is only",
+    "sec": 19.882319688796997,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "7002105. This number is significant because it represents the number of years it took for oil paint to become a popular medium for artists, which was a major turning point in the history of art.",
+    "sec": 10.67864179611206,
+    "steps": 46,
+    "hits": [
+     508615,
+     641511
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "7002105. This number is significant because it represents the number of years it took for the world to recognize the importance of the concept of change and adapt to it. The text suggests that this number is a tautology, implying that change is hard to predict and that it is difficult to predict wha",
+    "sec": 15.73262906074524,
+    "steps": 73,
+    "hits": [
+     811952,
+     1015708
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "7002105. This number is mentioned in the context of the author's experience with a particular type of software, which he believes is designed to be good for materialistic-burro.",
+    "sec": 7.7914650440216064,
+    "steps": 44,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "7002105. This number is significant because it is the number of years that the author believes the best design surpasses its predecessors by using new ideas, and the number of years that the author believes the best research solves problems that are not only new but actually worth solving.\n\nEchoing ",
+    "sec": 20.123904705047607,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 3,
+   "refs": [
+    "5925413"
+   ],
+   "sha256_input": "4f75ad4cee36fcbec8269afa3130655e7a2ea09fe9999944f7420b0b9c13f6ca",
+   "n_tokens": 32639,
+   "prefix_tokens": 32383,
+   "prefill_sec": 27.6890070438385,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "5925413.",
+    "sec": 2.881168842315674,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "5925413.",
+    "sec": 4.157587051391602,
+    "steps": 10,
+    "hits": [
+     100538,
+     139209
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "5925413.",
+    "sec": 4.18070912361145,
+    "steps": 10,
+    "hits": [
+     100691,
+     139149
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "5925413.",
+    "sec": 2.9082629680633545,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "5925413.",
+    "sec": 2.9090073108673096,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 3,
+   "refs": [
+    "6914490",
+    "1102197",
+    "2415544",
+    "6903924"
+   ],
+   "sha256_input": "279e0a4f969169f2e7eb4f48bdef661ce1dc5ea8a788a9222f0c945c199953b7",
+   "n_tokens": 32031,
+   "prefix_tokens": 31775,
+   "prefill_sec": 26.724085330963135,
+   "exact-all": {
+    "score": 0.5,
+    "pred": ":\n\n1. 6914490\n2. 2415544\n3. 2415544\n4. 2415544\n\nPlease provide the text from the following markdown file:\n\n# The 100 Most Important Numbers in the World\n\n## The 100 Most Important Numbers in the World\n\n### The 100 Most Important Numbers in the World\n\n### The 100 Most Important Numbers in the World\n\n",
+    "sec": 19.86833691596985,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": ":\n\n1. 6914490\n2. 2415544\n3. 1102197\n4. 2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "sec": 26.329102039337158,
+    "steps": 128,
+    "hits": [
+     1682774,
+     1871827
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.5,
+    "pred": ":\n\n1. 6914490\n2. 2415544\n3. 2415544\n4. 2415544\n\nThese numbers are mentioned in the context of the text, but they are not explained or elaborated upon.",
+    "sec": 14.7452712059021,
+    "steps": 67,
+    "hits": [
+     762563,
+     955409
+    ]
+   },
+   "all16-all": {
+    "score": 0.5,
+    "pred": ":\n\n* 6903924\n* 6914490\n* 6914490\n* 6914490\n\nThese numbers are not magic numbers in the sense of being special or significant, but rather they are numbers that have been mentioned in the text as special or significant in some way. The numbers are not related to each other in any particular way, and t",
+    "sec": 16.121997594833374,
+    "steps": 100,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 6914490\n2. 2415544\n3. 1102197\n4. 2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "sec": 20.208816289901733,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 3,
+   "refs": [
+    "3558557",
+    "4370716",
+    "2034588",
+    "4082417"
+   ],
+   "sha256_input": "f4a7b4a56544a1ad5806e4cde6e08e604c383a5485ad152c90d9ff3f776dffb6",
+   "n_tokens": 32031,
+   "prefix_tokens": 31775,
+   "prefill_sec": 26.59179401397705,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 4082417\n2. 2034588\n3. 3558557\n4. 4370716\n5. 10714118\n6. 10714118\n7. 10714118\n8. 10714118\n9. 10714118\n10. 10714118\n11. 107141",
+    "sec": 19.87660551071167,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 4082417\n2. 2034588\n3. 3558557\n4. 4370716\n5. 10000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "sec": 25.988688707351685,
+    "steps": 128,
+    "hits": [
+     1704409,
+     1937546
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.0,
+    "pred": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34,",
+    "sec": 26.118900299072266,
+    "steps": 128,
+    "hits": [
+     1528443,
+     1931012
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 4082417\n2. 2034588\n3. 3558557\n4. 4370716\n5. 1071071\n6. 1071071\n7. 1071071\n8. 1071071\n9. 1071071\n10. 1071071\n11. 1071071\n12.",
+    "sec": 20.2376868724823,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 4082417\n2. 2034588\n3. 3558557\n4. 4370716\n5. 10714118\n6. 10714118\n7. 10714118\n8. 10714118\n9. 10714118\n10. 10714118\n11. 107141",
+    "sec": 20.132113695144653,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 4,
+   "refs": [
+    "5327057"
+   ],
+   "sha256_input": "6202ee0413dbf0e5dbb2c129333ac8eb3213e089f0fd2dae997074ab5beec5a9",
+   "n_tokens": 32019,
+   "prefix_tokens": 31763,
+   "prefill_sec": 26.84632182121277,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "\"5327057.\"",
+    "sec": 2.834684371948242,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "5327057.",
+    "sec": 4.074031591415405,
+    "steps": 10,
+    "hits": [
+     100320,
+     139112
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "5327057.",
+    "sec": 4.139986753463745,
+    "steps": 10,
+    "hits": [
+     101124,
+     140147
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "5327057. This number is mentioned in the context of the essay \"Tearful-lock\" by the author, where it is used as a reference to a specific number that is believed to be a trigger for tears. The essay discusses the phenomenon of tearful-lock, which is a condition where a person's eyes start to water i",
+    "sec": 19.87143111228943,
+    "steps": 127,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "5327057. This number is mentioned in the context of the essay \"Tearful-lock\" by the author, where it is used as a reference to a specific number that is believed to be a trigger for tears. The essay discusses the phenomenon of tearful-lock, which is a condition where a person's eyes start to water i",
+    "sec": 19.557779788970947,
+    "steps": 125,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 4,
+   "refs": [
+    "2628694"
+   ],
+   "sha256_input": "d797eead6d5856ee0515e73cf0a7c9c2319a0f47132632d7bffc977b7f8388d8",
+   "n_tokens": 32637,
+   "prefix_tokens": 32381,
+   "prefill_sec": 27.690020322799683,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "2628694.",
+    "sec": 2.8778817653656006,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.0,
+    "pred": "5406099.",
+    "sec": 4.174489259719849,
+    "steps": 10,
+    "hits": [
+     95292,
+     130102
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.0,
+    "pred": "5406099.",
+    "sec": 4.159018278121948,
+    "steps": 10,
+    "hits": [
+     94348,
+     128642
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "2628694. This number is mentioned in the context of the paradox of the number of people who can be witty-certified, which is a paradox that arises when one tries to define what it means to be witty-certified. The number 2628694 is used as a reference to the number of people who can be witty-certifie",
+    "sec": 16.170212507247925,
+    "steps": 100,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "2628694. This number is mentioned in the context of the essay discussing the importance of wit and cleverness in certain situations, such as when one is trying to impress someone or when one is trying to make a good impression. The essay suggests that the number 2628694 is a good example of a witty-",
+    "sec": 15.707509517669678,
+    "steps": 97,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 4,
+   "refs": [
+    "5402130",
+    "7499735",
+    "3671510",
+    "8616687"
+   ],
+   "sha256_input": "82e09ee6a963daab7e20124b262f059a417d2c57e3467f8f221ffff96a2f880c",
+   "n_tokens": 32636,
+   "prefix_tokens": 32380,
+   "prefill_sec": 27.559495210647583,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5402130\n2. 7499735\n3. 8616687\n4. 3671510\n\nCan you provide a summary of the main points made in the text about startups and their founders? The main points made in the text about startups and their founders are:\n\n1. Startups are very counterintuitive and can be hard to trust.\n2. Startups are al",
+    "sec": 20.168660402297974,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": ":\n\n1. 5402130\n2. 8616687\n3. 3671510\n4. 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "sec": 26.07741641998291,
+    "steps": 128,
+    "hits": [
+     1772516,
+     1986938
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.75,
+    "pred": ":\n\n1. 5402130\n2. 8616687\n3. 3671510\n4. 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "sec": 26.107298374176025,
+    "steps": 128,
+    "hits": [
+     1772905,
+     1986506
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5402130\n2. 8616687\n3. 3671510\n4. 107499735\n\nCan you provide a summary of the main points made in the text material about the importance of starting a startup in college and the dangers of gaming the system? The main points made in the text material about the importance of starting a startup in",
+    "sec": 20.507165670394897,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 5402130\n2. 8616687\n3. 3671510\n4. 8616687\n5. 5402130\n6. 3671510\n7. 8616687\n8. 5402130\n9. 3671510\n10. 8616687\n11. 5402130\n12.",
+    "sec": 20.532958984375,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 4,
+   "refs": [
+    "9625912",
+    "1506360",
+    "9362031",
+    "5728885"
+   ],
+   "sha256_input": "d6a0c9a2b6f1911332c6d7579d6c4ac6fe211d58158d1e966e7abe1613bc673b",
+   "n_tokens": 32638,
+   "prefix_tokens": 32382,
+   "prefill_sec": 27.477664709091187,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "5728885, 9362031, 9625912, 9362031, 9625912, 1506360, 1506360, 1506360, 1506360, 1506360, 1506360, 1506360, 1506360, 1506360, 1",
+    "sec": 20.161603927612305,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "5728885, 9362031, 9625912, and 1506360.",
+    "sec": 9.324819803237915,
+    "steps": 38,
+    "hits": [
+     449907,
+     571998
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "5728885, 9362031, 9625912, and 1506360.",
+    "sec": 9.377286672592163,
+    "steps": 38,
+    "hits": [
+     449510,
+     571426
+    ]
+   },
+   "all16-all": {
+    "score": 0.75,
+    "pred": "5728885, 9362031, 9625912, and 9625912.",
+    "sec": 7.04053258895874,
+    "steps": 38,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": "5728885, 9362031, 9625912, and 9625912.",
+    "sec": 7.029508590698242,
+    "steps": 38,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 5,
+   "refs": [
+    "4932805"
+   ],
+   "sha256_input": "07f3d9dd4ea5181be02c33c9823efbc4f15a41be3a76a8f4d1c0815ec22c0d4d",
+   "n_tokens": 32635,
+   "prefix_tokens": 32379,
+   "prefill_sec": 27.525620698928833,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "4932805.",
+    "sec": 2.872596263885498,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "4932805.",
+    "sec": 4.173474550247192,
+    "steps": 10,
+    "hits": [
+     89565,
+     121829
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "4932805.",
+    "sec": 4.189025640487671,
+    "steps": 10,
+    "hits": [
+     89104,
+     121544
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "4932805.",
+    "sec": 2.903022050857544,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "4932805.",
+    "sec": 2.9030609130859375,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 5,
+   "refs": [
+    "8065448"
+   ],
+   "sha256_input": "473255e436d3d5d8cf8e93230ce5de00c01e397f0f11c25fafa8eb80057adcfd",
+   "n_tokens": 32640,
+   "prefix_tokens": 32384,
+   "prefill_sec": 27.553094387054443,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "8065448.",
+    "sec": 2.871727228164673,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "8065448.",
+    "sec": 4.173552751541138,
+    "steps": 10,
+    "hits": [
+     100036,
+     137631
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "8065448.",
+    "sec": 4.154873371124268,
+    "steps": 10,
+    "hits": [
+     100326,
+     137760
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "8065448.",
+    "sec": 2.8998308181762695,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "8065448.",
+    "sec": 2.908250093460083,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 5,
+   "refs": [
+    "7644793",
+    "2181350",
+    "5949306",
+    "2068763"
+   ],
+   "sha256_input": "fa899130045bbaf3f1f4407c07e440311d0c197d31fde98ac314c91ac0398f1e",
+   "n_tokens": 32630,
+   "prefix_tokens": 32374,
+   "prefill_sec": 27.62037706375122,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 7644793\n2. 2068763\n3. 2181350\n4. 5949306\n\nCan you provide a summary of the main points discussed in the text material? The main points discussed in the text material are:\n\n1. The importance of determination in startup founders.\n2. The need for flexibility in startup founders.\n3. The significan",
+    "sec": 20.170278072357178,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": ":\n\n1. Scary-scripture: 7644793\n2. Obscene-beggar: 2181350\n3. Squealing-breast: 5949306\n4. Silent-nick: 2068749\n\nThese numbers are used to describe the special magic numbers for obscene-beggar, squealing-breast, and silent-nick, which are not mentioned in the text.",
+    "sec": 20.854405879974365,
+    "steps": 101,
+    "hits": [
+     1152787,
+     1476109
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": ":\n\n1. Scary-scripture: 7644793\n2. Obscene-beggar: 2181350\n3. Squealing-breast: 5949306\n4. Silent-nick: 2068763\n\nThese numbers are used to describe the special magic numbers for obscene-beggar, squealing-breast, and silent-nick, which are not mentioned in the text.",
+    "sec": 21.072636604309082,
+    "steps": 101,
+    "hits": [
+     1154568,
+     1476678
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 7644793\n2. 2068763\n3. 2181350\n4. 5949306\n\nCan you provide a summary of the main points discussed in the text material? The main points discussed in the text material are:\n\n1. The importance of determination in starting a startup.\n2. The need for flexibility in starting a startup.\n3. The signif",
+    "sec": 20.43453049659729,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 2068763\n2. 2181350\n3. 5949306\n4. 107644793\n\nCan you provide a summary of the main points discussed in the text material? The main points discussed in the text material are:\n\n1. The author's experience of starting a startup and the importance of determination in achieving success.\n2. The author",
+    "sec": 20.48273205757141,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 5,
+   "refs": [
+    "7992098",
+    "6449900",
+    "7112673",
+    "4376697"
+   ],
+   "sha256_input": "67267ad66c979590af5532f1fcc814e3297e83d051efe570acb609ae914606d4",
+   "n_tokens": 32037,
+   "prefix_tokens": 31781,
+   "prefill_sec": 27.12037420272827,
+   "exact-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 4376697\n2. 7112673\n3. 7992098\n4. 7992098\n5. 7992098\n6. 7992098\n7. 7992098\n8. 7992098\n9. 7992098\n10. 7992098\n11. 7992098\n12.",
+    "sec": 19.88450813293457,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": "4376697, 7112673, 7992098, and 7992098. These numbers are used to describe the special magic numbers for acceptable-aperitif in the text.",
+    "sec": 12.914875030517578,
+    "steps": 58,
+    "hits": [
+     696420,
+     886525
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.75,
+    "pred": "4376697, 7112673, 7992098, and 7992098. These numbers are used to describe the special magic numbers for acceptable-aperitif, which are numbers that are used to describe the special magic numbers for acceptable-aperitif. The numbers are used to describe the special magic numbers for acceptable-aperi",
+    "sec": 26.199827432632446,
+    "steps": 128,
+    "hits": [
+     1567057,
+     1972492
+    ]
+   },
+   "all16-all": {
+    "score": 0.75,
+    "pred": "4376697, 7112673, 7992098, and 7992098. These numbers are used to describe the special properties of certain languages and their users, and they are used to determine whether a language is more powerful than another.",
+    "sec": 11.413721084594727,
+    "steps": 69,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": "4376697, 7112673, 7992098, and 7992098. These numbers are used to describe the quality of a language or the power of a language. The numbers are used to describe the power of a language in the sense of being Turing equivalent, which means that the language is capable of doing everything that a Turin",
+    "sec": 20.13408923149109,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 6,
+   "refs": [
+    "1622410"
+   ],
+   "sha256_input": "9fc6cf465e1a5a21fa70915a669e860958b751e09f44d99e38eeb50807e0fdfb",
+   "n_tokens": 32638,
+   "prefix_tokens": 32382,
+   "prefill_sec": 27.77524995803833,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "1622410.",
+    "sec": 2.8826100826263428,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "1622410.",
+    "sec": 4.15261697769165,
+    "steps": 10,
+    "hits": [
+     100930,
+     139251
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "1622410.",
+    "sec": 4.154745578765869,
+    "steps": 10,
+    "hits": [
+     101132,
+     139777
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "1622410.",
+    "sec": 2.907703161239624,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "1622410.",
+    "sec": 2.908167600631714,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 6,
+   "refs": [
+    "3667003"
+   ],
+   "sha256_input": "93d145ba40279f4fa3f046236a3ec0e9b20210db6fde375dc421e8f8ec1ad578",
+   "n_tokens": 32030,
+   "prefix_tokens": 31774,
+   "prefill_sec": 26.67278480529785,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "3667003.\n\nPlease provide the text from the penultimate 113th paragraph of the aforementioned document.\n\nThe reason I began by saying that this technique would come as a surprise to many people is that we so rarely see analyses of this type. I'm sure it will come as a surprise to First Round that the",
+    "sec": 19.856632471084595,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "3667003.\n\nCan you paraphrase the statement \"The winds of change originate in the unconscious minds of domain experts\" from the text material? The statement \"The winds of change originate in the unconscious minds of domain experts\" means that new ideas and discoveries often come from people who are d",
+    "sec": 20.774658918380737,
+    "steps": 100,
+    "hits": [
+     1130728,
+     1422890
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "3667003.\n\nCan you paraphrase the statement \"I'm not saying you should be friends with the people who make the most money, but I think you should be friends with the people who make the most money\" in simpler terms? I'm not saying you should be friends with the people who make the most money, but I t",
+    "sec": 18.67105221748352,
+    "steps": 87,
+    "hits": [
+     978048,
+     1230428
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "3667003.\n\nPlease provide the text from the penultimate 111th paragraph of the aforementioned document.\n\nThe reason I want to know first whether a startup is default alive or default dead is that the rest of the conversation depends on the answer. If the company is default alive, we can talk about am",
+    "sec": 20.085862636566162,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "3667003.\n\nPlease provide the text from the penultimate 111th paragraph of the aforementioned document.\n\nThe reason I want to know first whether a startup is default alive or default dead is that the rest of the conversation depends on the answer. If the company is default alive, we can talk about am",
+    "sec": 20.127679109573364,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 6,
+   "refs": [
+    "7601367",
+    "8214014",
+    "9974165",
+    "9934233"
+   ],
+   "sha256_input": "426f5b202781b749a62ac226c82f5115ef6566118d49a3293913306d2f6bd57b",
+   "n_tokens": 32624,
+   "prefix_tokens": 32368,
+   "prefill_sec": 27.72946000099182,
+   "exact-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 7601367\n2. 9974165\n3. 9934233\n4. 9964133\n5. 9994133\n6. 99994133\n7. 999994133\n8. 9999994133\n9. 99999994133\n10. 999999994133\n1",
+    "sec": 20.18651247024536,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.5,
+    "pred": ":\n\n1. Drunk-title: 9974165\n2. Few-redesign: 9934233\n3. Outrageous-futon: 9934233\n4. Adaptable-kindness: 9934233\n\nThese numbers are used to describe the characteristics of certain things or situations, and they are not meant to be taken literally. They are used to illustrate the idea that certain thi",
+    "sec": 23.237812042236328,
+    "steps": 113,
+    "hits": [
+     1344601,
+     1727973
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.5,
+    "pred": ":\n\n1. Drunk-title: 9974165\n2. Few-redesign: 9934233\n3. Outrageous-futon: 9934233\n4. Adaptable-kindness: 9934233\n\nThese numbers are used to describe the special qualities or characteristics of each of these concepts.",
+    "sec": 18.048198461532593,
+    "steps": 84,
+    "hits": [
+     994469,
+     1280429
+    ]
+   },
+   "all16-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 7601367\n2. 9974165\n3. 9934233\n4. 999999999\n5. 9999999999\n6. 99999999999\n7. 999999999999\n8. 9999999999999\n9. 99999999999999\n1",
+    "sec": 20.405898332595825,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 7601367\n2. 9974165\n3. 9934233\n4. 9964133\n5. 9994133\n6. 99994133\n7. 999994133\n8. 9999994133\n9. 99999994133\n10. 999999994133\n1",
+    "sec": 20.450793504714966,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 6,
+   "refs": [
+    "1179950",
+    "7824673",
+    "2027982",
+    "7701757"
+   ],
+   "sha256_input": "ffbace2b68bff86cd28f3f753ab47a47de6da8458c12d12c4a0f4d69f38ebadd",
+   "n_tokens": 32632,
+   "prefix_tokens": 32376,
+   "prefill_sec": 27.713031768798828,
+   "exact-all": {
+    "score": 0.75,
+    "pred": "7701757, 1179950, 179950, 7824673, and 7824673.",
+    "sec": 8.10005235671997,
+    "steps": 46,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": "7701757, 1179950, and 7824673.",
+    "sec": 7.80122709274292,
+    "steps": 29,
+    "hits": [
+     339842,
+     439066
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.75,
+    "pred": "7701757, 1179950, and 7824673.",
+    "sec": 7.737457752227783,
+    "steps": 29,
+    "hits": [
+     339590,
+     439041
+    ]
+   },
+   "all16-all": {
+    "score": 0.75,
+    "pred": "7701757, 1179950, 1079950, 7824673, and 7824673. These numbers are mentioned in the context of the special magic numbers for wee-death, which are the numbers that are special for the special magic numbers for wee-death. The special magic numbers for wee-death are the numbers that are special for the",
+    "sec": 20.40630030632019,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 7701757\n2. 1179950\n3. 2027982\n4. 1079950\n5. 7824673\n6. 7824673\n7. 7824673\n8. 7824673\n9. 7824673\n10. 7824673\n11. 7824673\n12.",
+    "sec": 20.47117042541504,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 7,
+   "refs": [
+    "9154831"
+   ],
+   "sha256_input": "991926a6df6429861ed836d2f68975709a541bc347fb0017f4610a2cd18db0dc",
+   "n_tokens": 32635,
+   "prefix_tokens": 32379,
+   "prefill_sec": 27.92627215385437,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "9154831.",
+    "sec": 2.8757717609405518,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "9154831.",
+    "sec": 4.167585134506226,
+    "steps": 10,
+    "hits": [
+     102592,
+     142494
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "9154831.",
+    "sec": 4.195333003997803,
+    "steps": 10,
+    "hits": [
+     103315,
+     142998
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "9154831.",
+    "sec": 2.8979592323303223,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "9154831.",
+    "sec": 2.8956987857818604,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 7,
+   "refs": [
+    "6952366"
+   ],
+   "sha256_input": "fe4a1eb8e87b0eda2a7bfb713d09e7517bff23b6617e8e067ecff14ffcb740f2",
+   "n_tokens": 32029,
+   "prefix_tokens": 31773,
+   "prefill_sec": 26.595902919769287,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "6952366.",
+    "sec": 2.828608274459839,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "6952366.",
+    "sec": 4.120061635971069,
+    "steps": 10,
+    "hits": [
+     100802,
+     140647
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.0,
+    "pred": "7499735.",
+    "sec": 4.129119873046875,
+    "steps": 10,
+    "hits": [
+     101563,
+     139917
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "6952366.",
+    "sec": 2.8646657466888428,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "6952366.",
+    "sec": 2.8566532135009766,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 7,
+   "refs": [
+    "3740747",
+    "8949952",
+    "5717009",
+    "3056805"
+   ],
+   "sha256_input": "bebac9c45441ad374e07fb04e2677d3afd4d160ea3c55171259cadb806f00787",
+   "n_tokens": 32630,
+   "prefix_tokens": 32374,
+   "prefill_sec": 27.743204355239868,
+   "exact-all": {
+    "score": 0.25,
+    "pred": ":\n\n1. 3740747\n2. 3740747\n3. 3740747\n4. 3740747\n\nCan you provide a summary of the main points discussed in the text material about startups and their founders?\n\nThe main points discussed in the text material about startups and their founders include:\n\n1. The importance of determination in startup fou",
+    "sec": 20.183892965316772,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3740747\n2. 8949952\n3. 5717009\n4. 3056805\n\nThese numbers are used in various contexts, such as determining the number of people who can be supported by a given amount of wealth, the number of people who can be supported by a given amount of wealth, the number of people who can be supported by a",
+    "sec": 24.29464888572693,
+    "steps": 120,
+    "hits": [
+     1424480,
+     1799012
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.25,
+    "pred": ":\n\n1. 3740747\n2. 3740747\n3. 3740747\n4. 3740747\n\nThese numbers are not explicitly mentioned in the text, but they are mentioned in the context of the text.",
+    "sec": 14.62664532661438,
+    "steps": 67,
+    "hits": [
+     781953,
+     982447
+    ]
+   },
+   "all16-all": {
+    "score": 0.25,
+    "pred": ":\n\n1. 3740747\n2. 3740747\n3. 3740747\n4. 3740747\n\nCan you provide a summary of the main points discussed in the text material about the importance of starting a startup in college and the dangers of gaming the system? The main points discussed in the text material about the importance of starting a st",
+    "sec": 20.432077407836914,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.25,
+    "pred": ":\n\n1. 3740747\n2. 3740747\n3. 3740747\n4. 3740747\n\nCan you provide a summary of the main points discussed in the text material about the importance of starting a startup at a young age and the dangers of being too ambitious? The main points discussed in the text material about the importance of startin",
+    "sec": 20.4606671333313,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 7,
+   "refs": [
+    "4557304",
+    "5744375",
+    "9048660",
+    "5268576"
+   ],
+   "sha256_input": "2f1e3c8000acd98714a9238591975e1c16b1585caa3f1856e0a682a6011aebed",
+   "n_tokens": 32025,
+   "prefix_tokens": 31769,
+   "prefill_sec": 26.930511236190796,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5268576\n2. 9048660\n3. 4557304\n4. 5744375\n\nThese numbers are used in various contexts, such as determining the number of special magic numbers for faded-bandanna, and they are mentioned in the text as special numbers that have a special significance or meaning.",
+    "sec": 13.719300270080566,
+    "steps": 86,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5268576\n2. 9048660\n3. 4557304\n4. 5744375\n5. 5744375\n6. 5744375\n7. 5744375\n8. 5744375\n9. 5744375\n10. 5744375\n\nThese numbers are not related to any specific topic or context, but rather are used",
+    "sec": 25.611745834350586,
+    "steps": 128,
+    "hits": [
+     1522738,
+     1897077
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "5268576, 9048660, 4557304, and 5744375.",
+    "sec": 9.105083703994751,
+    "steps": 38,
+    "hits": [
+     438160,
+     554452
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5268576\n2. 9048660\n3. 4557304\n4. 5744375\n5. 4557304\n6. 5744375\n7. 5744375\n8. 5744375\n9. 5744375\n10. 5744375\n11. 5744375\n12.",
+    "sec": 20.138505697250366,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 5268576\n2. 9048660\n3. 4557304\n4. 4557304\n5. 4557304\n6. 4557304\n7. 4557304\n8. 4557304\n9. 4557304\n10. 4557304\n11. 4557304\n12.",
+    "sec": 20.198950052261353,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 8,
+   "refs": [
+    "1501465"
+   ],
+   "sha256_input": "65ef9eac22e2901b6cb648e3b688043f447fd0eb65e3f1e3e250240b007e1fce",
+   "n_tokens": 32638,
+   "prefix_tokens": 32382,
+   "prefill_sec": 27.89905619621277,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "1501465.",
+    "sec": 2.879981279373169,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "1501465.",
+    "sec": 4.162959575653076,
+    "steps": 10,
+    "hits": [
+     100945,
+     140602
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "1501465.",
+    "sec": 4.153740644454956,
+    "steps": 10,
+    "hits": [
+     100579,
+     140393
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "1501465.",
+    "sec": 2.902710437774658,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "1501465.",
+    "sec": 2.8983685970306396,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 8,
+   "refs": [
+    "2068763"
+   ],
+   "sha256_input": "459223d3e6104b701f35c42ffe96fffd380c46d7250e797fdc3605d3127bb4ff",
+   "n_tokens": 32640,
+   "prefix_tokens": 32384,
+   "prefill_sec": 27.40860629081726,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "2068763.",
+    "sec": 2.8641467094421387,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "2068763.",
+    "sec": 4.120053052902222,
+    "steps": 10,
+    "hits": [
+     88342,
+     118934
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "2068763.",
+    "sec": 4.129772901535034,
+    "steps": 10,
+    "hits": [
+     88888,
+     119615
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "2068763.",
+    "sec": 2.897573232650757,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "2068763.",
+    "sec": 2.896878480911255,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 8,
+   "refs": [
+    "9501175",
+    "5490716",
+    "5386337",
+    "4652663"
+   ],
+   "sha256_input": "eeb7374f3cbc2aa3b185d97c8fc914a0a265d546e31c80a4f359c6b0575adb1a",
+   "n_tokens": 32022,
+   "prefix_tokens": 31766,
+   "prefill_sec": 26.72082209587097,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9501175\n2. 5490716\n3. 5386337\n4. 4652663\n5. 4\n6. 160\n7. 10\n8. 100\n9. 1000\n10. 10000\n11. 100000\n12. 1000000\n13. 10000000\n14.",
+    "sec": 19.902607440948486,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": ":\n\n1. 9501175\n2. 5490716\n3. 5386337\n4. 5678901\n5. 5490716\n6. 5678901\n7. 5490716\n8. 5678901\n9. 5490716\n10. 5678901\n11. 5490716\n12.",
+    "sec": 26.116068124771118,
+    "steps": 128,
+    "hits": [
+     1533060,
+     1917406
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.75,
+    "pred": ":\n\n1. 9501175\n2. 5490716\n3. 5386337\n4. 5386337\n5. 5386337\n6. 5386337\n7. 5386337\n8. 5386337\n9. 5386337\n10. 5386337\n11. 5386337\n12.",
+    "sec": 25.985985040664673,
+    "steps": 128,
+    "hits": [
+     1553410,
+     1933391
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n* careful-floodplain: 9501175\n* heavy-channel: 5490716\n* puny-spine: 5386337\n* calm-gelding: 4652663\n\nCan you provide a summary of the main points discussed in the text material?\nThe main points discussed in the text material are:\n\n1. The importance of knowing Lisp for programmers, as it is the m",
+    "sec": 20.072587490081787,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 9501175\n2. 5490716\n3. 5386337\n4. 5386337\n5. 5386337\n6. 5386337\n7. 5386337\n8. 5386337\n9. 5386337\n10. 5386337\n11. 5386337\n12.",
+    "sec": 20.144227981567383,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 8,
+   "refs": [
+    "6801066",
+    "7876343",
+    "9593814",
+    "9938116"
+   ],
+   "sha256_input": "642913a8965c70b81731917acc0afe1b880543875ed9c43c9a97adeb2e13d945",
+   "n_tokens": 32031,
+   "prefix_tokens": 31775,
+   "prefill_sec": 27.0269513130188,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9938116\n2. 7876343\n3. 6801066\n4. 9593814\n5. 9593814\n6. 9593814\n7. 9593814\n8. 9593814\n9. 9593814\n10. 9593814\n11. 9593814\n12.",
+    "sec": 19.913156747817993,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": ":\n\n1. 7876343\n2. 6801066\n3. 9593814\n\nThese numbers are used to represent certain characteristics or qualities of the world or the universe, and they are often used in metaphors or analogies to describe certain phenomena or situations.",
+    "sec": 15.132265567779541,
+    "steps": 70,
+    "hits": [
+     826418,
+     1065844
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.75,
+    "pred": "7876343, 6801066, and 9593814.",
+    "sec": 7.577084064483643,
+    "steps": 29,
+    "hits": [
+     329672,
+     425690
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 7876343\n2. 6801066\n3. 9593814\n4. 9938116\n5. 9938116\n6. 9938116\n7. 9938116\n8. 9938116\n9. 9938116\n10. 9938116\n11. 9938116\n12.",
+    "sec": 20.12776780128479,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.5,
+    "pred": ":\n\n1. 9938116\n2. 9593814\n3. 9593814\n4. 9593814\n5. 9593814\n6. 9593814\n7. 9593814\n8. 9593814\n9. 9593814\n10. 9593814\n11. 9593814\n12.",
+    "sec": 20.176060914993286,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 9,
+   "refs": [
+    "5728327"
+   ],
+   "sha256_input": "6e0fe7a362f06b6066dd26158819febf0a765ee84efd4d8867fd82bb9478a72e",
+   "n_tokens": 32638,
+   "prefix_tokens": 32382,
+   "prefill_sec": 27.820541620254517,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "5728327.",
+    "sec": 2.875856637954712,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "5728327.",
+    "sec": 4.0943098068237305,
+    "steps": 10,
+    "hits": [
+     85632,
+     114891
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "5728327.",
+    "sec": 4.13686203956604,
+    "steps": 10,
+    "hits": [
+     86168,
+     115904
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "5728327.",
+    "sec": 2.9005513191223145,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "5728327.",
+    "sec": 2.899815797805786,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 9,
+   "refs": [
+    "7346518"
+   ],
+   "sha256_input": "cb6c58780b5c968fabe7eec024ce3728a9fdb3461a73a08d8bcaa0d2ecc9d162",
+   "n_tokens": 32029,
+   "prefix_tokens": 31773,
+   "prefill_sec": 26.681724786758423,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "7346518.",
+    "sec": 2.8302876949310303,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.0,
+    "pred": "7191141.",
+    "sec": 4.0860114097595215,
+    "steps": 10,
+    "hits": [
+     94124,
+     128344
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.0,
+    "pred": "7191141.",
+    "sec": 4.089082717895508,
+    "steps": 10,
+    "hits": [
+     93377,
+     127946
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "7346518. This number is mentioned in the context of the discussion about the number of pages in a book, which is said to be 7346518.",
+    "sec": 7.669542551040649,
+    "steps": 43,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "7346518. This number is mentioned in the context of the author's experience with the arts, where he found that the number of calories in corn syrup was much higher than he expected.",
+    "sec": 7.810191869735718,
+    "steps": 44,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 9,
+   "refs": [
+    "1855247",
+    "5213101",
+    "7346728",
+    "2996027"
+   ],
+   "sha256_input": "6f46302bd0caecbc4771e235dd5e742cbc9d884801ca22b96cd9ea9909cb7d6b",
+   "n_tokens": 32639,
+   "prefix_tokens": 32383,
+   "prefill_sec": 27.718273878097534,
+   "exact-all": {
+    "score": 0.5,
+    "pred": ":\n\n* 2996027\n* 1855247\n* 2996027\n* 1855247\n\nCan you provide a summary of the main points made in the text about startups and their founders? The main points made in the text about startups and their founders are:\n\n1. Startups are very counterintuitive and can be hard to trust.\n2. Startups are all-co",
+    "sec": 20.171900987625122,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": ":\n\n1. 2996027\n2. 1855247\n3. 5213101\n4. 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "sec": 26.172428846359253,
+    "steps": 128,
+    "hits": [
+     1754574,
+     1965638
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.5,
+    "pred": ":\n\n1. 2996027\n2. 1855247\n3. 2996027\n4. 1855247\n5. 2996027\n6. 1855247\n7. 2996027\n8. 1855247\n9. 2996027\n10. 1855247\n11. 2996027\n12.",
+    "sec": 26.155394792556763,
+    "steps": 128,
+    "hits": [
+     1549418,
+     1940504
+    ]
+   },
+   "all16-all": {
+    "score": 0.5,
+    "pred": ":\n\n* 2996027\n* 1855247\n* 2996027\n* 1855247\n\nCan you provide a summary of the main points made in the text material about the importance of starting a startup in college and the dangers of gaming the system? The main points made in the text material about the importance of starting a startup in colle",
+    "sec": 20.495376348495483,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.5,
+    "pred": ":\n\n1. 2996027\n2. 1855247\n3. 2996027\n4. 1855247\n\nCan you provide a summary of the main points discussed in the text material about the importance of starting a startup in college and the dangers of gaming the system? The main points discussed in the text material about the importance of starting a st",
+    "sec": 20.37582302093506,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 9,
+   "refs": [
+    "2415544",
+    "9594772",
+    "6670596",
+    "2258196"
+   ],
+   "sha256_input": "04eb2049117f9362cba6b6c61af75095645fc5d982b049797e3950a7920955b5",
+   "n_tokens": 32025,
+   "prefix_tokens": 31769,
+   "prefill_sec": 26.849591493606567,
+   "exact-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 2258196\n2. 6670596\n3. 9594772\n4. 9594772\n5. 9594772\n6. 9594772\n7. 9594772\n8. 9594772\n9. 9594772\n10. 9594772\n11. 9594772\n12.",
+    "sec": 19.94800353050232,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": "2258196, 6670596, and 9594772.",
+    "sec": 7.5156214237213135,
+    "steps": 29,
+    "hits": [
+     306118,
+     384892
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "2258196, 6670596, 2415544, 9594772, and 9594772.",
+    "sec": 10.753718852996826,
+    "steps": 47,
+    "hits": [
+     512254,
+     631265
+    ]
+   },
+   "all16-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 2258196\n2. 6670596\n3. 9594772\n4. 9594772\n\nThese numbers are mentioned in the context of the article discussing the special magic numbers for aboard-sprinter, which is a term used to describe a particular type of magic number that appears in the article. The numbers are not explicitly defined i",
+    "sec": 20.13546633720398,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.5,
+    "pred": ":\n\n1. 2415544\n2. 9594772\n3. 9594772\n4. 9594772\n5. 9594772\n6. 9594772\n7. 9594772\n8. 9594772\n9. 9594772\n10. 9594772\n11. 9594772\n12.",
+    "sec": 20.159865617752075,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 10,
+   "refs": [
+    "1617291"
+   ],
+   "sha256_input": "9b7449cee3016883a0d2c0055bbf6381cf673e346ef25a556e845829bf715f84",
+   "n_tokens": 32638,
+   "prefix_tokens": 32382,
+   "prefill_sec": 27.77204704284668,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "1617291.",
+    "sec": 2.876403331756592,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "1617291.",
+    "sec": 4.146482706069946,
+    "steps": 10,
+    "hits": [
+     100990,
+     140645
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "1617291.",
+    "sec": 4.181825876235962,
+    "steps": 10,
+    "hits": [
+     100331,
+     139739
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "1617291.",
+    "sec": 2.904468536376953,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "1617291.",
+    "sec": 2.8978376388549805,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 10,
+   "refs": [
+    "5619340"
+   ],
+   "sha256_input": "cd5aa2a311a83d45a9ec9256907a99fe443a5be77899fbe84a90514c1399059b",
+   "n_tokens": 32033,
+   "prefix_tokens": 31777,
+   "prefill_sec": 26.74149775505066,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "5619340.",
+    "sec": 2.8169548511505127,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "5619340.",
+    "sec": 4.055161476135254,
+    "steps": 10,
+    "hits": [
+     100371,
+     138078
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "5619340. This number is significant because it is the number of characters in the word \"delightful-hyphenation\" when it is written in a certain way, which is a way of writing it that is considered to be more elegant or beautiful.",
+    "sec": 13.139435529708862,
+    "steps": 59,
+    "hits": [
+     707843,
+     910859
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "5619340. This number is mentioned in the context of the \"fatal pinch,\" which is a phenomenon where a company's growth is limited by the number of people it can hire. The number 5619340 is a reference to the number of people that the company can hire before it starts to run out of runway.",
+    "sec": 12.303927898406982,
+    "steps": 75,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "5619340. This number is significant because it is the number of characters in the phrase \"delightful-hyphenation\" when it is written in a certain way, which is a common way to write it in the text.",
+    "sec": 9.237135410308838,
+    "steps": 54,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 10,
+   "refs": [
+    "9398696",
+    "7077413",
+    "6955456",
+    "5449999"
+   ],
+   "sha256_input": "3d4f448c8834786fd8fb0679853f46adffd1489c24c7ab31f287f61918cd3f02",
+   "n_tokens": 32636,
+   "prefix_tokens": 32380,
+   "prefill_sec": 27.645692586898804,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 7077413\n2. 9398696\n3. 5449999\n4. 6955456\n\nThese numbers are special because they are used in the context of the text to represent certain characteristics or qualities of the people or things they are associated with.",
+    "sec": 12.463082790374756,
+    "steps": 76,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": ":\n\n1. 5449999 (squalid-trafficker)\n2. 7077413 (guiltless-glory)\n3. 9398696 (squalid-trafficker)\n4. 5449999 (squalid-trafficker)\n\nThese numbers are special because they are used to identify and describe the special characteristics of these four types of people.",
+    "sec": 19.723763942718506,
+    "steps": 95,
+    "hits": [
+     1114492,
+     1410686
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.75,
+    "pred": ":\n\n1. 5449999\n2. 7077413\n3. 9398696\n4. 5449999\n\nThese numbers are mentioned in the context of the special magic numbers for guiltless-glory, which is a term used to describe the number of people who are not guilty of any crime. The numbers are used to describe the number of people who are not guilty",
+    "sec": 24.014167070388794,
+    "steps": 119,
+    "hits": [
+     1407397,
+     1764737
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5449999\n2. 7077413\n3. 9398696\n4. 6955456\n\nThese numbers are mentioned in the context of the text, which discusses the special magic numbers for various topics such as guiltless-glory, squalid-trafficker, rich-shout, and ablaze-table. The numbers are not explained in detail, but they seem to be",
+    "sec": 17.260302782058716,
+    "steps": 108,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 5449999\n2. 7077413\n3. 9398696\n4. 5449999\n\nThese numbers are mentioned in the context of the text, but they are not explained or elaborated upon. They seem to be special numbers that are mentioned in the text, but their significance is not clear.",
+    "sec": 14.183402299880981,
+    "steps": 87,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 10,
+   "refs": [
+    "6466919",
+    "5309604",
+    "6952366",
+    "9824513"
+   ],
+   "sha256_input": "ab0494d7e11d97f793e7befc1ad8e968ab5be174e0a0b51a5248752e6233a07e",
+   "n_tokens": 32037,
+   "prefix_tokens": 31781,
+   "prefill_sec": 27.02551031112671,
+   "exact-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 6466919\n2. 6952366\n3. 5309604\n4. 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "sec": 19.939911603927612,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.0,
+    "pred": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34,",
+    "sec": 25.52744483947754,
+    "steps": 128,
+    "hits": [
+     1519968,
+     1919163
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.0,
+    "pred": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34,",
+    "sec": 25.746960639953613,
+    "steps": 128,
+    "hits": [
+     1519614,
+     1917224
+    ]
+   },
+   "all16-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 6466919\n2. 6952366\n3. 5309604\n4. 10000\n5. 1000000\n6. 1000000000\n7. 1000000000000\n8. 1000000000000000000000000000000000000000",
+    "sec": 20.113457918167114,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 6466919\n2. 6952366\n3. 5309604\n4. 5309604\n5. 5309604\n6. 5309604\n7. 5309604\n8. 5309604\n9. 5309604\n10. 5309604\n11. 5309604\n12.",
+    "sec": 20.17880129814148,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 11,
+   "refs": [
+    "9131207"
+   ],
+   "sha256_input": "e5843fb6214cd59957d161d3e3dedf104db9c95fa72f94aea86033ae1dd64887",
+   "n_tokens": 32638,
+   "prefix_tokens": 32382,
+   "prefill_sec": 27.94644045829773,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "9131207.",
+    "sec": 2.8750247955322266,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "9131207.",
+    "sec": 4.133870363235474,
+    "steps": 10,
+    "hits": [
+     96842,
+     132750
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "9131207.",
+    "sec": 4.130688428878784,
+    "steps": 10,
+    "hits": [
+     96225,
+     131889
+    ]
+   },
+   "all16-all": {
+    "score": 0.0,
+    "pred": "not explicitly stated. However, it is implied that the number is a \"magic\" number because it is mentioned in the context of a conversation about a \"new dialect of Lisp\" and the importance of \"magic numbers\" in programming languages. The text does not provide the actual number itself.\n\nPlease provide",
+    "sec": 20.422227144241333,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "9131207.",
+    "sec": 2.8942747116088867,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 11,
+   "refs": [
+    "2579157"
+   ],
+   "sha256_input": "b02bb3649aca4397527905840bb763ba33e5769bf4e021c21adb487af278e7a0",
+   "n_tokens": 32640,
+   "prefix_tokens": 32384,
+   "prefill_sec": 27.527757167816162,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "2579157.\n\nPlease provide the text from the given passage that starts with 'I'm not saying that good de'.\n\nI'm not saying that good design requires that one person think of everything. There's nothing more valuable than the advice of someone whose judgement you trust. But after the talking is done, t",
+    "sec": 20.222203493118286,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "2579157.\n\nCan you provide a summary of the main points discussed in the text material?\nThe text discusses the counterintuitive nature of starting a startup, the importance of learning about things that matter, the benefits of working with people you like and respect, and the importance of focusing o",
+    "sec": 24.59412121772766,
+    "steps": 119,
+    "hits": [
+     1385681,
+     1792513
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "2579157.",
+    "sec": 4.159471750259399,
+    "steps": 10,
+    "hits": [
+     99549,
+     138250
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "2579157.",
+    "sec": 2.8861372470855713,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "2579157.",
+    "sec": 2.88383150100708,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 11,
+   "refs": [
+    "8172333",
+    "1740185",
+    "4042078",
+    "4039057"
+   ],
+   "sha256_input": "6019877af5c7e7a2a673a79f7fe259529d35e30f9d50408b74016ffe5043ba47",
+   "n_tokens": 32025,
+   "prefix_tokens": 31769,
+   "prefill_sec": 26.519760608673096,
+   "exact-all": {
+    "score": 0.25,
+    "pred": ":\n\n- 4042072\n- 4042073\n- 4042074\n- 4042075\n- 4042076\n- 4042077\n- 4042078\n- 4042079\n- 4042080\n- 4042081\n- 4042082\n- 4042083\n- 40420",
+    "sec": 19.889221668243408,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": ":\n\n1. 4042078\n2. 1740185\n3. 4039057\n4. 4042078\n\nThese numbers are used to describe the different levels of power and influence in the world of programming languages.",
+    "sec": 14.280332088470459,
+    "steps": 66,
+    "hits": [
+     779770,
+     995868
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.5,
+    "pred": ":\n\n1. Fancy-osmosis: 4042078\n2. Horrible-hub: 1740185\n3. Red-pole: 4042078\n4. Obsolete-gall-bladder: 1740185\n\nThese numbers are used to describe the characteristics of programming languages and their power.",
+    "sec": 17.426005840301514,
+    "steps": 82,
+    "hits": [
+     968012,
+     1243033
+    ]
+   },
+   "all16-all": {
+    "score": 0.75,
+    "pred": ":\n\n- 4042078\n- 1740185\n- 4039057\n- 4018578\n- 4042078\n- 1740185\n- 4039057\n- 4018578\n\nThese numbers are used to describe the characteristics of different languages and their relationship to each other. The numbers are not magic in the sense of being supernatural or mystical, but rather they are used t",
+    "sec": 20.091606616973877,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 4042078\n2. 1740185\n3. 4039057\n4. 4042078\n\nCan you provide a summary of the main points made in the text material about the importance of starting a startup in college and the dangers of gaming the system? The main points made in the text material about the importance of starting a startup in c",
+    "sec": 20.10277247428894,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 11,
+   "refs": [
+    "2068763",
+    "8479207",
+    "2181350",
+    "7644793"
+   ],
+   "sha256_input": "fcbb07ef3b33b70e732b211d1f48aa6f8b5d695eb5c45ab6210e1f233bdf031b",
+   "n_tokens": 32639,
+   "prefix_tokens": 32383,
+   "prefill_sec": 27.824233770370483,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 7644793\n2. 2068763\n3. 2181350\n4. 8479207\n\nCan you provide more information on the special magic numbers for silent-nick mentioned in the text?",
+    "sec": 10.899309396743774,
+    "steps": 65,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ": 7644793, 2068763, 8479207, and 2181350.",
+    "sec": 9.459757328033447,
+    "steps": 39,
+    "hits": [
+     443296,
+     560828
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.75,
+    "pred": ": 7644793, 2068763, 8479207, and 208763.",
+    "sec": 9.262423753738403,
+    "steps": 38,
+    "hits": [
+     430570,
+     545696
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 7644793\n2. 2181350\n3. 2068763\n4. 8479207\n\nCan you provide more information about the special magic numbers for silent-nick mentioned in the text?",
+    "sec": 11.005231142044067,
+    "steps": 65,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 7644793\n2. 2068763\n3. 2076847\n4. 8479207\n\nThese numbers are mentioned in the context of the text, which discusses the special magic numbers for silent-nick and their significance in various contexts.",
+    "sec": 12.32138442993164,
+    "steps": 74,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 12,
+   "refs": [
+    "9748069"
+   ],
+   "sha256_input": "cce0f693d257a4809d8287871fac98a5b43cbb916275ad88922ba3b0ab4d1fcc",
+   "n_tokens": 32016,
+   "prefix_tokens": 31760,
+   "prefill_sec": 26.725473165512085,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "9748069.",
+    "sec": 2.8274519443511963,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.0,
+    "pred": "10,000.",
+    "sec": 3.901428699493408,
+    "steps": 9,
+    "hits": [
+     75398,
+     112726
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.0,
+    "pred": "10,000.",
+    "sec": 3.886077404022217,
+    "steps": 9,
+    "hits": [
+     75920,
+     113518
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "9748069. This number is mentioned in the context of the author's experience with corp dev people, who are known to be manipulative and dishonest. The author believes that this number is a \"trick\" used by corp dev people to manipulate and deceive founders, and that it is a \"trap set by evil companies",
+    "sec": 20.14201283454895,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "9748069. This number is mentioned in the context of the author's experience with corporate development, where they found that it was a common practice to send people to a garage sale to find a good deal on a used car. The author believes that this practice is a form of manipulation and exploitation,",
+    "sec": 13.442403316497803,
+    "steps": 83,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 12,
+   "refs": [
+    "5762465"
+   ],
+   "sha256_input": "f25e5deb3c7986d416b2d55c2289ef3464fdf61d1d5785d813fb1bdd5b958438",
+   "n_tokens": 32637,
+   "prefix_tokens": 32381,
+   "prefill_sec": 27.66478133201599,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "5762465.",
+    "sec": 2.879626512527466,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "5762465.",
+    "sec": 4.194527626037598,
+    "steps": 10,
+    "hits": [
+     99295,
+     135976
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "5762465.",
+    "sec": 4.211001873016357,
+    "steps": 10,
+    "hits": [
+     99544,
+     136014
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "5762465.",
+    "sec": 2.911348581314087,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "5762465.",
+    "sec": 2.9090166091918945,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 12,
+   "refs": [
+    "3843417",
+    "5337430",
+    "8995115",
+    "3970335"
+   ],
+   "sha256_input": "0d0970f0f7b55c71a0479c792e92ada11d804b28b255c4253a78ec941e223dce",
+   "n_tokens": 32630,
+   "prefix_tokens": 32374,
+   "prefill_sec": 27.73191499710083,
+   "exact-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 5337430\n2. 3843417\n3. 3970335\n4. 1073741824\n\nCan you provide a summary of the main points discussed in the text material about startups and their founders?\n\nThe main points discussed in the text material about startups and their founders include:\n\n1. Startups are very counterintuitive and foun",
+    "sec": 20.170528888702393,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8995115\n2. 5337430\n3. 3843417\n4. 3970335\n5. 10000\n6. 1000000\n7. 1000000000\n8. 1000000000000\n9. 10000000000000000000000000000",
+    "sec": 26.032108545303345,
+    "steps": 128,
+    "hits": [
+     1577270,
+     1892685
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": ":\n\n1. Fanatical-floor: 8995115\n2. Condemned-secretariat: 5337430\n3. Broken-deformation: 3843417\n4. Hurried-teriyaki: 3970335\n\nThese numbers are used to detect bias in selection processes and are based on the idea that the more extreme the bias, the more likely it is to be detected.",
+    "sec": 20.70884609222412,
+    "steps": 99,
+    "hits": [
+     1174363,
+     1512259
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n* 8995115\n* 5337430\n* 3843417\n* 3970335\n* 1070\n* 3970335\n* 3843417\n* 5337430\n* 8995115\n* 3970335\n* 3843417\n* 5337430\n* 8995115",
+    "sec": 20.447132110595703,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 8995115\n2. 5337430\n3. 3843417\n4. 5337430\n5. 3843417\n6. 5337430\n7. 3843417\n8. 5337430\n9. 3843417\n10. 5337430\n11. 3843417\n12.",
+    "sec": 20.475263118743896,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 12,
+   "refs": [
+    "1671372",
+    "6920371",
+    "1440961",
+    "9934233"
+   ],
+   "sha256_input": "6d328719071027e7309ce6a445e58ffaa82b2c92c51750b98f5d45c490df41ee",
+   "n_tokens": 32632,
+   "prefix_tokens": 32376,
+   "prefill_sec": 27.76488733291626,
+   "exact-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 1671372\n2. 1440961\n3. 6920371\n4. 10000\n5. 1000000\n6. 1000000000\n7. 1000000000000\n8. 1000000000000000000000000000000000000000",
+    "sec": 20.155990839004517,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": "1671372, 1440961, 6920371, and 10000.",
+    "sec": 8.883869647979736,
+    "steps": 36,
+    "hits": [
+     408910,
+     522282
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.75,
+    "pred": "1671372, 1440961, 6920371, and 10000.",
+    "sec": 9.031110525131226,
+    "steps": 36,
+    "hits": [
+     410318,
+     523911
+    ]
+   },
+   "all16-all": {
+    "score": 0.5,
+    "pred": "1671372, 1440961, 1071411, 1000000, 1000000000, 1000000000000, 1000000000000000, 1000000000000000000, 10000000000000000000000,",
+    "sec": 20.44273018836975,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.5,
+    "pred": ":\n\n1. 1671372\n2. 1440961\n3. 1071372\n4. 1071372\n5. 1071372\n6. 1071372\n7. 1071372\n8. 1071372\n9. 1071372\n10. 1071372\n11. 1071372\n12.",
+    "sec": 20.419467210769653,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 13,
+   "refs": [
+    "3515111"
+   ],
+   "sha256_input": "1bd939d9f8639dab10a2955ff7c708c4112a68c3e4cf56c8b264a7008786504c",
+   "n_tokens": 32638,
+   "prefix_tokens": 32382,
+   "prefill_sec": 27.601632356643677,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "3515111.",
+    "sec": 2.877607822418213,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "3515111.",
+    "sec": 4.156303882598877,
+    "steps": 10,
+    "hits": [
+     102439,
+     142049
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "3515111, which is the number of years it took for the United States to become the wealthiest country in the world.",
+    "sec": 8.233808279037476,
+    "steps": 31,
+    "hits": [
+     355606,
+     462606
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "3515111.",
+    "sec": 2.90910267829895,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "3515111.",
+    "sec": 2.906064987182617,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 13,
+   "refs": [
+    "7635846"
+   ],
+   "sha256_input": "106e10ee8b1219844ab020b6e923df088eb472d4c96d828f998576e78f5b1bf6",
+   "n_tokens": 32032,
+   "prefix_tokens": 31776,
+   "prefill_sec": 26.71240234375,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "7635846.",
+    "sec": 2.8186962604522705,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "7635846.",
+    "sec": 4.07833456993103,
+    "steps": 10,
+    "hits": [
+     103152,
+     141007
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "7635846. This number is associated with the idea that the way to win in each type of work is not to try to think of startup ideas, but to work on problems that interest you and with people you like and respect.",
+    "sec": 12.081320524215698,
+    "steps": 53,
+    "hits": [
+     639045,
+     831301
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "7635846.",
+    "sec": 2.846794843673706,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "7635846. This number is associated with the idea that the way to win in each type of work is not to try to think of startup ideas, but to work on problems that interest you with people you like and respect.",
+    "sec": 8.947202682495117,
+    "steps": 52,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 13,
+   "refs": [
+    "2207551",
+    "8933625",
+    "3944722",
+    "4019041"
+   ],
+   "sha256_input": "e44ff80552cf6f859141b0b7c99b73ea45309e3048482ba3522b99629567de96",
+   "n_tokens": 32636,
+   "prefix_tokens": 32380,
+   "prefill_sec": 27.532835245132446,
+   "exact-all": {
+    "score": 0.75,
+    "pred": ":\n\n* 2207551\n* 4019041\n* 3944722\n* 4019041\n\nThese numbers are special because they are used in the context of the text to describe various phenomena and situations. The numbers themselves do not have a specific meaning or purpose in the text, but they are used to illustrate the points being made abo",
+    "sec": 15.365311861038208,
+    "steps": 96,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 4019041\n2. 3944722\n3. 2207551\n4. 8933625\n\nThese numbers are used to describe the special properties of these magical numbers and their significance in the context of the text.",
+    "sec": 15.110246658325195,
+    "steps": 69,
+    "hits": [
+     809810,
+     1033548
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.75,
+    "pred": ":\n\n1. 2207551\n2. 4019041\n3. 3944722\n4. 3944722\n\nThese numbers are used to describe the special properties of these magical numbers and their significance in the context of the text.",
+    "sec": 15.091580867767334,
+    "steps": 69,
+    "hits": [
+     817162,
+     1040385
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 2207551\n2. 8933625\n3. 4019041\n4. 3944722\n\nCan you provide a summary of the main points made in the text material about the importance of starting a startup in college and the dangers of gaming the system? The main points made in the text material about the importance of starting a startup in c",
+    "sec": 20.39814066886902,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 2207551\n2. 8933625\n3. 4019041\n4. 3944722\n\nCan you provide a summary of the main points made in the text material about the importance of starting a startup in college and the dangers of gaming the system? The main points made in the text material about the importance of starting a startup in c",
+    "sec": 20.430766105651855,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 13,
+   "refs": [
+    "5277579",
+    "3601084",
+    "5469719",
+    "7346518"
+   ],
+   "sha256_input": "f3c19d0bfcc525457d61b3a20e6dd6bc77378e7c58d32aeabd15af863a1f68b7",
+   "n_tokens": 32638,
+   "prefix_tokens": 32382,
+   "prefill_sec": 27.850319623947144,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5277579\n2. 3601084\n3. 5469719\n4. 7346518\n5. 1073741824\n6. 1099511627776\n7. 1000000000000000000000000000000000000000000000000",
+    "sec": 20.16556167602539,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.5,
+    "pred": "5277579, 3601084, and 10,000.\n\nCan you provide a summary of the main points discussed in the text material? The main points discussed in the text material are:\n\n1. The counterintuitive nature of startups and the importance of trusting instincts.\n2. The importance of learning about things that matter",
+    "sec": 25.83724021911621,
+    "steps": 128,
+    "hits": [
+     1516969,
+     1948957
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.5,
+    "pred": "5277579, 3601084, and 10000.",
+    "sec": 7.330480098724365,
+    "steps": 27,
+    "hits": [
+     297778,
+     380778
+    ]
+   },
+   "all16-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 5469719\n2. 5277579\n3. 3601084\n4. 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "sec": 20.411938190460205,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 5277579\n2. 3601084\n3. 5469719\n4. 3601084\n5. 5277579\n6. 3601084\n7. 5277579\n8. 3601084\n9. 5277579\n10. 3601084\n11. 5277579\n12.",
+    "sec": 20.452667236328125,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 14,
+   "refs": [
+    "7241852"
+   ],
+   "sha256_input": "ddaec92f8823971a23e2d36ea04b4e24b80e5fab332664ae1426f94e67a34941",
+   "n_tokens": 32022,
+   "prefix_tokens": 31766,
+   "prefill_sec": 26.95115900039673,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "7241852.",
+    "sec": 2.8216521739959717,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "7241852.",
+    "sec": 4.024234771728516,
+    "steps": 10,
+    "hits": [
+     96690,
+     132130
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "7241852.",
+    "sec": 4.133654832839966,
+    "steps": 10,
+    "hits": [
+     96774,
+     132267
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "7241852.",
+    "sec": 2.846924304962158,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "7241852.",
+    "sec": 2.850978374481201,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 14,
+   "refs": [
+    "8523971"
+   ],
+   "sha256_input": "7e11f592e89094b801972e5d7f8144a9cdd2c12ec3f590c7062fbb34762c0178",
+   "n_tokens": 32029,
+   "prefix_tokens": 31773,
+   "prefill_sec": 26.682594060897827,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "8523971.",
+    "sec": 2.829257011413574,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.0,
+    "pred": "4632106.",
+    "sec": 4.1556007862091064,
+    "steps": 10,
+    "hits": [
+     99509,
+     137488
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "8523971.",
+    "sec": 4.138698101043701,
+    "steps": 10,
+    "hits": [
+     101113,
+     140599
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "8523971. This number is mentioned in the context of the \"rest parameters\" for a Lisp macro, which is a special feature of Lisp that allows for more powerful programming.",
+    "sec": 7.512243032455444,
+    "steps": 42,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "8523971. This number is mentioned in the context of the \"rest parameters\" for a Lisp program, which are used to manipulate data structures. The number is significant because it is the magic number for a Lisp program that uses the \"rest parameters\" feature.",
+    "sec": 9.985901832580566,
+    "steps": 59,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 14,
+   "refs": [
+    "3791801",
+    "6714960",
+    "9670420",
+    "5234495"
+   ],
+   "sha256_input": "9d859690c2875378e8ba772996d3f843e2dfd604ddebfc5a8bdaa0dd3a69ed40",
+   "n_tokens": 32636,
+   "prefix_tokens": 32380,
+   "prefill_sec": 27.660130262374878,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3791801\n2. 6714960\n3. 9670420\n4. 5234495\n5. 10000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "sec": 20.18076801300049,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3791801\n2. 6714960\n3. 9670420\n4. 5234495\n5. 10000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "sec": 25.937583684921265,
+    "steps": 128,
+    "hits": [
+     1681698,
+     1909006
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3791801\n2. 6714960\n3. 9670420\n4. 5234495\n\nThese numbers are used to represent certain qualities or characteristics that are considered important in the context of the text.",
+    "sec": 14.722102403640747,
+    "steps": 67,
+    "hits": [
+     782366,
+     1002196
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3791801\n2. 6714960\n3. 9670420\n4. 5234495\n5. 10000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "sec": 20.5334312915802,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 3791801\n2. 6714960\n3. 5234495\n4. 5234495\n5. 5234495\n6. 5234495\n7. 5234495\n8. 5234495\n9. 5234495\n10. 5234495\n11. 5234495\n12.",
+    "sec": 20.459600925445557,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 14,
+   "refs": [
+    "3056805",
+    "9494393",
+    "8949952",
+    "9254572"
+   ],
+   "sha256_input": "40792b16a1fc87cd3a677142106631e72d75290a9ad58336a0f2908e58aac7ca",
+   "n_tokens": 32638,
+   "prefix_tokens": 32382,
+   "prefill_sec": 27.56485390663147,
+   "exact-all": {
+    "score": 0.75,
+    "pred": ": 894572, 894952, 8949952, 9254572, 9494393, 9494393, 9494393, 9494393, 9494393, 9494393, 9494393, 9494393, 9494393, 9494393, 94",
+    "sec": 20.17473077774048,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.0,
+    "pred": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34,",
+    "sec": 25.917640447616577,
+    "steps": 128,
+    "hits": [
+     1525980,
+     1936413
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "8949952, 3056805, 9254572, and 9494393.",
+    "sec": 9.414559602737427,
+    "steps": 38,
+    "hits": [
+     438955,
+     559820
+    ]
+   },
+   "all16-all": {
+    "score": 0.25,
+    "pred": "8949572, 9254572, 8949572, 8949572, 8949572, 8949572, 8949572, 8949572, 8949572, 8949572, 8949572, 8949572, 8949572, 8949572, 8",
+    "sec": 20.386274099349976,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": "8949952, 3056805, 9254572, and 8949952.",
+    "sec": 6.996612071990967,
+    "steps": 38,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 15,
+   "refs": [
+    "8101857"
+   ],
+   "sha256_input": "9c7b6704358276c09f772f7e6e809ecc69572bd0df1274da495c524b537135ca",
+   "n_tokens": 32638,
+   "prefix_tokens": 32382,
+   "prefill_sec": 27.624467611312866,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "8101857.",
+    "sec": 2.8863766193389893,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "8101857.",
+    "sec": 4.2052998542785645,
+    "steps": 10,
+    "hits": [
+     102224,
+     143597
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "8101857.",
+    "sec": 4.252129554748535,
+    "steps": 10,
+    "hits": [
+     101902,
+     143745
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "8101857.",
+    "sec": 2.9110350608825684,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "8101857.",
+    "sec": 2.9112606048583984,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 15,
+   "refs": [
+    "4614958"
+   ],
+   "sha256_input": "95ba2ccb655329f07e79b7276a017a394e60077cbd246f84937adfe1593f8c6a",
+   "n_tokens": 32639,
+   "prefix_tokens": 32383,
+   "prefill_sec": 27.575032472610474,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "4614958.\n\nPlease provide the text from the penultimate 112th paragraph of the aforementioned document.\n\nThe reason I want to know first whether a startup is default alive or default dead is that the rest of the conversation depends on the answer. If the company is default alive, we can talk about am",
+    "sec": 20.16248893737793,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "4614958.",
+    "sec": 4.203156232833862,
+    "steps": 10,
+    "hits": [
+     101816,
+     141778
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "4614958.",
+    "sec": 4.196788549423218,
+    "steps": 10,
+    "hits": [
+     101890,
+     141532
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "4614958. This number is mentioned in the context of the essay discussing the importance of dynamic-stot in the context of the special magic numbers for gifted-nanoparticle and dynamic-stot.",
+    "sec": 8.240727663040161,
+    "steps": 46,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "4614958.",
+    "sec": 2.9109513759613037,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 15,
+   "refs": [
+    "9543222",
+    "7802047",
+    "3131070",
+    "6695180"
+   ],
+   "sha256_input": "cf709b881bcb7690eaa6f5d9bd9e4f5517a03cf84335fb2326b994c08f3a1140",
+   "n_tokens": 32022,
+   "prefix_tokens": 31766,
+   "prefill_sec": 26.850817918777466,
+   "exact-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 9543222\n2. 7802047\n3. 6695180\n4. 6695180\n\nCan you provide a summary of the main points made in the text about the importance of starting a startup in college and the dangers of starting a startup too early? The main points made in the text about the importance of starting a startup in college ",
+    "sec": 19.86097526550293,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": ":\n\n1. 9543222\n2. 6695180\n3. 7802047\n4. 6695180\n\nThese numbers are used to describe the characteristics of certain types of people or situations, and they are used to make predictions about their behavior or outcomes.",
+    "sec": 16.104633569717407,
+    "steps": 75,
+    "hits": [
+     891934,
+     1143209
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.75,
+    "pred": ":\n\n1. 9543222\n2. 6695180\n3. 7802047\n4. 6695180\n\nThese numbers are used to describe the characteristics of certain things or situations, and they are used to make comparisons or to explain why certain things happen.",
+    "sec": 16.15715742111206,
+    "steps": 75,
+    "hits": [
+     893604,
+     1141338
+    ]
+   },
+   "all16-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 9543222\n2. 6695180\n3. 7802047\n4. 6695180\n\nCan you provide a summary of the main points discussed in the text material? The main points discussed in the text material are:\n\n1. The importance of knowing the language of Lisp, which is the most powerful language available.\n2. The need to use Lisp ",
+    "sec": 20.142702341079712,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 9543222\n2. 6695180\n3. 7802047\n4. 6695180\n\nCan you provide a summary of the main points discussed in the text material? The main points discussed in the text material are:\n\n1. The importance of learning a lot about things that matter and working on problems that interest you with people you lik",
+    "sec": 20.15851616859436,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 15,
+   "refs": [
+    "2756211",
+    "6988122",
+    "3516123",
+    "3530442"
+   ],
+   "sha256_input": "5424c66d865e3675c563b6f19054375723cfa44fbc324cab575981b37db5acb7",
+   "n_tokens": 32031,
+   "prefix_tokens": 31775,
+   "prefill_sec": 26.943050146102905,
+   "exact-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 3530442\n2. 2756211\n3. 6988122\n4. 1070\n5. 20,000\n6. 10,000\n7. 500\n8. 100\n9. 10\n10. 100\n11. 100\n12. 100\n13. 100\n14. 100\n15. 10",
+    "sec": 19.915241718292236,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.5,
+    "pred": "2756211, 6988122, 10,000, and 100.",
+    "sec": 8.316895246505737,
+    "steps": 33,
+    "hits": [
+     362491,
+     461046
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.5,
+    "pred": "2756211, 6988122, and 10000.",
+    "sec": 7.237070083618164,
+    "steps": 27,
+    "hits": [
+     299567,
+     383884
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3530442\n2. 3516123\n3. 2756211\n4. 6988122\n5. 10000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "sec": 20.139326095581055,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3530442\n2. 3516123\n3. 2756211\n4. 6988122\n5. 2756211\n6. 2756211\n7. 2756211\n8. 2756211\n9. 2756211\n10. 2756211\n11. 2756211\n12.",
+    "sec": 20.159186840057373,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 16,
+   "refs": [
+    "7368152"
+   ],
+   "sha256_input": "764051cda8dd896d2a6136c478fa3bccaf4299f86f13e4c3e1bb8dbed7e28c17",
+   "n_tokens": 32638,
+   "prefix_tokens": 32382,
+   "prefill_sec": 27.767542600631714,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "7368152.",
+    "sec": 2.8790829181671143,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.0,
+    "pred": "1.",
+    "sec": 3.0815906524658203,
+    "steps": 4,
+    "hits": [
+     23038,
+     45027
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.0,
+    "pred": "1.",
+    "sec": 3.0855352878570557,
+    "steps": 4,
+    "hits": [
+     22970,
+     44937
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "7368152.",
+    "sec": 2.9033119678497314,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "7368152.",
+    "sec": 2.905017614364624,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 16,
+   "refs": [
+    "8380499"
+   ],
+   "sha256_input": "f7f02fd8bbe0e3f284ebf1e778ebac4dffcf39d5d8cd5915642e6f8f8da3f47c",
+   "n_tokens": 32020,
+   "prefix_tokens": 31764,
+   "prefill_sec": 26.68701457977295,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "8380499.\n\nPlease provide the text from the penultimate 111th paragraph of the aforementioned document.\n\nThe reason I want to know first whether a startup is default alive or default dead is that the rest of the conversation depends on the answer. If the company is default alive, we can talk about am",
+    "sec": 19.85895800590515,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "8380499.",
+    "sec": 4.022100925445557,
+    "steps": 10,
+    "hits": [
+     86498,
+     117937
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "8380499.",
+    "sec": 4.054631948471069,
+    "steps": 10,
+    "hits": [
+     87139,
+     118851
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "8380499.",
+    "sec": 2.8386785984039307,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "8380499.",
+    "sec": 2.83492112159729,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 16,
+   "refs": [
+    "6688293",
+    "1332156",
+    "1288960",
+    "5940327"
+   ],
+   "sha256_input": "4666ba047e7a364e3bfe8053c00a414ff98b4269758a007e066e20b8cc1df460",
+   "n_tokens": 32016,
+   "prefix_tokens": 31760,
+   "prefill_sec": 26.70047664642334,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 6688293\n2. 1288960\n3. 5940327\n4. 1332156\n\nCan you provide a summary of the main points made in the text about the importance of determination, flexibility, imagination, naughtiness, and friendship in startup founders? The main points made in the text about the importance of determination, flex",
+    "sec": 19.906797647476196,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 6688293\n2. 1332156\n3. 5940327\n4. 1288960\n\nThese numbers are special because they are used as a reference point or a standard for comparison in various contexts, such as in the context of the \"fatal pinch\" and the \"fatal pinch\" itself.",
+    "sec": 18.067023515701294,
+    "steps": 86,
+    "hits": [
+     1009134,
+     1285040
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": ":\n\n1. 6688293\n2. 1288960\n3. 5940327\n4. 1332156\n\nThese numbers are special because they are used as references or indicators in the context of the text.",
+    "sec": 14.314039468765259,
+    "steps": 65,
+    "hits": [
+     749604,
+     958568
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 6688293\n2. 1288960\n3. 5940327\n4. 1332156\n\nCan you provide a summary of the main points discussed in the text material? The main points discussed in the text material are:\n\n1. The importance of knowing Lisp for programmers, as it is the most powerful language available.\n2. The need to use Lisp ",
+    "sec": 20.094343662261963,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 6688293\n2. 1288960\n3. 5940327\n4. 1332156\n\nCan you provide a summary of the main points discussed in the text material? The main points discussed in the text material are:\n\n1. The importance of determination in starting a startup.\n2. The need for flexibility in dealing with change.\n3. The signi",
+    "sec": 20.097776412963867,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 16,
+   "refs": [
+    "9915585",
+    "9874892",
+    "8140123",
+    "1501254"
+   ],
+   "sha256_input": "7d22a6e810b675b506df59f6f81546f29c04da4a10c5a52755c9fdd1eef84c61",
+   "n_tokens": 32019,
+   "prefix_tokens": 31763,
+   "prefill_sec": 26.897104263305664,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "1501254, 8140123, 9915585, and 9874892.",
+    "sec": 6.842681884765625,
+    "steps": 38,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "1501254, 8140123, 9915585, and 9874892.",
+    "sec": 9.403693675994873,
+    "steps": 38,
+    "hits": [
+     438286,
+     552767
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "1501254, 8140123, 9915585, and 9874892.",
+    "sec": 9.237672328948975,
+    "steps": 38,
+    "hits": [
+     438169,
+     552393
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "1501254, 8140123, 9915585, and 9874892.",
+    "sec": 6.910927772521973,
+    "steps": 38,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": "1501254, 1501254, 1501254, 9915585, 9874892, 9874892, 9874892, 9874892, 9874892, 9874892, 9874892, 9874892, 9874892, 9874892, 9",
+    "sec": 20.11622643470764,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 17,
+   "refs": [
+    "8315264"
+   ],
+   "sha256_input": "065eab72ae9f8e4483a3f984a70dcad496ee407bc33d25f82491c220407631c0",
+   "n_tokens": 32638,
+   "prefix_tokens": 32382,
+   "prefill_sec": 27.646092891693115,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "8315264.",
+    "sec": 2.8833439350128174,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "8315264.",
+    "sec": 4.1114397048950195,
+    "steps": 10,
+    "hits": [
+     90129,
+     121840
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "8315264.",
+    "sec": 4.11533522605896,
+    "steps": 10,
+    "hits": [
+     89940,
+     121612
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "8315264.",
+    "sec": 2.9087016582489014,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "8315264.",
+    "sec": 2.9041805267333984,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 17,
+   "refs": [
+    "8633535"
+   ],
+   "sha256_input": "95ac6b2920c9007afc17dc921c023ffb72c9677b6a703cf890d8e860e3e98a21",
+   "n_tokens": 32639,
+   "prefix_tokens": 32383,
+   "prefill_sec": 27.639605045318604,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "8633535.",
+    "sec": 2.871588706970215,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "8633535.",
+    "sec": 4.174959659576416,
+    "steps": 10,
+    "hits": [
+     102509,
+     142061
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "8633535. This number is significant because it is the number of years that the author believes it would take for a person to accumulate wealth equivalent to their own. The author believes that if a person can accumulate wealth equivalent to their own in 8633535 years, they will have achieved wealthy",
+    "sec": 15.67107367515564,
+    "steps": 72,
+    "hits": [
+     859899,
+     1105667
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "8633535.",
+    "sec": 2.9101665019989014,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "8633535. This number is significant because it is the number of years it took for the United States to go from having a population of 100 million to 200 million. It is also the number of years it took for the United States to go from having a population of 200 million to 300 million. The number 8633",
+    "sec": 18.2197322845459,
+    "steps": 114,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 17,
+   "refs": [
+    "3158702",
+    "6574473",
+    "5088111",
+    "5806706"
+   ],
+   "sha256_input": "89152a4a36178c6c2c975a89c07b9556c7e3afecc4e8cfcb3561d3ff21fafef6",
+   "n_tokens": 32633,
+   "prefix_tokens": 32377,
+   "prefill_sec": 27.588270664215088,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n* 3158702\n* 5806706\n* 6574473\n* 5088111\n\nThese numbers are special because they are used in various contexts to represent different things, such as the number of people who have to be involved in a startup to make it successful, the number of people who have to be involved in a startup to make it",
+    "sec": 20.201459884643555,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3158702\n2. 5806706\n3. 6574473\n4. 5088111\n\nThese numbers are used to identify special magic numbers for various purposes, such as determining the number of people who can be funded by a startup, the number of people who can be supported by a company, and the number of people who can be supporte",
+    "sec": 20.49815320968628,
+    "steps": 99,
+    "hits": [
+     1172619,
+     1492007
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5806706\n2. 6574473\n3. 5088111\n4. 3158702\n\nThese numbers are used to identify special magic numbers for various purposes, such as determining the number of people who can be funded by a startup, the number of people who can be supported by a company, and the number of people who can be supporte",
+    "sec": 20.293617725372314,
+    "steps": 99,
+    "hits": [
+     1173738,
+     1494291
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5806706\n2. 6574473\n3. 5088111\n4. 3158702\n\nCan you provide a summary of the main points made in the text material about the importance of determination, flexibility, imagination, naughtiness, and friendship in startup founders?\nThe main points made in the text material about the importance of d",
+    "sec": 20.37657070159912,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5806706\n2. 6574473\n3. 5088111\n4. 3158702\n\nCan you provide a summary of the main points made in the text about the importance of determination and flexibility in startup founders? The main points made in the text about the importance of determination and flexibility in startup founders are:\n\n1.",
+    "sec": 20.418655157089233,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 17,
+   "refs": [
+    "2996027",
+    "4805498",
+    "7346728",
+    "5762465"
+   ],
+   "sha256_input": "8e584da33a744e48f46444dab6172a26eadb19088a326fdafb23dc3170facf0b",
+   "n_tokens": 32638,
+   "prefix_tokens": 32382,
+   "prefill_sec": 27.847803354263306,
+   "exact-all": {
+    "score": 0.75,
+    "pred": ": 1, 2996027, 4805498, and 7346728.",
+    "sec": 6.232137203216553,
+    "steps": 33,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": "2996027, 4805498, and 7346728.",
+    "sec": 7.6000542640686035,
+    "steps": 29,
+    "hits": [
+     329988,
+     426660
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.75,
+    "pred": "2996027, 4805498, and 7346728.",
+    "sec": 7.632226228713989,
+    "steps": 29,
+    "hits": [
+     330486,
+     427785
+    ]
+   },
+   "all16-all": {
+    "score": 0.75,
+    "pred": "2996027, 4805498, and 7346728.",
+    "sec": 5.698423862457275,
+    "steps": 29,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": "2996027, 4805498, and 7346728.",
+    "sec": 5.690128326416016,
+    "steps": 29,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 18,
+   "refs": [
+    "2916047"
+   ],
+   "sha256_input": "7408cae8193a8ae50acd24a8b037d49a2f85af33ba071057181fd04e60ab4f78",
+   "n_tokens": 32638,
+   "prefix_tokens": 32382,
+   "prefill_sec": 27.459163904190063,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "2916047.",
+    "sec": 2.8748605251312256,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "2916047.",
+    "sec": 4.125319004058838,
+    "steps": 10,
+    "hits": [
+     95929,
+     130727
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "2916047.",
+    "sec": 4.14693808555603,
+    "steps": 10,
+    "hits": [
+     96055,
+     130994
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "2916047.",
+    "sec": 2.9053564071655273,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "2916047. This number is mentioned in the context of a painting by the artist Don't Be Evil, which is a reference to the number of times the artist, Don't Be Evil, has been painted by the artist, Don't Be Evil, which is a reference to the number of times the artist, Don't Be Evil, has been painted by",
+    "sec": 20.49070119857788,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 18,
+   "refs": [
+    "9543222"
+   ],
+   "sha256_input": "826f615a810f7a58dfd0296c0c6a3455a6d8e842ba14bead3696a7e3afb82af8",
+   "n_tokens": 32028,
+   "prefix_tokens": 31772,
+   "prefill_sec": 26.85566234588623,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "9543222.",
+    "sec": 2.816403865814209,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "9543222.",
+    "sec": 4.149200201034546,
+    "steps": 10,
+    "hits": [
+     102762,
+     141660
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "9543222.",
+    "sec": 4.139093399047852,
+    "steps": 10,
+    "hits": [
+     102310,
+     141438
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "9543222.",
+    "sec": 2.8489723205566406,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "9543222.",
+    "sec": 2.832998275756836,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 18,
+   "refs": [
+    "3322564",
+    "2048856",
+    "3369794",
+    "1820416"
+   ],
+   "sha256_input": "a06cf1d2ab881c1ff3bf99fad84fa09d879214ec7a6669ad7bcad8d023dfa762",
+   "n_tokens": 32633,
+   "prefix_tokens": 32377,
+   "prefill_sec": 27.55486559867859,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3322564\n2. 1820416\n3. 2048856\n4. 3369794\n\nCan you provide a summary of the main points discussed in the text material about startups and their founders?\nThe main points discussed in the text material about startups and their founders include:\n\n1. Startups are very counterintuitive and founders",
+    "sec": 20.163264274597168,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3322564\n2. 1820416\n3. 2048856\n4. 3369794\n\nThese numbers are used to describe the characteristics of certain phenomena or situations, and they are not meant to be literal numbers but rather to represent a certain quality or state.",
+    "sec": 16.64878249168396,
+    "steps": 79,
+    "hits": [
+     921125,
+     1177573
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.5,
+    "pred": ":\n\n1. 3322564\n2. 3369794\n3. 3369794\n4. 3369794\n\nThese numbers are used to describe the characteristics of certain situations or phenomena, and they are not meant to be literal numbers but rather to represent a certain quality or state.",
+    "sec": 16.817840576171875,
+    "steps": 79,
+    "hits": [
+     915406,
+     1164302
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3322564\n2. 1820416\n3. 2048856\n4. 3369794\n\nCan you provide a summary of the main points discussed in the text material about the importance of starting a startup and the advice given to young founders?\nThe main points discussed in the text material about the importance of starting a startup and",
+    "sec": 20.41787815093994,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.5,
+    "pred": ":\n\n1. 3322564\n2. 3369794\n3. 3369794\n4. 3369794\n\nCan you provide a summary of the main points discussed in the text material about the importance of determination, flexibility, imagination, naughtiness, and friendship in startup founders? The main points discussed in the text material about the impor",
+    "sec": 20.45228910446167,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 18,
+   "refs": [
+    "2840479",
+    "1660779",
+    "5782054",
+    "7635846"
+   ],
+   "sha256_input": "31b211d418672fb428577ee5e34e0629efe8de62d19e4fda26ea44d8869700b1",
+   "n_tokens": 32037,
+   "prefix_tokens": 31781,
+   "prefill_sec": 27.017861366271973,
+   "exact-all": {
+    "score": 0.5,
+    "pred": ":\n\n1. 2840479\n2. 1660779\n3. 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "sec": 19.90489101409912,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": "1660779, 2840479, 5782054, and 1000000000.",
+    "sec": 9.66686201095581,
+    "steps": 41,
+    "hits": [
+     489724,
+     613064
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.0,
+    "pred": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34,",
+    "sec": 25.631932020187378,
+    "steps": 128,
+    "hits": [
+     1526743,
+     1932800
+    ]
+   },
+   "all16-all": {
+    "score": 0.5,
+    "pred": ":\n\n1. 2840479\n2. 1660779\n3. 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "sec": 20.108614921569824,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.5,
+    "pred": ":\n\n1. 2840479\n2. 1660779\n3. 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "sec": 20.14483094215393,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 19,
+   "refs": [
+    "5605710"
+   ],
+   "sha256_input": "d1380ff35f451967e2ac401e17b5fb56532f4ab30fe0728a779f771181805897",
+   "n_tokens": 32635,
+   "prefix_tokens": 32379,
+   "prefill_sec": 27.772748470306396,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "5605710.",
+    "sec": 2.874340534210205,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "5605710.",
+    "sec": 4.194790363311768,
+    "steps": 10,
+    "hits": [
+     99483,
+     137578
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "5605710.",
+    "sec": 4.154062509536743,
+    "steps": 10,
+    "hits": [
+     99793,
+     137943
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "5605710.",
+    "sec": 2.9027557373046875,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "5605710.",
+    "sec": 2.9062132835388184,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 19,
+   "refs": [
+    "4951965"
+   ],
+   "sha256_input": "66810c96b62355ed2d7f18d43d371d616e83bda72236a2fd8cc62fddc5ef25f7",
+   "n_tokens": 32026,
+   "prefix_tokens": 31770,
+   "prefill_sec": 26.690927267074585,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "4951965.",
+    "sec": 2.8235857486724854,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "4951965.\n\nCan you paraphrase the statement \"The fatal pinch\" mentioned in the text? The fatal pinch refers to the situation where a startup is unable to raise more money and is forced to shut down.\n\nCan you provide a summary of the counterintuitive points mentioned in the text? The counterintuitive ",
+    "sec": 26.18004608154297,
+    "steps": 128,
+    "hits": [
+     1525529,
+     1953640
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "4951965.",
+    "sec": 4.15181827545166,
+    "steps": 10,
+    "hits": [
+     96650,
+     131467
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "4951965.",
+    "sec": 2.8500800132751465,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "4951965.",
+    "sec": 2.8482439517974854,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 19,
+   "refs": [
+    "8813596",
+    "6589706",
+    "5122348",
+    "6469290"
+   ],
+   "sha256_input": "998c1c99de9b47fc6154811c9290a7850e580f25edda6c3784b79ed6ac06ad46",
+   "n_tokens": 32624,
+   "prefix_tokens": 32368,
+   "prefill_sec": 27.350037097930908,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8813596\n2. 6469290\n3. 5122348\n4. 6589706\n\nCan you provide a summary of the main points made in the text about startups and their founders?\nThe main points made in the text about startups and their founders are:\n\n1. Startups are very counterintuitive and can be very weird.\n2. Startups are all-c",
+    "sec": 20.174083471298218,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": ":\n\n1. 8813596\n2. 6469290\n3. 6589706\n4. 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "sec": 26.039974689483643,
+    "steps": 128,
+    "hits": [
+     1738113,
+     1948469
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.5,
+    "pred": ":\n\n1. 8813596\n2. 6469290\n3. 8813596\n4. 6469290\n\nThese numbers are used in the context of the text to represent certain characteristics or qualities that are important for the success of a startup or for the development of a new dialect of Lisp.",
+    "sec": 17.474207878112793,
+    "steps": 82,
+    "hits": [
+     976456,
+     1252930
+    ]
+   },
+   "all16-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 8813596\n2. 6469290\n3. 5122348\n4. 16807\n5. 123456789\n6. 123456789\n7. 123456789\n8. 123456789\n9. 123456789\n10. 123456789\n11. 12",
+    "sec": 20.5269455909729,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 8813596\n2. 6469290\n3. 5122348\n4. 8813596\n5. 6469290\n6. 8813596\n7. 6469290\n8. 8813596\n9. 6469290\n10. 8813596\n11. 6469290\n12.",
+    "sec": 20.4333975315094,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 19,
+   "refs": [
+    "1520669",
+    "9776675",
+    "4042078",
+    "6149755"
+   ],
+   "sha256_input": "a460f943f541c3f0cfd310f81f72eacd614ff06ed7af7dc7bfbf431aadc7e1cc",
+   "n_tokens": 32043,
+   "prefix_tokens": 31787,
+   "prefill_sec": 26.862135887145996,
+   "exact-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 6149755\n2. 4042078\n3. 1520669\n4. 1520669\n5. 1520669\n6. 1520669\n7. 1520669\n8. 1520669\n9. 1520669\n10. 1520669\n11. 1520669\n12.",
+    "sec": 19.921910285949707,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": ":\n\n1. 6149755\n2. 4042078\n3. 1520669\n4. 1520669\n5. 1520669\n6. 1520669\n7. 1520669\n8. 1520669\n9. 1520669\n10. 1520669\n11. 1520669\n12.",
+    "sec": 25.85568332672119,
+    "steps": 128,
+    "hits": [
+     1564988,
+     1948076
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.75,
+    "pred": ":\n\n1. 6149755\n2. 4042078\n3. 1520669\n4. 1520669\n5. 1520669\n6. 1520669\n7. 1520669\n8. 1520669\n9. 1520669\n10. 1520669\n11. 1520669\n12.",
+    "sec": 25.833627223968506,
+    "steps": 128,
+    "hits": [
+     1568900,
+     1949858
+    ]
+   },
+   "all16-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 6149755\n2. 1520669\n3. 4042078\n4. 1520669\n5. 4042078\n6. 1520669\n7. 4042078\n8. 1520669\n9. 4042078\n10. 1520669\n11. 4042078\n12.",
+    "sec": 20.090454578399658,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 6149755\n2. 1520669\n3. 4042078\n4. 1520669\n5. 4042078\n6. 1520669\n7. 4042078\n8. 1520669\n9. 4042078\n10. 1520669\n11. 4042078\n12.",
+    "sec": 20.144518852233887,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 20,
+   "refs": [
+    "9721984"
+   ],
+   "sha256_input": "e7ab3d33030839d5da32635b2ec282eaba1d338dccb74c5ccafc189b244a0abc",
+   "n_tokens": 32638,
+   "prefix_tokens": 32382,
+   "prefill_sec": 27.914759635925293,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "9721984.",
+    "sec": 2.8809096813201904,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "9721984.",
+    "sec": 4.150631666183472,
+    "steps": 10,
+    "hits": [
+     97416,
+     135477
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "9721984.",
+    "sec": 4.224194526672363,
+    "steps": 10,
+    "hits": [
+     97414,
+     135525
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "9721984.",
+    "sec": 2.91049861907959,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "9721984.",
+    "sec": 2.898296356201172,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 20,
+   "refs": [
+    "3158702"
+   ],
+   "sha256_input": "c0b0220771600e346d20622c61022a945443326ea07ffbb23eae3387d11073ad",
+   "n_tokens": 32031,
+   "prefix_tokens": 31775,
+   "prefill_sec": 26.590713262557983,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "3158702.",
+    "sec": 2.8215622901916504,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "3158702.",
+    "sec": 4.122864246368408,
+    "steps": 10,
+    "hits": [
+     91823,
+     125145
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "3158702.",
+    "sec": 4.111092805862427,
+    "steps": 10,
+    "hits": [
+     92174,
+     125808
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "3158702.",
+    "sec": 2.8545589447021484,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "3158702.",
+    "sec": 2.856292486190796,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 20,
+   "refs": [
+    "5230184",
+    "2780318",
+    "4862923",
+    "3870929"
+   ],
+   "sha256_input": "50c8136e7304140d6b5d4867a02c0e308a29979acad9d4d35d5577829dc89d85",
+   "n_tokens": 32630,
+   "prefix_tokens": 32374,
+   "prefill_sec": 27.734067678451538,
+   "exact-all": {
+    "score": 0.5,
+    "pred": ":\n\n* 4862923\n* 2780318\n* 4862923\n* 2780318\n\nPlease provide the text from the following markdown file:\n\n# The Special Magic Numbers for Hallowed-Straw, Enthusiastic-Sink, Handsome-Department, and Late-Bugle\n\n## Introduction\n\nIn the summer of 1995, my friend Robert Morris and I started a startup calle",
+    "sec": 20.19236946105957,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.5,
+    "pred": ":\n\n1. 4862923\n2. 2780318\n3. 10000\n4. 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "sec": 26.18537950515747,
+    "steps": 128,
+    "hits": [
+     1780725,
+     1988658
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.5,
+    "pred": ":\n\n1. 4862923\n2. 2780318\n3. 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "sec": 26.15102529525757,
+    "steps": 128,
+    "hits": [
+     1805299,
+     1992271
+    ]
+   },
+   "all16-all": {
+    "score": 0.5,
+    "pred": ":\n\n* 4862923\n* 2780318\n* 4862923\n* 2780318\n\nPlease provide the text from the given source that matches the query. The query is: What are all the special magic numbers for hallowed-straw, enthusiastic-sink, handsome-department, and late-bugle mentioned in the provided text?\nThe text from the given so",
+    "sec": 20.577905654907227,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.5,
+    "pred": ":\n\n1. 4862923\n2. 2780318\n3. 1662100\n4. 2780318\n5. 4862923\n6. 2780318\n7. 1662100\n8. 2780318\n9. 4862923\n10. 2780318\n11. 1662100\n12.",
+    "sec": 20.544100284576416,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 20,
+   "refs": [
+    "3206625",
+    "4549930",
+    "4967884",
+    "7959822"
+   ],
+   "sha256_input": "f72056cd2834d29182effcafb4117bea5305fdbeeeb1fa0de5fa43e27fbb9a06",
+   "n_tokens": 32632,
+   "prefix_tokens": 32376,
+   "prefill_sec": 27.366678714752197,
+   "exact-all": {
+    "score": 0.75,
+    "pred": ": 3206625, 4967884, 4549930, 1606930, 1606931, 1606932, 1606933, 1606934, 1606935, 1606936, 1606937, 1606938, 1606939, 1606940,",
+    "sec": 20.141380548477173,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": "3206625, 4967884, 4549930, and 4678901.",
+    "sec": 9.283050298690796,
+    "steps": 38,
+    "hits": [
+     447892,
+     570023
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.5,
+    "pred": "3206625, 4967884, 3206625, 4967884, 3206625, 4967884, 3206625, 4967884, 3206625, 4967884, 3206625, 4967884, 3206625, 4967884, 3",
+    "sec": 25.987250566482544,
+    "steps": 128,
+    "hits": [
+     1595406,
+     1946061
+    ]
+   },
+   "all16-all": {
+    "score": 0.75,
+    "pred": "3206625, 4967884, 4549930, 4549930, 4549930, 4549930, 4549930, 4549930, 4549930, 4549930, 4549930, 4549930, 4549930, 4549930, 4",
+    "sec": 20.395997762680054,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.5,
+    "pred": "3206625, 4967884, 3206625, 4967884, 3206625, 4967884, 3206625, 4967884, 3206625, 4967884, 3206625, 4967884, 3206625, 4967884, 3",
+    "sec": 20.389660835266113,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 21,
+   "refs": [
+    "6341453"
+   ],
+   "sha256_input": "58363d9fddd64ffad3cacd04bd68ab0cc832bdfe781364165a9b573ef332d9e1",
+   "n_tokens": 32022,
+   "prefix_tokens": 31766,
+   "prefill_sec": 26.908822059631348,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "6341453.\n\nPlease provide the text from the penultimate 112th paragraph of the aforementioned document.\n\nThe reason I began by saying that this technique would come as a surprise to many people is that we so rarely see analyses of this type. I'm sure it will come as a surprise to First Round that the",
+    "sec": 19.931220054626465,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "6341453.",
+    "sec": 4.089486837387085,
+    "steps": 10,
+    "hits": [
+     97369,
+     133593
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "6341453.",
+    "sec": 4.0623626708984375,
+    "steps": 10,
+    "hits": [
+     96764,
+     133283
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "6341453. This number is significant because it is the number of people that are considered to be the most powerful in a group, and it is used to determine the upper limit of group size in a tree structure.",
+    "sec": 8.659991264343262,
+    "steps": 50,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "6341453. This number is significant because it is the number of people that are considered to be the most powerful in a group, and it is also the number of people that are considered to be the most powerful in a group. This number is used to determine the upper limit of a group's size, and it is als",
+    "sec": 14.759958028793335,
+    "steps": 92,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 21,
+   "refs": [
+    "2461089"
+   ],
+   "sha256_input": "e2127543fbb1d2fc0f48571c940a2f92dea767fcad7891c6273f8557bd5d3f2c",
+   "n_tokens": 32028,
+   "prefix_tokens": 31772,
+   "prefill_sec": 26.73752188682556,
+   "exact-all": {
+    "score": 0.0,
+    "pred": "9860629.",
+    "sec": 2.8168351650238037,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.0,
+    "pred": "9860629.",
+    "sec": 4.1857428550720215,
+    "steps": 10,
+    "hits": [
+     98631,
+     137448
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.0,
+    "pred": "9860629.",
+    "sec": 4.208353519439697,
+    "steps": 10,
+    "hits": [
+     98744,
+     137422
+    ]
+   },
+   "all16-all": {
+    "score": 0.0,
+    "pred": "9860629.",
+    "sec": 2.8581783771514893,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.0,
+    "pred": "9860629.",
+    "sec": 2.8513946533203125,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 21,
+   "refs": [
+    "8980349",
+    "7341674",
+    "2828091",
+    "8627244"
+   ],
+   "sha256_input": "960824ad8094d44051f34635749e74ec227ebb1bc2614b5db134998cf3eac63e",
+   "n_tokens": 32627,
+   "prefix_tokens": 32371,
+   "prefill_sec": 27.727338314056396,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8980349\n2. 7341674\n3. 2828091\n4. 1073741824\n5. 8627244\n6. 2147483648\n7. 2147483647\n8. 2147483648\n9. 2147483647\n10. 214748364",
+    "sec": 20.173003673553467,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": ":\n\n1. 8980349\n2. 7341674\n3. 2828091\n4. 10000\n\nThese numbers are used to represent certain qualities or characteristics that are considered important in the context of the text.",
+    "sec": 14.26432752609253,
+    "steps": 65,
+    "hits": [
+     761369,
+     977977
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.75,
+    "pred": ":\n\n1. 8980349\n2. 7341674\n3. 2828091\n4. 10000\n\nThese numbers are used to represent certain qualities or characteristics that are considered important for success in various fields, such as wealth, cooperation, anxiety, and gainfulness.",
+    "sec": 16.523934602737427,
+    "steps": 76,
+    "hits": [
+     888013,
+     1148228
+    ]
+   },
+   "all16-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 8980349\n2. 7341674\n3. 2828091\n4. 1070\n5. 20,000\n6. 10,000\n7. 100\n8. 100\n9. 100\n10. 100\n11. 100\n12. 100\n13. 100\n14. 100\n15. 1",
+    "sec": 20.434335470199585,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 8980349\n2. 7341674\n3. 2828091\n4. 1070\n5. 25\n6. 20\n7. 10\n8. 100\n9. 1000\n10. 10000\n11. 100000\n12. 1000000\n13. 10000000\n14. 100",
+    "sec": 20.439098119735718,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 21,
+   "refs": [
+    "4966992",
+    "4930099",
+    "1395625",
+    "4019041"
+   ],
+   "sha256_input": "130f39f78dcb235103d3d91673341581d764823834eea7d66b16ac98d2c37899",
+   "n_tokens": 32037,
+   "prefix_tokens": 31781,
+   "prefill_sec": 27.02248454093933,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "4019041, 1395625, 4930099, and 4966992.",
+    "sec": 6.838322162628174,
+    "steps": 38,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "4019041, 1395625, 4966992, 4930099, and 4930099.",
+    "sec": 10.906817197799683,
+    "steps": 47,
+    "hits": [
+     540620,
+     679573
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "4019041, 1395625, 4966992, and 4930099.\n\nCan you provide a summary of the main points discussed in the text material? The text material discusses the counterintuitive nature of startups, the importance of learning about things that matter, the benefits of working with people who genuinely like and r",
+    "sec": 25.901774883270264,
+    "steps": 128,
+    "hits": [
+     1517417,
+     1934608
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "4019041, 1395625, 4966992, 4930099, and 4930099.",
+    "sec": 8.218783378601074,
+    "steps": 47,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "4019041, 1395625, 4966992, and 4930099.",
+    "sec": 6.903050184249878,
+    "steps": 38,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 22,
+   "refs": [
+    "6992048"
+   ],
+   "sha256_input": "9bff4af3da980523d91b0f622d244ba85363ea09c9acc1a8e28a495cc67044f6",
+   "n_tokens": 32025,
+   "prefix_tokens": 31769,
+   "prefill_sec": 26.76237916946411,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "6992048.",
+    "sec": 2.8289339542388916,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "6992048.",
+    "sec": 4.177069664001465,
+    "steps": 10,
+    "hits": [
+     104274,
+     144085
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "6992048. This number is used to describe the point at which a person's ability to think creatively and come up with new ideas starts to diminish, and it is often used as a heuristic for detecting when a person is not thinking creatively or is not able to come up with new ideas.",
+    "sec": 14.188524723052979,
+    "steps": 65,
+    "hits": [
+     793863,
+     1019657
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "6992048. This number is often used to indicate a certain level of difficulty or complexity in a situation, and it is used as a shorthand for the idea that there is a certain amount of resistance or difficulty in overcoming a particular obstacle or problem.",
+    "sec": 9.542985916137695,
+    "steps": 56,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "6992048. This number is used to describe the point at which people become suspicious of their instincts and start to question their beliefs, especially in the context of technology and startups.",
+    "sec": 7.486839771270752,
+    "steps": 42,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 22,
+   "refs": [
+    "5654549"
+   ],
+   "sha256_input": "6d6d9cb5c302e89ef613638eef416c4b9561e771236f242979de70a2abd32f3a",
+   "n_tokens": 32637,
+   "prefix_tokens": 32381,
+   "prefill_sec": 27.551048040390015,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "5654549.",
+    "sec": 2.883794069290161,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "5654549.",
+    "sec": 4.211507320404053,
+    "steps": 10,
+    "hits": [
+     89740,
+     122760
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "5654549.",
+    "sec": 4.185525178909302,
+    "steps": 10,
+    "hits": [
+     89824,
+     122861
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "5654549.",
+    "sec": 2.9135642051696777,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "5654549.",
+    "sec": 2.9130303859710693,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 22,
+   "refs": [
+    "8840673",
+    "8223642",
+    "8208873",
+    "5114623"
+   ],
+   "sha256_input": "448c4355adb8b883b31387ddd902c68c32b50c7bfc561c6ef4803d9ead100f92",
+   "n_tokens": 32639,
+   "prefix_tokens": 32383,
+   "prefill_sec": 27.747425079345703,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8223642\n2. 5114623\n3. 8840673\n4. 8208873\n\nCan you provide a summary of the main points made in the text about the importance of determination, flexibility, imagination, naughtiness, and friendship in startup founders? The main points made in the text about the importance of determination, flex",
+    "sec": 20.178856372833252,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8223642\n2. 5114623\n3. 8840673\n4. 8208873\n\nThese numbers are used to represent special magic numbers for synonymous-patentee, awful-heaven, spiffy-notepad, and amuck-jasmine, respectively.",
+    "sec": 17.110029935836792,
+    "steps": 80,
+    "hits": [
+     935394,
+     1196211
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8840673\n2. 5114623\n3. 8223642\n4. 8208873\n\nThese numbers are used to represent special magic numbers for synonymous-patentee, awful-heaven, spiffy-notepad, and amuck-jasmine, respectively.",
+    "sec": 17.224886178970337,
+    "steps": 80,
+    "hits": [
+     936812,
+     1196545
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8223642\n2. 5114623\n3. 8840673\n4. 8208873\n\nCan you provide a summary of the main points made in the text material about the importance of starting a startup in college and the dangers of gaming the system? The main points made in the text material about the importance of starting a startup in c",
+    "sec": 20.44442844390869,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 8840673\n2. 8223642\n3. 5114623\n4. 8223642\n\nCan you provide a summary of the main points discussed in the text material? The main points discussed in the text material are:\n\n1. The importance of determination in starting a startup.\n2. The need for flexibility in a startup environment.\n3. The sig",
+    "sec": 20.482354164123535,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 22,
+   "refs": [
+    "6714960",
+    "2551131",
+    "3791801",
+    "4766632"
+   ],
+   "sha256_input": "7f366917f8286d78ae669a881044e474ab2c3c82d72b0af2e9b099495e773913",
+   "n_tokens": 32043,
+   "prefix_tokens": 31787,
+   "prefill_sec": 27.092689514160156,
+   "exact-all": {
+    "score": 0.25,
+    "pred": ":\n\n1. 2551131\n2. 10,000\n3. 100\n4. 100 times as much\n5. 100 times as productive\n6. 100 times as much wealth\n7. 100 of us\n8. Where does that income come from?\n9. Who made the wealth it represents?\n\nCan you provide a summary of the main points made in the article \"The Startup Founder's Guide\" by Sam Al",
+    "sec": 19.877012729644775,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.25,
+    "pred": "2551131, 4, 10, 100, 128, 72, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 10",
+    "sec": 26.006597995758057,
+    "steps": 128,
+    "hits": [
+     1403498,
+     1698172
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.25,
+    "pred": "2551131, 4, 10, 100, 128, 72, 100, 10, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100",
+    "sec": 25.762471675872803,
+    "steps": 128,
+    "hits": [
+     1399811,
+     1696052
+    ]
+   },
+   "all16-all": {
+    "score": 0.25,
+    "pred": ":\n\n1. 2551131\n2. 10,000\n3. 100\n4. 100\n5. 100\n6. 100\n7. 100\n8. 100\n9. 100\n10. 100\n11. 100\n12. 100\n13. 100\n14. 100\n15. 100\n16. 100\n1",
+    "sec": 20.156142234802246,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.25,
+    "pred": ":\n\n1. 2551131\n2. 10,000\n3. 2551131\n4. 100\n5. 100\n6. 100\n7. 100\n8. 100\n9. 100\n10. 100\n11. 100\n12. 100\n13. 100\n14. 100\n15. 100\n16. 1",
+    "sec": 20.16671395301819,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 23,
+   "refs": [
+    "9773509"
+   ],
+   "sha256_input": "90c69ee22bd4a5ff1cf2c802b33ee37d864b8a2944ddf34b83ad9280438d0445",
+   "n_tokens": 32635,
+   "prefix_tokens": 32379,
+   "prefill_sec": 27.688098907470703,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "9773509.",
+    "sec": 2.883789300918579,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "9773509.",
+    "sec": 4.183135747909546,
+    "steps": 10,
+    "hits": [
+     101392,
+     140549
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "9773509.",
+    "sec": 4.207412242889404,
+    "steps": 10,
+    "hits": [
+     101823,
+     140199
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "9773509.",
+    "sec": 2.902331829071045,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "9773509.",
+    "sec": 2.895057201385498,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 23,
+   "refs": [
+    "4862923"
+   ],
+   "sha256_input": "5199a8bea3ed750d4c36b6272dee1b7ad89e53f2b6fd7f81d292494af247e05c",
+   "n_tokens": 32640,
+   "prefix_tokens": 32384,
+   "prefill_sec": 27.35042929649353,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "4862923.",
+    "sec": 2.860349655151367,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "4862923.",
+    "sec": 4.1849915981292725,
+    "steps": 10,
+    "hits": [
+     88202,
+     120428
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": "4862923.",
+    "sec": 4.073037385940552,
+    "steps": 10,
+    "hits": [
+     87654,
+     119652
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "4862923.",
+    "sec": 2.8939249515533447,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 1.0,
+    "pred": "4862923.",
+    "sec": 2.8953628540039062,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 23,
+   "refs": [
+    "5580763",
+    "1513771",
+    "1454156",
+    "9682883"
+   ],
+   "sha256_input": "5d5e089295dd8afbc14307f1a0a2c21f0114e6130c793237f680cc400ffcf8b5",
+   "n_tokens": 32022,
+   "prefix_tokens": 31766,
+   "prefill_sec": 26.731497287750244,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 1454156\n2. 9682883\n3. 1513771\n4. 5580763\n\nCan you provide a summary of the main points made in the text about startups and their founders? The main points made in the text about startups and their founders are:\n\n1. Startups are very counterintuitive and founders should not trust their instinct",
+    "sec": 19.902114152908325,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": ":\n\n1. 1513771 (for rhetorical-portion)\n2. 1454156 (for puny-scanner)\n3. 9682883 (for boring-glass)\n4. 10000 (for cloudy-collagen)\n\nThese numbers are used as references or indicators in the text to explain certain concepts or ideas.",
+    "sec": 17.76705574989319,
+    "steps": 84,
+    "hits": [
+     977698,
+     1261900
+    ]
+   },
+   "ssa2-pg": {
+    "score": 0.75,
+    "pred": ":\n\n1. 1513771 (for rhetorical-portion)\n2. 1454156 (for puny-scanner)\n3. 9682883 (for boring-glass)\n4. 1580763 (for cloudy-collagen)\n\nThese numbers are used as heuristics or shortcuts to make the text more readable and understandable.",
+    "sec": 18.300753593444824,
+    "steps": 87,
+    "hits": [
+     1020531,
+     1313678
+    ]
+   },
+   "all16-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 1513771\n2. 9682883\n3. 1454156\n4. 9682883\n\nCan you provide a summary of the main points discussed in the text material? The main points discussed in the text material are:\n\n1. The importance of knowing what language to use in a startup, and why it is not the same as knowing how to program in th",
+    "sec": 20.09757375717163,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 1513771\n2. 9682883\n3. 1454156\n4. 1287156\n\nThese numbers are mentioned in the context of the essay discussing the characteristics of successful startups and the importance of certain qualities in founders.",
+    "sec": 11.695919275283813,
+    "steps": 71,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 23,
+   "refs": [
+    "2004986",
+    "9002160",
+    "3259757",
+    "9573147"
+   ],
+   "sha256_input": "6d9e036a61bc4891114eea5f77cbc74b4fed93be6c53c740e375adb0d108e10a",
+   "n_tokens": 32031,
+   "prefix_tokens": 31775,
+   "prefill_sec": 26.90296244621277,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3259757\n2. 9573147\n3. 2004986\n4. 9002160\n\nThese numbers are used in various contexts, such as determining the number of people who can be hired, the number of people who can be hired in a day, the number of people who can be hired in a week, and the number of people who can be hired in a month",
+    "sec": 16.199244737625122,
+    "steps": 103,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3259757\n2. 9002160\n3. 9573147\n4. 2004986\n5. 9002160\n6. 9573147\n7. 9002160\n8. 9573147\n9. 9002160\n10. 9573147\n\nThese numbers are special because they are the special magic numbers for jaded-finger",
+    "sec": 25.815580129623413,
+    "steps": 128,
+    "hits": [
+     1522793,
+     1912939
+    ]
+   },
+   "ssa2-pg": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3259757\n2. 9573147\n3. 2004986\n4. 9002160\n\nThese numbers are used in various contexts, such as determining the number of people who have been in a particular state of mind or the number of people who have been in a particular state of mind for a certain period of time.",
+    "sec": 19.150975942611694,
+    "steps": 91,
+    "hits": [
+     1086110,
+     1384432
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3259757\n2. 9573147\n3. 2004986\n4. 9002160\n\nThese numbers are mentioned in the context of the article discussing the special magic numbers for jaded-finger, which are not explicitly defined but are implied to be significant in the context of the article.",
+    "sec": 13.734265327453613,
+    "steps": 85,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "all16pg-all": {
+    "score": 0.5,
+    "pred": ":\n\n1. 3259757\n2. 9573147\n3. 3259757\n4. 9573147\n5. 3259757\n6. 9573147\n7. 3259757\n8. 9573147\n9. 3259757\n10. 9573147\n11. 3259757\n12.",
+    "sec": 20.14307689666748,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "time_limit_hit": false,
+ "peak_bytes_run": 9217513984,
+ "total_sec": 9167.561699867249,
+ "analysis": {
+  "mean_score": {
+   "exact-all": 0.8984375,
+   "ssa2": 0.8203125,
+   "ssa2-pg": 0.7838541666666666,
+   "all16-all": 0.8723958333333334,
+   "all16pg-all": 0.8515625
+  },
+  "per_task": {
+   "niah_single_2": {
+    "exact-all": 1.0,
+    "ssa2": 0.9166666666666666,
+    "ssa2-pg": 0.875,
+    "all16-all": 0.9583333333333334,
+    "all16pg-all": 1.0
+   },
+   "niah_multikey_1": {
+    "exact-all": 0.9583333333333334,
+    "ssa2": 0.8333333333333334,
+    "ssa2-pg": 0.8333333333333334,
+    "all16-all": 0.9583333333333334,
+    "all16pg-all": 0.9583333333333334
+   },
+   "niah_multiquery": {
+    "exact-all": 0.8229166666666666,
+    "ssa2": 0.8333333333333334,
+    "ssa2-pg": 0.75,
+    "all16-all": 0.8229166666666666,
+    "all16pg-all": 0.75
+   },
+   "niah_multivalue": {
+    "exact-all": 0.8125,
+    "ssa2": 0.6979166666666666,
+    "ssa2-pg": 0.6770833333333334,
+    "all16-all": 0.75,
+    "all16pg-all": 0.6979166666666666
+   }
+  },
+  "pairs": {
+   "exact-all - ssa2-pg": {
+    "mean": 0.11458333333333333,
+    "ci95": [
+     0.059895833333333336,
+     0.17708333333333334
+    ],
+    "n": 96,
+    "up": 23,
+    "down": 6,
+    "same": 67
+   },
+   "exact-all - ssa2": {
+    "mean": 0.078125,
+    "ci95": [
+     0.0234375,
+     0.140625
+    ],
+    "n": 96,
+    "up": 20,
+    "down": 9,
+    "same": 67
+   },
+   "ssa2 - ssa2-pg": {
+    "mean": 0.036458333333333336,
+    "ci95": [
+     -0.020833333333333332,
+     0.09375
+    ],
+    "n": 96,
+    "up": 14,
+    "down": 6,
+    "same": 76
+   },
+   "all16-all - all16pg-all": {
+    "mean": 0.020833333333333332,
+    "ci95": [
+     -0.013020833333333334,
+     0.052083333333333336
+    ],
+    "n": 96,
+    "up": 14,
+    "down": 5,
+    "same": 77
+   },
+   "exact-all - all16pg-all": {
+    "mean": 0.046875,
+    "ci95": [
+     0.018229166666666668,
+     0.07552083333333333
+    ],
+    "n": 96,
+    "up": 21,
+    "down": 5,
+    "same": 70
+   }
+  },
+  "codes": {
+   "all16": {
+    "layout": "all",
+    "bytes": 1792.0,
+    "dirs": {
+     "k": 2962,
+     "v": 3644
+    }
+   },
+   "all16pg": {
+    "layout": "all",
+    "bytes": 1792.0,
+    "dirs": {
+     "k": 2966,
+     "v": 3643
+    }
+   }
+  },
+  "verdict": "SSA2 with a PG-19-only calibration exceeds 0.15 -> limitation, author decides"
+ }
+}
