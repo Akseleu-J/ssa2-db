@@ -1,0 +1,78 @@
+{
+ "source": "db64-20261225T175327Z",
+ "results_sha256": "be8d35ae0bb63042dd83e48fcdb56410ca07dd4038109385cc025eb1aca912f2",
+ "prompts": [
+  {
+   "task": "niah_single_2",
+   "index": 0,
+   "n_tokens": 524173,
+   "source_sha256": "d623558b70213407ce3cded3e8cae60fee457152ad4c675097fe52707b514e0f",
+   "needles": [
+    {
+     "distance_tokens": 433638,
+     "found": false
+    }
+   ]
+  },
+  {
+   "task": "niah_multikey_1",
+   "index": 0,
+   "n_tokens": 524175,
+   "source_sha256": "3244f9290308906b0c5080f097e32b0b8ede586949eb6d566a7bac7d05e616a7",
+   "needles": [
+    {
+     "distance_tokens": 433635,
+     "found": false
+    }
+   ]
+  },
+  {
+   "task": "niah_multiquery",
+   "index": 0,
+   "n_tokens": 524170,
+   "source_sha256": "ed7eb6150fee44eb8b6db06483c91981a146476cb3fb298b86773961ca8f1e05",
+   "needles": [
+    {
+     "distance_tokens": 359540,
+     "found": false
+    },
+    {
+     "distance_tokens": 76693,
+     "found": false
+    },
+    {
+     "distance_tokens": 384552,
+     "found": false
+    },
+    {
+     "distance_tokens": 219727,
+     "found": false
+    }
+   ]
+  },
+  {
+   "task": "niah_multivalue",
+   "index": 0,
+   "n_tokens": 523561,
+   "source_sha256": "e5d9b2aa826209c98bfe4b6f81ab5591dbe306d6db87ff5ee6e720bff85dfed7",
+   "needles": [
+    {
+     "distance_tokens": 129902,
+     "found": false
+    },
+    {
+     "distance_tokens": 66723,
+     "found": false
+    },
+    {
+     "distance_tokens": 15396,
+     "found": false
+    },
+    {
+     "distance_tokens": 433095,
+     "found": false
+    }
+   ]
+  }
+ ]
+}

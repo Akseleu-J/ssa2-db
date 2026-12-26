@@ -1,0 +1,7901 @@
+{
+ "kernel": "db62-qwen7b",
+ "gpu": "Tesla T4",
+ "gpus": [
+  "Tesla T4",
+  "Tesla T4"
+ ],
+ "audit_two_gpu": {
+  "exit": 0,
+  "ok": 29,
+  "skip": 0,
+  "last": [
+   "FAILS: none"
+  ]
+ },
+ "boot_sha256": "3d6b435ddc231b7d6795c27f892f517cb4099b9c476c44410b78395f6472cf45",
+ "ssa2_db_files_sha256": {
+  "__init__.py": "0a407f99014b260f62458843d31120013c7acc7d38545f15332a0574e276c816",
+  "attention.py": "18045c8ef274acb792d8cae24d13bed10f3bae5ec549a146d533a5a411c56124",
+  "banks.py": "cdcc06f45d17516acdd1057d8abb2fb68082ed1713a921df7898b52a2867b516",
+  "code_store.py": "397a13d52c895a16d0227201dd78f3e141dbe4b1af583112c396fbbcdfa4ff1a",
+  "compressor.py": "43035adca9a7f1f80f1187cf299bef922ac7ec183809ce133feb5ac136cabe32",
+  "config.py": "0dad39e2ad79fc859bca4095e53d088d69fa467adba04e4779ff560c3ab39d37",
+  "decode.py": "75d711c7bd8c85736eba168456760a805fd685c0fee15194c8cd24e390ffee33",
+  "latent_store.py": "e547bf6c9b5657587275d3012c4e06ee6123ff7e37e24c86beb13802b229f762",
+  "latent_train.py": "fe9dd8589ebda041f7c204f6f7bc2f974bdcba8f2d791debcfb0e3165dbf906a",
+  "mixed_text.py": "b1cae40d789baaf7441a19ffa1d7bc9d265142046495df81c5756084f32277aa",
+  "per_query.py": "9fc94b69df2dd3fd087c355a5031140d8e014f32f4ddbf3f9c12ca1506dd16f6",
+  "probe.py": "c415bededbf976473c1ed2cb20ff1eabc84404debbd55999c8ef2e8055e2c014",
+  "qwen_patch.py": "850f6497c4785ee6600d28279023fc80b8707fb104a6acc34e26fc12584ffd5a",
+  "real_store.py": "e50f449213ea6b3e533fae06be1c3275bd786ec15b346c4d43da1738fac5eeef",
+  "routers.py": "292a306eca196d3050bd58fef2d02e711349002e1221f13a9dc310e6723d7091",
+  "select_diag.py": "5807ca81e700906be674bb5ef24af40b72b5c49ac78eee9909edfa676f065f62",
+  "transform_code.py": "90ad57ea9230eafe04434b257c0ac74f9a623e2e6a30ff5085e2c0c8ca0557b1",
+  "triton_support.py": "658150fd2717a04e794b52731d261e3d66ada8c69bb8c7f6c9c7d38dff2bc4ae",
+  "xkv_code.py": "e0e7b5793b2bff105eed56be034019d36ef728e8519a8468f5ad6f49bf5e357e",
+  "yarn.py": "1336a3fc219cb1572f037a335346130dea59b1161d7429d59771fc920bbc40d3"
+ },
+ "ruler_lfs": {
+  "scripts/data/synthetic/json/english_words.json": "affcd6d45fdf3cc843d585c99c97ad615094e760e6c4756b654bab6c73bc2eca"
+ },
+ "haystack": {
+  "words": 130000,
+  "sha256": "49eaed37cfa13ab4326cbe645d90b0a56dac2c587a6d5472c1c8b203b02ba77e",
+  "of_file": "8d31e1b660e0f2180bcca6d238e18f77921df9d158611582b860da1762b6d3dd"
+ },
+ "ruler": {
+  "commit": "db43f92ff634bbce1c33d1fb15858aec4bba509a",
+  "essays_sha256": "fcf6ec836f1b41d8d417a1452902b383bfdc342fccda5f9ffa93400819dd355f",
+  "essays_chars": 750354
+ },
+ "device_map": {
+  "model.embed_tokens": "0",
+  "lm_head": "0",
+  "model.norm": "1",
+  "model.rotary_emb": "1",
+  "model.layers.0": "0",
+  "model.layers.1": "0",
+  "model.layers.2": "0",
+  "model.layers.3": "0",
+  "model.layers.4": "1",
+  "model.layers.5": "1",
+  "model.layers.6": "1",
+  "model.layers.7": "1",
+  "model.layers.8": "1",
+  "model.layers.9": "1",
+  "model.layers.10": "1",
+  "model.layers.11": "1",
+  "model.layers.12": "1",
+  "model.layers.13": "1",
+  "model.layers.14": "1",
+  "model.layers.15": "1",
+  "model.layers.16": "1",
+  "model.layers.17": "1",
+  "model.layers.18": "1",
+  "model.layers.19": "1",
+  "model.layers.20": "1",
+  "model.layers.21": "1",
+  "model.layers.22": "1",
+  "model.layers.23": "1",
+  "model.layers.24": "1",
+  "model.layers.25": "1",
+  "model.layers.26": "1",
+  "model.layers.27": "1"
+ },
+ "mem_rehearsal": [
+  5085573120,
+  13521600000
+ ],
+ "dtype": "torch.float16",
+ "checks": {
+  "fit_val_overlap": 0,
+  "layer_loss_fullrank": 7.205571846961476e-12,
+  "hf_gen_top2_margin": [
+   2.1130943298339844,
+   0.28273773193359375,
+   3.09375,
+   1.5476188659667969,
+   1.0565471649169922,
+   0.0,
+   0.5379467010498047,
+   0.625
+  ],
+  "ingest_tail_vs_hf": {
+   "kl": 1.0929714335361496e-05,
+   "tokens_equal": 5,
+   "tokens": 8
+  },
+  "ingest_tail_tokens": {
+   "hf": [
+    315,
+    458,
+    3359,
+    624,
+    785,
+    1899,
+    11465,
+    323
+   ],
+   "store": [
+    315,
+    458,
+    3359,
+    624,
+    785,
+    3729,
+    315,
+    279
+   ]
+  },
+  "keep_exact_both_equals_exact_kl": 0.0,
+  "full_path_vs_hf_kl": 5.686454187525669e-06,
+  "selection_paths": {
+   "exact": {
+    "two_equals_flat_kl": 0.0,
+    "all_blocks_kl": 0.0,
+    "rot_vs_pre_max_logit_diff": 2.93359375
+   },
+   "latent": {
+    "two_equals_flat_kl": 0.0,
+    "all_blocks_kl": 0.0,
+    "rot_vs_pre_max_logit_diff": 3.0234375
+   }
+  },
+  "rot_summary_rel_err": 0.0002117792028002441,
+  "code_paths": {
+   "layer16 cache hits": [
+    84223,
+    101179
+   ],
+   "layer16": {
+    "cache_kl": 7.803333573974669e-06,
+    "recon_kl": 1.2888340279459953e-05
+   },
+   "all16 cache hits": [
+    84167,
+    101160
+   ],
+   "all16": {
+    "cache_kl": 1.3688753824681044e-05,
+    "recon_kl": 9.100360330194235e-06
+   }
+  },
+  "full_paths": {
+   "all16-s8-slow sec": 12.48800253868103,
+   "all16-s8 sec": 14.74986743927002,
+   "all16-s8-shift sec": 13.852738857269287,
+   "all16-fill sec": 9.241483688354492,
+   "exact-slow sec": 10.181382894515991,
+   "exact sec": 8.662519931793213,
+   "all16-s8 vs all16-s8-slow": {
+    "kl": 0.00011734555300790817,
+    "tokens_equal": 8
+   },
+   "all16-s8-shift vs all16-s8": {
+    "kl": 0.0,
+    "tokens_equal": 8
+   },
+   "all16-fill vs all16-s8-slow": {
+    "kl": 4.996790084987879e-05,
+    "tokens_equal": 8
+   },
+   "exact vs exact-slow": {
+    "kl": 5.764079105574638e-06,
+    "tokens_equal": 8
+   }
+  },
+  "real_forward_is_store": true,
+  "files_match_repo": {
+   "latent_store.py": true,
+   "real_store.py": true,
+   "latent_train.py": true,
+   "mixed_text.py": true,
+   "transform_code.py": true,
+   "code_store.py": true
+  },
+  "prompts": 96,
+  "prompts_overlap_old_seeds": 0
+ },
+ "config": {
+  "bench_lengths": [
+   32768,
+   1048576
+  ],
+  "base_len": 32768,
+  "warmup": 3,
+  "steps": 16,
+  "repeats": 2,
+  "tail": 256,
+  "prefill_chunk": 2048,
+  "check_len": 4096,
+  "gen_check": 8,
+  "cand": 64
+ },
+ "codes": {
+  "layer16": {
+   "layout": "layer",
+   "bytes": 3583.5,
+   "dirs": {
+    "k": 5834,
+    "v": 8082
+   }
+  },
+  "all16": {
+   "layout": "all",
+   "bytes": 3584.0,
+   "dirs": {
+    "k": 5982,
+    "v": 7207
+   }
+  }
+ },
+ "eps2": {
+  "raw": [
+   1.0,
+   0.3895007408160779,
+   0.13494118786145376,
+   0.04625458849247829,
+   0.01625770224529021,
+   0.006080455924926826,
+   0.0025758316004354507,
+   0.0011894705727768877,
+   0.0005238089603345123
+  ],
+  "layer": [
+   1.0,
+   0.3899409117624839,
+   0.1339629850393106,
+   0.04510631137306031,
+   0.01544083182041281,
+   0.005455308124567327,
+   0.0020648667897681513,
+   0.0008267270289933143,
+   0.00034197921640155316
+  ],
+  "all": [
+   1.0,
+   0.37464664556209604,
+   0.1255807968814402,
+   0.04098681975785507,
+   0.013452578739933269,
+   0.004406879018654077,
+   0.0015072457773803566,
+   0.0006148151457128049,
+   0.0002879464635955352
+  ]
+ },
+ "steps": {
+  "raw": {
+   "1": 1.6,
+   "2": 1.0,
+   "3": 0.625,
+   "4": 0.375,
+   "5": 0.21875,
+   "6": 0.125,
+   "7": 0.09375,
+   "8": 0.0625
+  },
+  "layer": {
+   "1": 1.6,
+   "2": 1.0,
+   "3": 0.625,
+   "4": 0.375,
+   "5": 0.21875,
+   "6": 0.125,
+   "7": 0.078125,
+   "8": 0.046875
+  },
+  "all": {
+   "1": 1.6,
+   "2": 1.0,
+   "3": 0.625,
+   "4": 0.375,
+   "5": 0.1875,
+   "6": 0.109375,
+   "7": 0.0625,
+   "8": 0.046875
+  }
+ },
+ "layer_loss": {
+  "lat8": {
+   "books": 0.010917313911704696,
+   "mixed": 0.0138173878640373
+  },
+  "lat4": {
+   "books": 0.005295713544910541,
+   "mixed": 0.006703070973344438
+  },
+  "layer16": {
+   "books": 0.014207143887428433,
+   "mixed": 0.019131778003481616
+  },
+  "all16": {
+   "books": 0.0034071851571622703,
+   "mixed": 0.004577453333955158
+  }
+ },
+ "fit": {
+  "T": 8192,
+  "n_plain": 12,
+  "n_mixed": 12,
+  "n_val": 2,
+  "seed": 55,
+  "n_q": 128,
+  "q_lo": 1024,
+  "max_dist": 32768,
+  "tokens": 196608,
+  "source": "pg19-test@c5e39bf",
+  "mixed": {
+   "records": 367,
+   "questions": 162,
+   "record_tokens": 13359
+  },
+  "sec": 2557.5327644348145
+ },
+ "mem_after_fit": [
+  13108498432,
+  13521600000
+ ],
+ "arms": {
+  "exact-all": "store exact, select all, summary rot, 32 blocks, dense prefix",
+  "exact-ssa": "store exact, select ssa, summary rot, 128 blocks, dense prefix",
+  "ssa2": "store all16-s8, select ssa, summary rot, 128 blocks, dense prefix",
+  "layer16-ssa": "store layer16-s8, select ssa, summary rot, 128 blocks, dense prefix",
+  "all16-all": "store all16-recon, select all, summary rot, 32 blocks, dense prefix",
+  "window": "store exact, select ssa, summary rot, 0 blocks, dense prefix"
+ },
+ "bench": {
+  "32768": {
+   "ssa2": {
+    "times_s": [
+     0.31306308000011995,
+     0.3509005440000692,
+     0.30549335300020175,
+     0.3069689889998699,
+     0.28423459799978446,
+     0.3621645369998987,
+     0.3468761909998648,
+     0.3039053019997482,
+     0.32038106400023025,
+     0.27841740099984236,
+     0.283341554999879,
+     0.3039447820001442,
+     0.3708284710000953,
+     0.2886671930000375,
+     0.2849054389998855,
+     0.3397734989998753,
+     0.31792860399991696,
+     0.348762312999952,
+     0.3023999349998121,
+     0.31102701200006777,
+     0.2861362740000004,
+     0.36467758500020864,
+     0.35099279699988983,
+     0.30720718800012037,
+     0.32536678200040114,
+     0.28155985100011094,
+     0.2862053339999875,
+     0.3043817900002068,
+     0.3757470119999198,
+     0.29163588899973547,
+     0.2892068040000595,
+     0.3412931719999506
+    ],
+    "hit_rate": 0.7924068771472427,
+    "peak_bytes": 6901320192,
+    "store_bytes": 177143808,
+    "median_s": 0.30708808849999514
+   },
+   "ssa2-shift": {
+    "times_s": [
+     0.2808480129997406,
+     0.30962965799972153,
+     0.2711933709997538,
+     0.2755978540003525,
+     0.2601770050000596,
+     0.3178719449997516,
+     0.30920359699985056,
+     0.27626101599980757,
+     0.28545117299972844,
+     0.25448866300030204,
+     0.2635503759997846,
+     0.2720047689999774,
+     0.34316044599972884,
+     0.2599805610002477,
+     0.2570929650000835,
+     0.30362792799996896,
+     0.28654225000036604,
+     0.31516824500022267,
+     0.26954766800008656,
+     0.2815515550000782,
+     0.28079812799978754,
+     0.32375064100006057,
+     0.3105703200003518,
+     0.2760789640001349,
+     0.290949314000045,
+     0.25647099000025264,
+     0.26536785999996937,
+     0.27523544699988634,
+     0.34923130700008187,
+     0.2641750329999013,
+     0.25997878199996194,
+     0.3035936609999226
+    ],
+    "hit_rate": 0.7924068771472427,
+    "peak_bytes": 6872500224,
+    "store_bytes": 177143808,
+    "median_s": 0.27852957199979755
+   },
+   "ssa2-nocache": {
+    "times_s": [
+     1.0727534289999312,
+     1.0966344339999523,
+     1.0387231340000653,
+     1.0589435910001157,
+     1.0659545159996924,
+     1.1268838900000446,
+     1.1702708299999358,
+     1.1471819469998081,
+     1.1550207350001074,
+     1.1160284699999465,
+     1.138311953000084,
+     1.1156666790002419,
+     1.1493558450001728,
+     1.092816929000037,
+     1.099103154000204,
+     1.1282576029998381,
+     1.0621060420003232,
+     1.0747824279997076,
+     1.019564306999655,
+     1.0538078810000115,
+     1.0558075710000594,
+     1.1205048890001308,
+     1.1320164559997465,
+     1.1442744860000857,
+     1.136403595000047,
+     1.1122277709996524,
+     1.1116387030001533,
+     1.1137127320002946,
+     1.1418388349998168,
+     1.1015750889996525,
+     1.1047524129999147,
+     1.1007904439998129
+    ],
+    "hit_rate": 0.0,
+    "peak_bytes": 6410207744,
+    "store_bytes": 177143808,
+    "median_s": 1.1119332369999029
+   },
+   "ssa2-nocache-shift": {
+    "times_s": [
+     0.8470632369999294,
+     0.8773806949998288,
+     0.8246227250001539,
+     0.8505999720000545,
+     0.8592327139999725,
+     0.9009798980000596,
+     0.9267557450002641,
+     0.9221577190000971,
+     0.9143033020000075,
+     0.8856470389996502,
+     0.8947104550002223,
+     0.8895508519999566,
+     0.9287243479998324,
+     0.8865841509996244,
+     0.8829075799999373,
+     0.8902788499999588,
+     0.8498894039998959,
+     0.8751840049999373,
+     0.8273256719999154,
+     0.8507472010001038,
+     0.8637012670001241,
+     0.9045225200002278,
+     0.9249208369997177,
+     0.9226285390000157,
+     0.9170049949998429,
+     0.8902372699999432,
+     0.8986404400002357,
+     0.8909224939998239,
+     0.9366921209998509,
+     0.8906627720002689,
+     0.8865219169997545,
+     0.8903387569998813
+    ],
+    "hit_rate": 0.0,
+    "peak_bytes": 6363639808,
+    "store_bytes": 177143808,
+    "median_s": 0.890258059999951
+   }
+  },
+  "1048576": {
+   "ssa2": {
+    "times_s": [
+     0.923203299999841,
+     1.2292002879999018,
+     1.2700335570002608,
+     1.3842891310000596,
+     1.0634585480001988,
+     1.1527451760002805,
+     1.185758217000057,
+     1.086848070999622,
+     1.2257743390000542,
+     1.0742233940000006,
+     0.9869289759999447,
+     1.0487072880000596,
+     1.1383199190004234,
+     1.174410892999731,
+     1.0935587119997763,
+     1.0584011129999453,
+     0.918490828999893,
+     1.219638176999979,
+     1.2627769689997876,
+     1.377425592000236,
+     1.0618718410000838,
+     1.1457016029999068,
+     1.1929296650000651,
+     1.0860912989996905,
+     1.2217691189998732,
+     1.0637992140000279,
+     0.9835713659999783,
+     1.0325088259996846,
+     1.139397560999896,
+     1.1718024950000654,
+     1.0928935989995807,
+     1.0511378539999896
+    ],
+    "hit_rate": 0.5903360000772386,
+    "peak_bytes": 13557175808,
+    "store_bytes": 5668601856,
+    "median_s": 1.1159393155000998
+   },
+   "ssa2-shift": {
+    "times_s": [
+     0.8135360619999119,
+     1.054794296000182,
+     1.0841686690000643,
+     1.1641723969996747,
+     0.9205786309998985,
+     0.9882604959998389,
+     1.0165367749996221,
+     0.9410595929998635,
+     1.0427944759999264,
+     0.9254907450003884,
+     0.8638561340003434,
+     0.9063151020000078,
+     1.0102715339999122,
+     1.0156111659998714,
+     0.9548496309998882,
+     0.9173016879999523,
+     0.8103091459997813,
+     1.0544262990001698,
+     1.083219606000057,
+     1.1690903660000913,
+     0.9264936580002541,
+     0.9809823589998814,
+     1.024233527999968,
+     0.9351991700000326,
+     1.0403311420000136,
+     0.9309430029998111,
+     0.8623059780002222,
+     0.9017150579998088,
+     0.9928695550001976,
+     1.007478755000193,
+     0.9538378170000215,
+     0.9170652349998818
+    ],
+    "hit_rate": 0.5903360000772386,
+    "peak_bytes": 13496244224,
+    "store_bytes": 5668601856,
+    "median_s": 0.9679159949998848
+   },
+   "ssa2-nocache": {
+    "times_s": [
+     2.293025291000049,
+     2.403139708999788,
+     2.340302986000097,
+     2.4486243270002888,
+     2.353863052000179,
+     2.3257652790002794,
+     2.3442946420000226,
+     2.330509715000062,
+     2.3399256220000098,
+     2.330636372000299,
+     2.382144482000058,
+     2.320059775000118,
+     2.386758294000174,
+     2.3267475369998465,
+     2.3278629980000005,
+     2.2882643469997674,
+     2.2927441729998463,
+     2.401535187999798,
+     2.3397383790006643,
+     2.4467371620003178,
+     2.3577671630000623,
+     2.3262911689998873,
+     2.3492178249998688,
+     2.3274656820003656,
+     2.3489115789998323,
+     2.3309579500000837,
+     2.378556815999218,
+     2.3434440979999636,
+     2.3991650059997482,
+     2.327022663999742,
+     2.3325675000005504,
+     2.3068373960004465
+    ],
+    "hit_rate": 0.0,
+    "peak_bytes": 12418712576,
+    "store_bytes": 5668601856,
+    "median_s": 2.339832000500337
+   },
+   "ssa2-nocache-shift": {
+    "times_s": [
+     1.8520302940000875,
+     1.9175498300000982,
+     1.8817660290001186,
+     1.9705527739997706,
+     1.8942728570000327,
+     1.8830923460000122,
+     1.8917450460003238,
+     1.88781542300012,
+     1.8877891629999795,
+     1.893518997999763,
+     1.920779949000007,
+     1.8834874679996574,
+     1.9373406939998858,
+     1.889128061000065,
+     1.8886340969997946,
+     1.851372027999787,
+     1.8385651890002919,
+     1.9155111430000034,
+     1.8702434010001525,
+     1.9661255940000046,
+     1.883400234999499,
+     1.8744700329998523,
+     1.8901388750000478,
+     1.8719071460000123,
+     1.8845646330000818,
+     1.8830971050001608,
+     1.90864242599946,
+     1.8749227139996947,
+     1.9250377709995519,
+     1.8811367500002234,
+     1.8715224380002837,
+     1.8481902720004655
+    ],
+    "hit_rate": 0.0,
+    "peak_bytes": 12313668608,
+    "store_bytes": 5668601856,
+    "median_s": 1.8861768980000306
+   }
+  }
+ },
+ "samples": [
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 0,
+   "refs": [
+    "8904783"
+   ],
+   "sha256_input": "c9533bcc593e608ce0a585cfd9645695cf0fa48bb53a34068fce345425140b69",
+   "n_tokens": 32655,
+   "prefix_tokens": 32399,
+   "prefill_sec": 69.73719429969788,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**8904783**.",
+    "sec": 7.35294246673584,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**8904783**.",
+    "sec": 3.4048895835876465,
+    "steps": 11,
+    "hits": [
+     171063,
+     230608
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**8904783**.",
+    "sec": 10.555270671844482,
+    "steps": 11,
+    "hits": [
+     170796,
+     229855
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**8904783**.",
+    "sec": 5.428866147994995,
+    "steps": 11,
+    "hits": [
+     170875,
+     228254
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**8904783**.",
+    "sec": 7.274411916732788,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**81**. This number is derived from the I Ching (or Book of Changes) and represents the concept of abundance or fullness.",
+    "sec": 2.9755733013153076,
+    "steps": 31,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 0,
+   "refs": [
+    "7419674"
+   ],
+   "sha256_input": "7a18e6feab3b6beb989947c1a536691ad7c5f51ef663be635e1ba17b405a0b9d",
+   "n_tokens": 32047,
+   "prefix_tokens": 31791,
+   "prefill_sec": 70.25868964195251,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**7419674**.",
+    "sec": 7.357973337173462,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**7419674**.",
+    "sec": 3.3490450382232666,
+    "steps": 11,
+    "hits": [
+     167021,
+     221821
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**7419674**.",
+    "sec": 10.38801383972168,
+    "steps": 11,
+    "hits": [
+     166793,
+     221352
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**7419674**.",
+    "sec": 5.315457344055176,
+    "steps": 11,
+    "hits": [
+     166423,
+     220031
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**7419674**.",
+    "sec": 7.170545816421509,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**37**.",
+    "sec": 0.7396824359893799,
+    "steps": 6,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 0,
+   "refs": [
+    "9793517",
+    "3164506",
+    "4875038",
+    "4735329"
+   ],
+   "sha256_input": "983e0d3b08f495e9d9ec60ff7872bd05bb1563f97eeb3af9460e108f6d3706b9",
+   "n_tokens": 32658,
+   "prefix_tokens": 32402,
+   "prefill_sec": 73.51302075386047,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For young-objective: 9793517\n- For warlike-mastoid: 3164506\n- For wealthy-delivery: 4875038\n- For fortunate-outlook: 4735329",
+    "sec": 25.96365451812744,
+    "steps": 63,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n- For young-objective: 9793517\n- For warlike-mastoid: 3164506\n- For wealthy-delivery: 4875038\n- For fortunate-outlook: 4735329",
+    "sec": 12.77925968170166,
+    "steps": 63,
+    "hits": [
+     1093934,
+     1338936
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n- For young-objective: 9793517\n- For warlike-mastoid: 3164506\n- For wealthy-delivery: 4875038\n- For fortunate-outlook: 4735329",
+    "sec": 27.05799412727356,
+    "steps": 63,
+    "hits": [
+     1093310,
+     1339650
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. **Young-Objective**: 9793517\n2. **Warlike-Mastoid**: 3164506\n3. **Wealthy-Delivery**: 4875038\n4. **Fortunate-Outlook**: 4735329",
+    "sec": 22.079304218292236,
+    "steps": 70,
+    "hits": [
+     1207694,
+     1479298
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For young-objective: 9793517\n- For warlike-mastoid: 3164506\n- For wealthy-delivery: 4875038\n- For fortunate-outlook: 4735329",
+    "sec": 26.37881112098694,
+    "steps": 63,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not actual numerical values, but rather conceptual descriptors or characteristics. These terms are used metaphorically to describe certain traits or attributes. Here's a breakdown of what each term might represent:\n\n1. **Young-Objective**: This likely refers to someone who is young in age but has cl",
+    "sec": 11.78133773803711,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 0,
+   "refs": [
+    "4047011",
+    "2979966",
+    "6986836",
+    "4187232"
+   ],
+   "sha256_input": "96af4aa20a8b918c5bb5d76023972372e187398bec449ebe96e6f4e895605a70",
+   "n_tokens": 32050,
+   "prefix_tokens": 31794,
+   "prefill_sec": 72.72861528396606,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 6986836\n2. 4187232\n3. 2979966\n4. 4047011",
+    "sec": 19.084978818893433,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.75,
+    "pred": ":\n\n1. 6986836\n2. 4187232\n3. 4047011",
+    "sec": 7.4817116260528564,
+    "steps": 34,
+    "hits": [
+     599497,
+     739810
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": ":\n\n1. 6986836\n2. 4187232\n3. 4047011",
+    "sec": 17.658568859100342,
+    "steps": 34,
+    "hits": [
+     599991,
+     740243
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 6986836\n2. 4187232\n3. 2979966\n4. 4047011",
+    "sec": 14.932755947113037,
+    "steps": 45,
+    "hits": [
+     806524,
+     983190
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 6986836\n2. 4187232\n3. 2979966\n4. 4047011",
+    "sec": 19.50070285797119,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**1337** and **13**.",
+    "sec": 1.3043277263641357,
+    "steps": 13,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 1,
+   "refs": [
+    "8328324"
+   ],
+   "sha256_input": "2b166b1b44908a7adc62968266d645f626a9f2a275abd5662db037f0b2df4b5e",
+   "n_tokens": 32658,
+   "prefix_tokens": 32402,
+   "prefill_sec": 74.6561348438263,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**8328324**.",
+    "sec": 7.072109699249268,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**8328324**.",
+    "sec": 3.2963309288024902,
+    "steps": 11,
+    "hits": [
+     167296,
+     221479
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**8328324**.",
+    "sec": 10.012593507766724,
+    "steps": 11,
+    "hits": [
+     167085,
+     221353
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**8328324**.",
+    "sec": 5.295780658721924,
+    "steps": 11,
+    "hits": [
+     167071,
+     220927
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**8328324**.",
+    "sec": 7.174829959869385,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**8**. This number is considered auspicious in Chinese culture, symbolizing wealth and prosperity.",
+    "sec": 2.06905198097229,
+    "steps": 21,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 1,
+   "refs": [
+    "2955960"
+   ],
+   "sha256_input": "4675d3d7c938209ac1d0d03c153b4707bd452ef9a139ff370ca2cd78876b8b3c",
+   "n_tokens": 32049,
+   "prefix_tokens": 31793,
+   "prefill_sec": 72.9687089920044,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**2955960**.",
+    "sec": 6.841277122497559,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**2955960**.",
+    "sec": 3.295475721359253,
+    "steps": 11,
+    "hits": [
+     165818,
+     219416
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**2955960**.",
+    "sec": 9.779038667678833,
+    "steps": 11,
+    "hits": [
+     165554,
+     218899
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**2955960**.",
+    "sec": 5.326880693435669,
+    "steps": 11,
+    "hits": [
+     166036,
+     218220
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**2955960**.",
+    "sec": 7.14880895614624,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**118**.",
+    "sec": 0.7978901863098145,
+    "steps": 7,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 1,
+   "refs": [
+    "9002040",
+    "3641708",
+    "3527654",
+    "7532704"
+   ],
+   "sha256_input": "26f94e0754afe71219be09765a10ab08aeead91890a0733ac5d2a093a6619b5c",
+   "n_tokens": 32048,
+   "prefix_tokens": 31792,
+   "prefill_sec": 73.03130435943604,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n- **Disillusioned-decongestant**: 9002040\n- **Ambiguous-vista**: 3641708\n- **Gorgeous-meter**: 3527654\n- **Feigned-environment**: 7532704",
+    "sec": 26.71501111984253,
+    "steps": 67,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. **Disillusioned-Decongestant**: 9002040\n2. **Ambiguous-Vista**: 3641708\n3. **Gorgeous-Meter**: 3527654\n4. **Feigned-Environment**: 7532704",
+    "sec": 14.554270267486572,
+    "steps": 73,
+    "hits": [
+     1288130,
+     1576479
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. Disillusioned-decongestant: 9002040\n2. Ambiguous-vista: 3641708\n3. Gorgeous-meter: 3527654\n4. Feigned-environment: 7532704",
+    "sec": 28.40852642059326,
+    "steps": 66,
+    "hits": [
+     1170347,
+     1432240
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. Disillusioned-decongestant: 9002040\n2. Ambiguous-vista: 3641708\n3. Gorgeous-meter: 3527654\n4. Feigned-environment: 7532704",
+    "sec": 20.87123441696167,
+    "steps": 66,
+    "hits": [
+     1167346,
+     1427259
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n- Disillusioned-decongestant: 9002040\n- Ambiguous-vista: 3641708\n- Gorgeous-meter: 3527654\n- Feigned-environment: 7532704",
+    "sec": 25.623038291931152,
+    "steps": 62,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not present. The text you provided does not contain any specific \"magic numbers\" related to these terms. It appears to be discussing concepts or terms like \"disillusioned-decongestant,\" \"ambiguous-vista,\" \"gorgeous-meter,\" and \"feigned-environment,\" but does not assign any numerical values or \"magic",
+    "sec": 9.28068232536316,
+    "steps": 101,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 1,
+   "refs": [
+    "3984892",
+    "6343248",
+    "9004488",
+    "5111371"
+   ],
+   "sha256_input": "c8e6cd0a8eb03f96b322f48e4e33b214ab32dc328509c7941678d31d7258bd7f",
+   "n_tokens": 32044,
+   "prefix_tokens": 31788,
+   "prefill_sec": 73.12313890457153,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9004488\n2. 5111371\n3. 3984892\n4. 6343248",
+    "sec": 18.971968412399292,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9004488\n2. 5111371\n3. 3984892\n4. 6343248",
+    "sec": 9.479826211929321,
+    "steps": 45,
+    "hits": [
+     798501,
+     975692
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9004488\n2. 5111371\n3. 3984892\n4. 6343248",
+    "sec": 21.112197637557983,
+    "steps": 45,
+    "hits": [
+     800162,
+     976753
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9004488\n2. 5111371\n3. 3984892\n4. 6343248",
+    "sec": 15.039934158325195,
+    "steps": 45,
+    "hits": [
+     799001,
+     974059
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9004488\n2. 5111371\n3. 3984892\n4. 6343248",
+    "sec": 19.496267080307007,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not present. The text you provided does not contain any reference to \"questionable-bureau\" or any special magic numbers related to it. The text appears to be discussing the middle class, feudal societies, and the evolution of class structures, but does not include the specific query you're asking ab",
+    "sec": 7.078231573104858,
+    "steps": 77,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 2,
+   "refs": [
+    "5328133"
+   ],
+   "sha256_input": "7f2d01d679818f00a248d2b1977588dab6fe00dfee20f87f2dd0b821a0df893a",
+   "n_tokens": 32658,
+   "prefix_tokens": 32402,
+   "prefill_sec": 75.1434907913208,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**5328133**.",
+    "sec": 7.070254564285278,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "5328133.",
+    "sec": 3.124873161315918,
+    "steps": 10,
+    "hits": [
+     150363,
+     203639
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "5328133.",
+    "sec": 9.740126371383667,
+    "steps": 10,
+    "hits": [
+     150809,
+     204365
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "5328133.",
+    "sec": 5.097949743270874,
+    "steps": 10,
+    "hits": [
+     150427,
+     203213
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "5328133.",
+    "sec": 6.846898555755615,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**37**.",
+    "sec": 0.7096877098083496,
+    "steps": 6,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 2,
+   "refs": [
+    "9858908"
+   ],
+   "sha256_input": "81ece331ef2e5b8e5cc584d769561e1de998571b0bd84cc5946c4cea623501f2",
+   "n_tokens": 32045,
+   "prefix_tokens": 31789,
+   "prefill_sec": 73.16072583198547,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**9858908**.",
+    "sec": 6.805672883987427,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**9858908**.",
+    "sec": 3.3371548652648926,
+    "steps": 11,
+    "hits": [
+     158214,
+     210408
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "9858908.",
+    "sec": 9.433591365814209,
+    "steps": 10,
+    "hits": [
+     141892,
+     190510
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "9858908.",
+    "sec": 5.027959585189819,
+    "steps": 10,
+    "hits": [
+     142171,
+     190231
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "9858908.",
+    "sec": 6.79091477394104,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**31**. This number is significant because it represents the number of days in a month when the moon is at its fullest, which is associated with the feast day of St. Martin, also known as Martinmas or the Feast of St. Martin.",
+    "sec": 5.082008123397827,
+    "steps": 53,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 2,
+   "refs": [
+    "1181559",
+    "3220823",
+    "2872579",
+    "2463096"
+   ],
+   "sha256_input": "de39e98544620e4e0b57ee64c295ef6a728ddc2e267ffa070edf6c0b84fe281d",
+   "n_tokens": 32048,
+   "prefix_tokens": 31792,
+   "prefill_sec": 73.06064295768738,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For **pathetic-dredger**: 1181559\n- For **smelly-deed**: 3220823\n- For **absurd-disconnection**: 2872579\n- For **magenta-paperwork**: 2463096",
+    "sec": 27.822269201278687,
+    "steps": 70,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n- For **pathetic-dredger**: 1181559\n- For **smelly-deed**: 3220823\n- For **absurd-disconnection**: 2872579\n- For **magenta-paperwork**: 2463096",
+    "sec": 13.9869704246521,
+    "steps": 70,
+    "hits": [
+     1201746,
+     1470162
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n- For pathetic-dredger: 1181559\n- For smelly-deed: 3220823\n- For absurd-disconnection: 2872579\n- For magenta-paperwork: 2463096",
+    "sec": 27.196000814437866,
+    "steps": 64,
+    "hits": [
+     1098421,
+     1346762
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. For pathetic-dredger: 1181559\n2. For smelly-deed: 3220823\n3. For absurd-disconnection: 2872579\n4. For magenta-paperwork: 2463096",
+    "sec": 21.398804426193237,
+    "steps": 68,
+    "hits": [
+     1163713,
+     1423462
+    ]
+   },
+   "all16-all": {
+    "score": 0.75,
+    "pred": ":\n\n- For pathetic-dredger: 1181559\n- For smelly-deed: 2872579\n- For absurd-disconnection: 2872579 (Note: This is the same number as for smelly-deed)\n- For magenta-paperwork: 2463096",
+    "sec": 31.476232290267944,
+    "steps": 78,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not specified. The text does not contain any numerical values associated with these terms. It appears there might be a misunderstanding or a misinterpretation of the text. If you have more context or a different text snippet, please provide it for a more accurate response.",
+    "sec": 4.954162359237671,
+    "steps": 53,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 2,
+   "refs": [
+    "9856074",
+    "3860840",
+    "9244015",
+    "7449548"
+   ],
+   "sha256_input": "16364268fdd7a909c050a0d9068ba968d8d6c35377a4b4175165f5240aa72a9f",
+   "n_tokens": 32657,
+   "prefix_tokens": 32401,
+   "prefill_sec": 75.03103828430176,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9244015\n2. 7449548\n3. 3860840\n4. 9856074",
+    "sec": 19.380294799804688,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9244015\n2. 7449548\n3. 3860840\n4. 9856074",
+    "sec": 9.5267493724823,
+    "steps": 45,
+    "hits": [
+     795264,
+     979109
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9244015\n2. 7449548\n3. 3860840\n4. 9856074",
+    "sec": 21.561288356781006,
+    "steps": 45,
+    "hits": [
+     795436,
+     978819
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9244015\n2. 7449548\n3. 3860840\n4. 9856074",
+    "sec": 15.005677461624146,
+    "steps": 45,
+    "hits": [
+     791865,
+     971916
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9244015\n2. 7449548\n3. 3860840\n4. 9856074",
+    "sec": 19.730939388275146,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text does not contain any specific numbers related to \"skinny-minister.\" It appears to be discussing a misquotation of a statement by Honor\u00e9 de Balzac and the context in which it would be accurate. If you have a different context or source in mind, please provide more deta",
+    "sec": 5.988010883331299,
+    "steps": 65,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 3,
+   "refs": [
+    "1613420"
+   ],
+   "sha256_input": "07fb87dc92e44de9e8ee249c711d8f35a22cb63de93dad9933cf08dd22567003",
+   "n_tokens": 32655,
+   "prefix_tokens": 32399,
+   "prefill_sec": 74.92077040672302,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**1613420**.",
+    "sec": 7.065690994262695,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**1613420**.",
+    "sec": 3.3743419647216797,
+    "steps": 11,
+    "hits": [
+     169744,
+     226112
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**1613420**.",
+    "sec": 10.051102876663208,
+    "steps": 11,
+    "hits": [
+     170123,
+     225689
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "1613420.",
+    "sec": 5.156325817108154,
+    "steps": 10,
+    "hits": [
+     151149,
+     202609
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "1613420.",
+    "sec": 6.842860460281372,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**37**. This number is referenced in the context of a discussion about the number of loquats in a deeply-loquat, which is a specific type of loquat with a particular arrangement or grouping.",
+    "sec": 4.146564722061157,
+    "steps": 44,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 3,
+   "refs": [
+    "7144471"
+   ],
+   "sha256_input": "4226b077c6fc6eff6eee0647fd7b2c41e40098ca7130d141a31be96890f789a4",
+   "n_tokens": 32046,
+   "prefix_tokens": 31790,
+   "prefill_sec": 73.0901153087616,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**7144471**.",
+    "sec": 6.772034406661987,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**7144471**.",
+    "sec": 3.348191976547241,
+    "steps": 11,
+    "hits": [
+     166541,
+     218577
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**7144471**.",
+    "sec": 9.677119255065918,
+    "steps": 11,
+    "hits": [
+     165773,
+     217074
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**7144471**.",
+    "sec": 5.3238139152526855,
+    "steps": 11,
+    "hits": [
+     165821,
+     216697
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**7144471**.",
+    "sec": 7.15992546081543,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**20**. This refers to the approximate percentage of important-deputies who are appointed by the ruler, as opposed to being selected by the people.",
+    "sec": 3.054992437362671,
+    "steps": 32,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 3,
+   "refs": [
+    "3330199",
+    "2983953",
+    "2872439",
+    "3781760"
+   ],
+   "sha256_input": "5428d379d9a93b1cd106254a7654632b24d0691cc925915f895d03a6521342a4",
+   "n_tokens": 32658,
+   "prefix_tokens": 32402,
+   "prefill_sec": 75.36822032928467,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. Zany-tow-truck: 3330199\n2. Murky-lily: 2983953\n3. Absorbing-switch: 2872439\n4. Rainy-federation: 3781760",
+    "sec": 27.11786389350891,
+    "steps": 67,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n- For zany-tow-truck: 3330199\n- For murky-lily: 2983953\n- For absorbing-switch: 2872439\n- For rainy-federation: 3781760",
+    "sec": 12.844976902008057,
+    "steps": 63,
+    "hits": [
+     1120439,
+     1374949
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. Zany-tow-truck: 3330199\n2. Murky-lily: 2983953\n3. Absorbing-switch: 2872439\n4. Rainy-federation: 3781760",
+    "sec": 28.794597625732422,
+    "steps": 67,
+    "hits": [
+     1193463,
+     1459843
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. Zany-tow-truck: 3330199\n2. Murky-lily: 2983953\n3. Absorbing-switch: 2872439\n4. Rainy-federation: 3781760",
+    "sec": 21.06474471092224,
+    "steps": 67,
+    "hits": [
+     1193136,
+     1456601
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. Zany-tow-truck: 3330199\n2. Murky-lily: 2983953\n3. Absorbing-switch: 2872439\n4. Rainy-federation: 3781760",
+    "sec": 27.858450412750244,
+    "steps": 67,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text you provided does not contain any specific numbers associated with these terms. It appears to be discussing concepts or entities like \"zany-tow-truck,\" \"murky-lily,\" \"absorbing-switch,\" and \"rainy-federation,\" but does not provide any numerical values related to these",
+    "sec": 8.648974657058716,
+    "steps": 94,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 3,
+   "refs": [
+    "5267051",
+    "2804240",
+    "5560010",
+    "6559656"
+   ],
+   "sha256_input": "ca160de524cc646aabf601a17913a77ded048aeeab070bf3bbb386c58bceadbd",
+   "n_tokens": 32657,
+   "prefix_tokens": 32401,
+   "prefill_sec": 74.83435344696045,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5560010\n2. 6559656\n3. 2804240\n4. 5267051",
+    "sec": 19.370142221450806,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5560010\n2. 6559656\n3. 2804240\n4. 5267051",
+    "sec": 9.39810037612915,
+    "steps": 45,
+    "hits": [
+     797407,
+     975492
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5560010\n2. 6559656\n3. 2804240\n4. 5267051",
+    "sec": 21.315735578536987,
+    "steps": 45,
+    "hits": [
+     799556,
+     977821
+    ]
+   },
+   "layer16-ssa": {
+    "score": 0.75,
+    "pred": ":\n\n1. 5560010\n2. 5267051\n3. 2804240",
+    "sec": 11.991687774658203,
+    "steps": 34,
+    "hits": [
+     589742,
+     728606
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5560010\n2. 6559656\n3. 2804240\n4. 5267051",
+    "sec": 19.76451277732849,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text discusses a misquotation of a famous saying by Honor\u00e9 de Balzac regarding the origin of wealth, but it does not mention any \"magic numbers\" related to loose-appendix. It seems there might be a misunderstanding or a typo in your question. If you have more context or an",
+    "sec": 7.304550409317017,
+    "steps": 79,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 4,
+   "refs": [
+    "6288333"
+   ],
+   "sha256_input": "549c4c366559f979cc31a8ed08bf4c253740be3b0a555709fe8661c08b266ae6",
+   "n_tokens": 32655,
+   "prefix_tokens": 32399,
+   "prefill_sec": 75.11856627464294,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**6288333**.",
+    "sec": 7.03980016708374,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**6288333**.",
+    "sec": 3.2997422218322754,
+    "steps": 11,
+    "hits": [
+     169097,
+     226934
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**6288333**.",
+    "sec": 10.14273190498352,
+    "steps": 11,
+    "hits": [
+     169424,
+     227218
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**6288333**.",
+    "sec": 5.348995923995972,
+    "steps": 11,
+    "hits": [
+     169451,
+     226310
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**6288333**.",
+    "sec": 7.198715686798096,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**30 days**. This refers to the common belief that it takes approximately 30 days for the initial shock and denial phases of grief to pass, after which people are expected to start moving forward with their lives.",
+    "sec": 4.319653511047363,
+    "steps": 46,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 4,
+   "refs": [
+    "2872579"
+   ],
+   "sha256_input": "28e29503408a4116ef60c4fcc558c23d238c3fd18cdbddac4e867b2805b1eb23",
+   "n_tokens": 32047,
+   "prefix_tokens": 31791,
+   "prefill_sec": 73.47719764709473,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**2872579**.",
+    "sec": 6.776128530502319,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**2872579**.",
+    "sec": 3.287241220474243,
+    "steps": 11,
+    "hits": [
+     165878,
+     220927
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**2872579**.",
+    "sec": 9.919437408447266,
+    "steps": 11,
+    "hits": [
+     166072,
+     222056
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**2872579**.",
+    "sec": 5.333406448364258,
+    "steps": 11,
+    "hits": [
+     165639,
+     219646
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**2872579**.",
+    "sec": 7.149420976638794,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**42**. This reference is a nod to Douglas Adams' science fiction series *The Hitchhiker's Guide to the Galaxy*, where 42 is famously presented as the \"Answer to the Ultimate Question of Life, the Universe, and Everything.\"",
+    "sec": 4.95565938949585,
+    "steps": 53,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 4,
+   "refs": [
+    "7687639",
+    "9514467",
+    "6255365",
+    "1165660"
+   ],
+   "sha256_input": "e7dc44f238255e3d39543d79461aceaadfd33d58758f6d9d7948cb61cf14d519",
+   "n_tokens": 32039,
+   "prefix_tokens": 31783,
+   "prefill_sec": 73.28070712089539,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For obnoxious-stitch: 7687639\n- For shiny-township: 9514467\n- For smiling-document: 6255365\n- For many-clerk: 1165660",
+    "sec": 24.62120032310486,
+    "steps": 61,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n- For obnoxious-stitch: 7687639\n- For shiny-township: 9514467\n- For smiling-document: 6255365\n- For many-clerk: 1165660",
+    "sec": 12.521692991256714,
+    "steps": 61,
+    "hits": [
+     1073636,
+     1322275
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n- For obnoxious-stitch: 7687639\n- For shiny-township: 9514467\n- For smiling-document: 6255365\n- For many-clerk: 1165660",
+    "sec": 26.97193694114685,
+    "steps": 61,
+    "hits": [
+     1075663,
+     1324813
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. For obnoxious-stitch: 7687639\n2. For shiny-township: 9514467\n3. For smiling-document: 6255365\n4. For many-clerk: 1165660",
+    "sec": 20.83454704284668,
+    "steps": 65,
+    "hits": [
+     1148901,
+     1410594
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For obnoxious-stitch: 7687639\n- For shiny-township: 9514467\n- For smiling-document: 6255365\n- For many-clerk: 1165660",
+    "sec": 25.287636041641235,
+    "steps": 61,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not specified. The text does not contain any numerical values or \"magic numbers\" associated with these terms. It appears to be discussing concepts or entities like \"obnoxious-stitch,\" \"shiny-township,\" \"smiling-document,\" and \"many-clerk,\" but without further context or details, it's not possible to",
+    "sec": 8.7000572681427,
+    "steps": 94,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 4,
+   "refs": [
+    "2955960",
+    "9113391",
+    "9919046",
+    "7924548"
+   ],
+   "sha256_input": "6f33e3e196c562e3b074160ca9b7fd6947a35a10a7fdb11c4d1804366a45ce4a",
+   "n_tokens": 32050,
+   "prefix_tokens": 31794,
+   "prefill_sec": 73.16928195953369,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9919046\n2. 7924548\n3. 9113391\n4. 2955960",
+    "sec": 19.010648012161255,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9919046\n2. 7924548\n3. 9113391\n4. 2955960",
+    "sec": 9.4661865234375,
+    "steps": 45,
+    "hits": [
+     775759,
+     947418
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9919046\n2. 7924548\n3. 9113391\n4. 2955960",
+    "sec": 20.706081867218018,
+    "steps": 45,
+    "hits": [
+     779443,
+     949023
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9919046\n2. 7924548\n3. 9113391\n4. 2955960",
+    "sec": 14.958561420440674,
+    "steps": 45,
+    "hits": [
+     778696,
+     946669
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9919046\n2. 7924548\n3. 9113391\n4. 2955960",
+    "sec": 19.516631841659546,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not present. The text you provided does not contain any specific numbers or references to \"big-artichoke\" with special magic numbers. It appears to be discussing the middle class and feudal societies, but does not include the information you're asking about.",
+    "sec": 4.751866817474365,
+    "steps": 51,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 5,
+   "refs": [
+    "5151247"
+   ],
+   "sha256_input": "fa5a4e9fe2548e2969af170144efae653f92fa71106851a16df5149ca79ce69e",
+   "n_tokens": 32655,
+   "prefix_tokens": 32399,
+   "prefill_sec": 74.64013624191284,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**5151247**.",
+    "sec": 7.0625317096710205,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**5151247**.",
+    "sec": 3.336259126663208,
+    "steps": 11,
+    "hits": [
+     170470,
+     225670
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**5151247**.",
+    "sec": 10.083502054214478,
+    "steps": 11,
+    "hits": [
+     169982,
+     225541
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**5151247**.",
+    "sec": 5.346596956253052,
+    "steps": 11,
+    "hits": [
+     167737,
+     223304
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**5151247**.",
+    "sec": 7.2146077156066895,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**150**. This number refers to the amount of stamina that, when reached, allows characters with the small-stamina trait to recover their stamina over time, effectively making them feel \"full.\"",
+    "sec": 4.010462522506714,
+    "steps": 42,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 5,
+   "refs": [
+    "2872439"
+   ],
+   "sha256_input": "387d4b9346648c70dc5c861274bd86a71af97750002aef194b6741fd5a529131",
+   "n_tokens": 32656,
+   "prefix_tokens": 32400,
+   "prefill_sec": 74.7972309589386,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**2872439**.",
+    "sec": 6.899597644805908,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**2872439**.",
+    "sec": 3.3399300575256348,
+    "steps": 11,
+    "hits": [
+     169318,
+     226382
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**2872439**.",
+    "sec": 10.116994142532349,
+    "steps": 11,
+    "hits": [
+     170159,
+     226842
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**2872439**.",
+    "sec": 5.377414703369141,
+    "steps": 11,
+    "hits": [
+     170378,
+     225802
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "2872439.",
+    "sec": 6.849516868591309,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**1000**. This refers to the context of discussing Europe around the year 1000, or the situation in most of the third world today, where the standard misquotation of Balzac's statement would be more applicable.",
+    "sec": 4.950230598449707,
+    "steps": 52,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 5,
+   "refs": [
+    "1793622",
+    "2788248",
+    "7163204",
+    "5165409"
+   ],
+   "sha256_input": "b586e79324f1d9a181766a1103b1e899d7983d3b3c96139eb8f85e6e9e55c276",
+   "n_tokens": 32045,
+   "prefix_tokens": 31789,
+   "prefill_sec": 73.14387464523315,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For smooth-scrap: 1793622\n- For noisy-will: 2788248\n- For parched-drink: 7163204\n- For blushing-achievement: 5165409",
+    "sec": 25.32432746887207,
+    "steps": 63,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n- For smooth-scrap: 1793622\n- For noisy-will: 2788248\n- For parched-drink: 7163204 (Note: There seems to be a minor typo in the question where it's mentioned as 7163204 instead of 7163204)\n- For blushing-achievement: 5165409",
+    "sec": 19.513134241104126,
+    "steps": 99,
+    "hits": [
+     1751522,
+     2123096
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n- For smooth-scrap: 1793622\n- For noisy-will: 2788248\n- For parched-drink: 7163204 (Note: There seems to be a typo in the question where it's mentioned as 7163204 instead of 7163204)\n- For blushing-achievement: 5165409",
+    "sec": 38.05059576034546,
+    "steps": 98,
+    "hits": [
+     1739512,
+     2105648
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. For smooth-scrap: 1793622\n2. For noisy-will: 2788248\n3. For parched-drink: 7163204\n4. For blushing-achievement: 5165409",
+    "sec": 20.910333156585693,
+    "steps": 67,
+    "hits": [
+     1162240,
+     1426942
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For smooth-scrap: 1793622\n- For noisy-will: 2788248\n- For parched-drink: 7163204\n- For blushing-achievement: 5165409",
+    "sec": 25.99497413635254,
+    "steps": 63,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not actual numerical values but rather placeholders or metaphors used to describe certain concepts or states. Here's a breakdown of what each term might represent based on the context:\n\n1. **Smooth-Scrap**: This likely refers to something that is easy to remove or eliminate, possibly referring to a ",
+    "sec": 11.788441896438599,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 5,
+   "refs": [
+    "6728440",
+    "9975683",
+    "9858908",
+    "2247144"
+   ],
+   "sha256_input": "f6c0a2dbe796092de8fd647b5ed67aaace1213168ad8eea4acb4a4a2244d8676",
+   "n_tokens": 32044,
+   "prefix_tokens": 31788,
+   "prefill_sec": 72.76173615455627,
+   "exact-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 9858908\n2. 2247144\n3. 9975683",
+    "sec": 15.076333284378052,
+    "steps": 34,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.75,
+    "pred": ":\n\n1. 9858908\n2. 2247144\n3. 9975683",
+    "sec": 7.464650869369507,
+    "steps": 34,
+    "hits": [
+     584381,
+     726565
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9858908\n2. 2247144\n3. 9975683\n4. 6728440",
+    "sec": 21.09249496459961,
+    "steps": 45,
+    "hits": [
+     786770,
+     965366
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9858908\n2. 2247144\n3. 9975683\n4. 6728440",
+    "sec": 14.906719446182251,
+    "steps": 45,
+    "hits": [
+     785492,
+     959405
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9858908\n2. 2247144\n3. 9975683\n4. 6728440",
+    "sec": 19.480154991149902,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not present. The text you provided does not contain any reference to \"alike-parrot\" or any special magic numbers related to it. It appears to be discussing the middle class, feudal societies, and class structures in historical contexts. If you have a specific text or context in mind that mentions \"a",
+    "sec": 7.365527868270874,
+    "steps": 81,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 6,
+   "refs": [
+    "4014145"
+   ],
+   "sha256_input": "c1c00d1aff56803797160ba0c33893ba702ab5de7a3d56c9e347196b03c546b6",
+   "n_tokens": 32040,
+   "prefix_tokens": 31784,
+   "prefill_sec": 72.63329529762268,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**4014145**.",
+    "sec": 6.961861610412598,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**4014145**.",
+    "sec": 3.3048102855682373,
+    "steps": 11,
+    "hits": [
+     167409,
+     225446
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**4014145**.",
+    "sec": 10.085710763931274,
+    "steps": 11,
+    "hits": [
+     168198,
+     225300
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "4014145.",
+    "sec": 5.07673716545105,
+    "steps": 10,
+    "hits": [
+     148346,
+     201298
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**4014145**.",
+    "sec": 7.125133275985718,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**37**.",
+    "sec": 0.6956820487976074,
+    "steps": 6,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 6,
+   "refs": [
+    "3302402"
+   ],
+   "sha256_input": "8284cd472a54f18952bcd80ba09ea208bf6131561f381dda2d31e88597047dd2",
+   "n_tokens": 32657,
+   "prefix_tokens": 32401,
+   "prefill_sec": 74.89818859100342,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**3302402**.",
+    "sec": 6.915523052215576,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**3302402**.",
+    "sec": 3.3074746131896973,
+    "steps": 11,
+    "hits": [
+     171398,
+     226931
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**3302402**.",
+    "sec": 10.015371561050415,
+    "steps": 11,
+    "hits": [
+     171614,
+     227310
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**3302402**.",
+    "sec": 5.3062050342559814,
+    "steps": 11,
+    "hits": [
+     170679,
+     225657
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "3302402.",
+    "sec": 6.840466022491455,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**31337**.",
+    "sec": 0.9658863544464111,
+    "steps": 9,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 6,
+   "refs": [
+    "7159931",
+    "8532215",
+    "7148135",
+    "8591101"
+   ],
+   "sha256_input": "825f9315837eae0738cd86b024c656335af36ba91cbc1d97fcd00547cb4ccfc6",
+   "n_tokens": 32658,
+   "prefix_tokens": 32402,
+   "prefill_sec": 75.17290210723877,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For rebellious-chandelier: 7159931\n- For hulking-estimate: 8532215\n- For various-function: 7148135\n- For ubiquitous-jack: 8591101",
+    "sec": 25.693464756011963,
+    "steps": 63,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n- For rebellious-chandelier: 7159931\n- For hulking-estimate: 8532215\n- For various-function: 7148135\n- For ubiquitous-jack: 8591101",
+    "sec": 12.835348129272461,
+    "steps": 63,
+    "hits": [
+     1102461,
+     1357032
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n- For rebellious-chandelier: 7159931\n- For hulking-estimate: 8532215\n- For various-function: 7148135\n- For ubiquitous-jack: 8591101",
+    "sec": 27.59000515937805,
+    "steps": 63,
+    "hits": [
+     1102929,
+     1356556
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n- For rebellious-chandelier: 7159931\n- For hulking-estimate: 8532215\n- For various-function: 7148135\n- For ubiquitous-jack: 8591101",
+    "sec": 20.042323112487793,
+    "steps": 63,
+    "hits": [
+     1100690,
+     1348571
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n- rebellious-chandelier: 7159931\n- hulking-estimate: 8532215\n- various-function: 7148135\n- ubiquitous-jack: 8591101",
+    "sec": 24.8810396194458,
+    "steps": 59,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text does not provide any specific numbers or values associated with these terms. It appears that the text is discussing concepts or ideas related to these terms but does not provide numerical data. If you have more context or a different section of the text that mentions ",
+    "sec": 6.545428276062012,
+    "steps": 71,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 6,
+   "refs": [
+    "4722959",
+    "7532704",
+    "5472757",
+    "3527654"
+   ],
+   "sha256_input": "acd4df8fdb1a878afbbcedf7cb44ab03e235583a202c3c932b83916bb23f3c13",
+   "n_tokens": 32050,
+   "prefix_tokens": 31794,
+   "prefill_sec": 72.6999728679657,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5472757\n2. 3527654\n3. 7532704\n4. 4722959",
+    "sec": 19.14258623123169,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5472757\n2. 3527654\n3. 7532704\n4. 4722959",
+    "sec": 9.469350814819336,
+    "steps": 45,
+    "hits": [
+     790913,
+     965975
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5472757\n2. 3527654\n3. 7532704\n4. 4722959",
+    "sec": 20.91864776611328,
+    "steps": 45,
+    "hits": [
+     793053,
+     967236
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5472757\n2. 3527654\n3. 7532704\n4. 4722959",
+    "sec": 14.832587003707886,
+    "steps": 45,
+    "hits": [
+     789188,
+     960091
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5472757\n2. 3527654\n3. 7532704\n4. 4722959",
+    "sec": 19.501242637634277,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not present. The text appears to be discussing historical and economic concepts related to class structures in feudal societies and the rise of the middle class in Europe, but it does not contain any numerical values or \"magic numbers\" related to \"didactic-peach.\"",
+    "sec": 4.812402963638306,
+    "steps": 52,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 7,
+   "refs": [
+    "9941073"
+   ],
+   "sha256_input": "a567e5c6ce5b7c250548fcb4434315e1d63d2476e1852bc7ec95d8fce05fe6b2",
+   "n_tokens": 32658,
+   "prefix_tokens": 32402,
+   "prefill_sec": 74.80640578269958,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**9941073**.",
+    "sec": 7.059638023376465,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**9941073**.",
+    "sec": 3.3071234226226807,
+    "steps": 11,
+    "hits": [
+     156244,
+     209782
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**9941073**.",
+    "sec": 9.887897253036499,
+    "steps": 11,
+    "hits": [
+     157029,
+     210724
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**9941073**.",
+    "sec": 5.237855911254883,
+    "steps": 11,
+    "hits": [
+     156502,
+     209495
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**9941073**.",
+    "sec": 7.196344614028931,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**12**. This refers to the number of countries that have reached a stage where corruption is less prevalent, and the fastest way to make a fortune is through legitimate means rather than theft or corruption.",
+    "sec": 3.957585573196411,
+    "steps": 42,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 7,
+   "refs": [
+    "3781232"
+   ],
+   "sha256_input": "ec19e5aded9dea4a4dfac6582f82b62c998f754b504342895f2dd0575c048463",
+   "n_tokens": 32043,
+   "prefix_tokens": 31787,
+   "prefill_sec": 73.20811629295349,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**3781232**.",
+    "sec": 6.805060386657715,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**3781232**.",
+    "sec": 3.3320090770721436,
+    "steps": 11,
+    "hits": [
+     165451,
+     221430
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**3781232**.",
+    "sec": 9.928725719451904,
+    "steps": 11,
+    "hits": [
+     166713,
+     222238
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "3781232.",
+    "sec": 5.014617919921875,
+    "steps": 10,
+    "hits": [
+     148966,
+     200146
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**3781232**.",
+    "sec": 7.144996166229248,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**85**. This number refers to the percentage of people who, when asked, said they would consider moving to a different country if given the opportunity.",
+    "sec": 3.1334340572357178,
+    "steps": 33,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 7,
+   "refs": [
+    "4966396",
+    "2662264",
+    "1519800",
+    "9284183"
+   ],
+   "sha256_input": "025c2e6fa92a0a4fb3f414f63ee6a609559ca69d6e04db94031f65524ad65103",
+   "n_tokens": 32057,
+   "prefix_tokens": 31801,
+   "prefill_sec": 73.27878308296204,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n- Cuddly-swine: 4966396\n- Misty-polarisation: 2662264\n- Flowery-weedkiller: 1519800\n- Unusual-birch: 9284183",
+    "sec": 26.033134698867798,
+    "steps": 65,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n- Cuddly-swine: 4966396\n- Misty-polarisation: 2662264\n- Flowery-weedkiller: 1519800\n- Unusual-birch: 9284183",
+    "sec": 13.123758316040039,
+    "steps": 65,
+    "hits": [
+     1154382,
+     1413297
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. Cuddly-swine: 4966396\n2. Misty-polarisation: 2662264\n3. Flowery-weedkiller: 1519800\n4. Unusual-birch: 9284183",
+    "sec": 29.231807708740234,
+    "steps": 69,
+    "hits": [
+     1225787,
+     1497790
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. Cuddly-swine: 4966396\n2. Misty-polarisation: 2662264\n3. Flowery-weedkiller: 1519800\n4. Unusual-birch: 9284183",
+    "sec": 21.51986527442932,
+    "steps": 69,
+    "hits": [
+     1225998,
+     1493549
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. Cuddly-swine: 4966396\n2. Misty-polarisation: 2662264\n3. Flowery-weedkiller: 1519800\n4. Unusual-birch: 9284183",
+    "sec": 28.176124811172485,
+    "steps": 69,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not present. The text you provided does not contain any specific magic numbers related to these terms. It appears to be discussing concepts related to class structures, economic systems, and possibly some abstract or fictional entities, but does not include numerical values associated with the names",
+    "sec": 7.704078674316406,
+    "steps": 84,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 7,
+   "refs": [
+    "8671231",
+    "4296638",
+    "3811872",
+    "6500073"
+   ],
+   "sha256_input": "c0b23fdbcf491e733d3e69f325b2bc4c055f383e7dae167ec230e4bc66055e88",
+   "n_tokens": 32657,
+   "prefix_tokens": 32401,
+   "prefill_sec": 75.28248047828674,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3811872\n2. 4296638\n3. 6500073\n4. 8671231",
+    "sec": 19.354710578918457,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3811872\n2. 4296638\n3. 6500073\n4. 8671231\n\nThese numbers are highlighted as \"special magic numbers\" for detailed-arm-rest in the text you provided.",
+    "sec": 13.258808135986328,
+    "steps": 66,
+    "hits": [
+     1172654,
+     1442985
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3811872\n2. 4296638\n3. 6500073\n4. 8671231",
+    "sec": 21.618404865264893,
+    "steps": 45,
+    "hits": [
+     789967,
+     972797
+    ]
+   },
+   "layer16-ssa": {
+    "score": 0.75,
+    "pred": ":\n\n1. 3811172\n2. 4296638\n3. 6500073\n4. 8671231",
+    "sec": 14.739736080169678,
+    "steps": 45,
+    "hits": [
+     789341,
+     968993
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3811872\n2. 4296638\n3. 6500073\n4. 8671231",
+    "sec": 19.738028287887573,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not present. The text does not contain any specific numbers related to a \"detailed-arm-rest.\" It appears to be discussing a quote from Balzac and the context in which it would be accurate, rather than providing numerical data for a \"detailed-arm-rest.\" If you have a specific context or document in m",
+    "sec": 6.930588722229004,
+    "steps": 76,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 8,
+   "refs": [
+    "8021489"
+   ],
+   "sha256_input": "84b9c12a101c5a14acb9075b4a85164ab993a8d0467441714b273a2774d2393a",
+   "n_tokens": 32652,
+   "prefix_tokens": 32396,
+   "prefill_sec": 74.78599858283997,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**8021489**.",
+    "sec": 7.0538225173950195,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**8021489**.",
+    "sec": 3.3610925674438477,
+    "steps": 11,
+    "hits": [
+     162279,
+     216053
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**8021489**.",
+    "sec": 9.979856491088867,
+    "steps": 11,
+    "hits": [
+     162657,
+     216673
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "8021489.",
+    "sec": 5.062498092651367,
+    "steps": 10,
+    "hits": [
+     145778,
+     195888
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "8021489.",
+    "sec": 6.840216398239136,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**12**. This number is referenced in the sentence: \"Only a few countries (by no coincidence, the richest ones) have reached this stage. In most, corruption still has the upper hand. In most, the fastest way...\"",
+    "sec": 4.656619071960449,
+    "steps": 50,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 8,
+   "refs": [
+    "2788248"
+   ],
+   "sha256_input": "d66781b36ed9ebe557b2766bffc8074e6798d946ab2ea7bd67619c79069f7f8c",
+   "n_tokens": 32046,
+   "prefix_tokens": 31790,
+   "prefill_sec": 73.37436532974243,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**2788248**.",
+    "sec": 6.7759716510772705,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**2788248**.",
+    "sec": 3.3166141510009766,
+    "steps": 11,
+    "hits": [
+     165060,
+     220815
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**2788248**.",
+    "sec": 9.871239423751831,
+    "steps": 11,
+    "hits": [
+     164825,
+     219780
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**2788248**.",
+    "sec": 5.308376312255859,
+    "steps": 11,
+    "hits": [
+     167465,
+     219921
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**2788248**.",
+    "sec": 7.177261114120483,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**37**.",
+    "sec": 0.7160770893096924,
+    "steps": 6,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 8,
+   "refs": [
+    "8464914",
+    "8215967",
+    "7911017",
+    "2433288"
+   ],
+   "sha256_input": "37ccc9209ed59df39bec2e03f2ef1a119de40b2c7ad04a8fc730e9d30041643c",
+   "n_tokens": 32658,
+   "prefix_tokens": 32402,
+   "prefill_sec": 75.28284335136414,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n- **Many-browser**: 8464914\n- **Hulking-bow**: 8215967\n- **Fortunate-hectare**: 7911017\n- **Womanly-percent**: 2433288",
+    "sec": 26.094238758087158,
+    "steps": 64,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n- For many-browser: 8464914\n- For hulking-bow: 8215967\n- For fortunate-hectare: 7911017\n- For womanly-percent: 2433288",
+    "sec": 12.721954107284546,
+    "steps": 63,
+    "hits": [
+     1128329,
+     1378991
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. For many-browser: 8464914\n2. For hulking-bow: 8215967\n3. For fortunate-hectare: 7911017\n4. For womanly-percent: 2433288",
+    "sec": 28.845916032791138,
+    "steps": 67,
+    "hits": [
+     1202134,
+     1467650
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. Many-browser: 8464914\n2. Hulking-bow: 8215967\n3. Fortunate-hectare: 7911017\n4. Womanly-percent: 2433288",
+    "sec": 20.255120754241943,
+    "steps": 64,
+    "hits": [
+     1140913,
+     1394590
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n- Many-browser: 8464914\n- Hulking-bow: 8215967\n- Fortunate-hectare: 7911017\n- Womanly-percent: 2433288",
+    "sec": 25.269102573394775,
+    "steps": 60,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text appears to be a passage discussing various concepts and does not contain any specific numerical values associated with these terms. If you have a specific text or context in mind, please provide more details so I can assist you accurately.",
+    "sec": 4.636418104171753,
+    "steps": 50,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 8,
+   "refs": [
+    "2463096",
+    "3220823",
+    "8929900",
+    "1181559"
+   ],
+   "sha256_input": "f3a18ac648f7bcf4999b9f43d1ebcc0acce6d43ac4f4951ad02655c65a52b202",
+   "n_tokens": 32050,
+   "prefix_tokens": 31794,
+   "prefill_sec": 72.6977174282074,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8929900\n2. 1181559\n3. 3220823\n4. 2463096",
+    "sec": 19.14855694770813,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8929900\n2. 1181559\n3. 3220823\n4. 2463096",
+    "sec": 9.284175395965576,
+    "steps": 45,
+    "hits": [
+     778604,
+     951073
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8929900\n2. 1181559\n3. 3220823\n4. 2463096",
+    "sec": 20.74910569190979,
+    "steps": 45,
+    "hits": [
+     780890,
+     953384
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8929900\n2. 1181559\n3. 3220823\n4. 2463096",
+    "sec": 14.855812311172485,
+    "steps": 45,
+    "hits": [
+     776770,
+     945826
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8929900\n2. 1181559\n3. 3220823\n4. 2463096",
+    "sec": 19.503565788269043,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not present. The text you provided discusses historical and economic concepts related to class structures and the rise of the middle class in Europe, but it does not contain any numerical values or references related to \"magenta-paperwork.\" If you have a specific text or context where these magic nu",
+    "sec": 6.695667266845703,
+    "steps": 73,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 9,
+   "refs": [
+    "4907880"
+   ],
+   "sha256_input": "08970bdc0bea7b7e7a3fe5e1bc07a88dd637837497b8d857b03d74e75cef4e81",
+   "n_tokens": 32040,
+   "prefix_tokens": 31784,
+   "prefill_sec": 72.84092450141907,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**4907880**.",
+    "sec": 6.929580450057983,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**4907880**.",
+    "sec": 3.312894344329834,
+    "steps": 11,
+    "hits": [
+     170535,
+     227360
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**4907880**.",
+    "sec": 10.076024293899536,
+    "steps": 11,
+    "hits": [
+     170817,
+     227222
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "4907880.",
+    "sec": 5.093475341796875,
+    "steps": 10,
+    "hits": [
+     151476,
+     204248
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "4907880.",
+    "sec": 6.770605802536011,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**37**.",
+    "sec": 0.6955966949462891,
+    "steps": 6,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 9,
+   "refs": [
+    "9216347"
+   ],
+   "sha256_input": "a8e7907546bc6920cb31de9ec421e2dee5cee8843e362c10f0d890d7aee59f69",
+   "n_tokens": 32049,
+   "prefix_tokens": 31793,
+   "prefill_sec": 73.13108563423157,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**9216347**.",
+    "sec": 6.799176931381226,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**9216347**.",
+    "sec": 3.3457767963409424,
+    "steps": 11,
+    "hits": [
+     166339,
+     220203
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "9216347.",
+    "sec": 9.471457242965698,
+    "steps": 10,
+    "hits": [
+     149165,
+     199250
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "9216347.",
+    "sec": 5.021526098251343,
+    "steps": 10,
+    "hits": [
+     148393,
+     198793
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "9216347.",
+    "sec": 6.793464660644531,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**13**.",
+    "sec": 0.7029697895050049,
+    "steps": 6,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 9,
+   "refs": [
+    "3709277",
+    "2384522",
+    "6235274",
+    "7809384"
+   ],
+   "sha256_input": "17416eca7d4928a0c9309eee36b08bd30f57d26bc8fb83646bbba3945557f1b3",
+   "n_tokens": 32042,
+   "prefix_tokens": 31786,
+   "prefill_sec": 73.37987089157104,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For foolish-ascent: 3709277\n- For silky-obstacle: 2384522\n- For accurate-jungle: 6235274\n- For steep-picturesque: 7809384",
+    "sec": 24.960686445236206,
+    "steps": 62,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n- For foolish-ascent: 3709277\n- For silky-obstacle: 2384522\n- For accurate-jungle: 6235274\n- For steep-picturesque: 7809384",
+    "sec": 12.836841344833374,
+    "steps": 62,
+    "hits": [
+     1064114,
+     1312802
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n- For foolish-ascent: 3709277\n- For silky-obstacle: 2384522\n- For accurate-jungle: 6235274\n- For steep-picturesque: 7809384",
+    "sec": 26.86199641227722,
+    "steps": 62,
+    "hits": [
+     1066308,
+     1311672
+    ]
+   },
+   "layer16-ssa": {
+    "score": 0.5,
+    "pred": ":\n\n- For foolish-ascent: 3709277\n- For silky-obstacle: 2384522 (This number is not explicitly stated in the text, but it is derived from the context of the question asking about \"silky-obstacle\" and the previous mention of \"silky-obstacle\" being 2384522 in another part of the document)\n- For accurat",
+    "sec": 35.05698776245117,
+    "steps": 117,
+    "hits": [
+     2071370,
+     2522615
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For foolish-ascent: 3709277\n- For silky-obstacle: 2384522\n- For accurate-jungle: 6235274\n- For steep-picturesque: 7809384",
+    "sec": 25.62470841407776,
+    "steps": 62,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not present. The text you provided does not contain any specific numbers associated with these terms. It appears to be discussing concepts or ideas related to these terms but does not assign any numerical values to them. If you have a specific text or context in mind, please provide more details so ",
+    "sec": 5.80803918838501,
+    "steps": 63,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 9,
+   "refs": [
+    "2872439",
+    "9622819",
+    "3781760",
+    "3884531"
+   ],
+   "sha256_input": "51b753012529576098f1ac42a761bac9e7b654cc9c05f1799aef95c6103a5fcf",
+   "n_tokens": 32038,
+   "prefix_tokens": 31782,
+   "prefill_sec": 72.72293615341187,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3781760\n2. 3884531\n3. 9622819\n4. 2872439",
+    "sec": 19.138696670532227,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3781760\n2. 3884531\n3. 9622819\n4. 2872439",
+    "sec": 9.483582496643066,
+    "steps": 45,
+    "hits": [
+     793294,
+     971181
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3781760\n2. 3884531\n3. 9622819\n4. 2872439",
+    "sec": 21.140128135681152,
+    "steps": 45,
+    "hits": [
+     797419,
+     974820
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3781760\n2. 3884531\n3. 9622819\n4. 2872439",
+    "sec": 14.938076972961426,
+    "steps": 45,
+    "hits": [
+     796545,
+     972465
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3781760\n2. 3884531\n3. 9622819\n4. 2872439",
+    "sec": 19.495269536972046,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text discusses historical and economic concepts related to class structures and the rise of the middle class in Europe, but does not mention any specific \"magic numbers\" related to absorbing-switch. If you have a specific text or context in which magic numbers for absorbin",
+    "sec": 6.5724568367004395,
+    "steps": 71,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 10,
+   "refs": [
+    "8459540"
+   ],
+   "sha256_input": "0bb7a26e3b7c3b790333a8fe2386c1a70995c3d43985d2bfac7d3b4b3fdabd6b",
+   "n_tokens": 32658,
+   "prefix_tokens": 32402,
+   "prefill_sec": 74.97678065299988,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**8459540**.",
+    "sec": 7.06719446182251,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**8459540**.",
+    "sec": 3.3267948627471924,
+    "steps": 11,
+    "hits": [
+     171998,
+     228684
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**8459540**.",
+    "sec": 10.085626602172852,
+    "steps": 11,
+    "hits": [
+     170521,
+     227028
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**8459540**.",
+    "sec": 5.329552888870239,
+    "steps": 11,
+    "hits": [
+     169718,
+     225876
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**8459540**.",
+    "sec": 7.204774379730225,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**12**. This number is referenced in the sentence: \"Only a few countries (by no coincidence, the richest ones) have reached this stage. In most, corruption still has the upper hand. In most, the fastest way...\"",
+    "sec": 4.646867513656616,
+    "steps": 50,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 10,
+   "refs": [
+    "9284183"
+   ],
+   "sha256_input": "5a35dc132e1dc33bbf6752e977bb046c5af690b23974667341f4ed60bc077694",
+   "n_tokens": 32049,
+   "prefix_tokens": 31793,
+   "prefill_sec": 73.21193051338196,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**9284183**.",
+    "sec": 6.794329881668091,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**9284183**.",
+    "sec": 3.2807273864746094,
+    "steps": 11,
+    "hits": [
+     168559,
+     224543
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**9284183**.",
+    "sec": 9.950902223587036,
+    "steps": 11,
+    "hits": [
+     169061,
+     225142
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "9284183.",
+    "sec": 5.038989305496216,
+    "steps": 10,
+    "hits": [
+     152162,
+     203515
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "9284183.",
+    "sec": 6.816009759902954,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**314**.",
+    "sec": 0.782966136932373,
+    "steps": 7,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 10,
+   "refs": [
+    "5155257",
+    "3611479",
+    "8362400",
+    "1332525"
+   ],
+   "sha256_input": "4689b1050bc5d4a1b15872d62562f89dff4ad463216f8d9852e8f8d6aa4401d6",
+   "n_tokens": 32051,
+   "prefix_tokens": 31795,
+   "prefill_sec": 73.21151447296143,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n- Lying-worship: 5155257\n- Spiritual-permafrost: 3611479\n- Small-quilt: 8362400\n- Literate-rhetoric: 1332525",
+    "sec": 24.964462280273438,
+    "steps": 62,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. **Lying-worship**: 5155257\n2. **Spiritual-permafrost**: 3611479\n3. **Small-quilt**: 8362400\n4. **Literate-rhetoric**: 1332525",
+    "sec": 14.11227560043335,
+    "steps": 71,
+    "hits": [
+     1252383,
+     1530512
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. Lying-worship: 5155257\n2. Spiritual-permafrost: 3611479\n3. Small-quilt: 8362400\n4. Literate-rhetoric: 1332525",
+    "sec": 28.05835485458374,
+    "steps": 66,
+    "hits": [
+     1172884,
+     1430005
+    ]
+   },
+   "layer16-ssa": {
+    "score": 0.75,
+    "pred": ":\n\n1. Lying-worship: 5155257\n2. Spiritual-permafrost: 3611479 \n3. Small-quilt: Not explicitly mentioned\n4. Literate-rhetoric: 1332525\n\nThe number for small-quilt is not explicitly stated in the text you provided.",
+    "sec": 23.99714207649231,
+    "steps": 78,
+    "hits": [
+     1378556,
+     1686492
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n- Lying-worship: 5155257\n- Spiritual-permafrost: 3611479\n- Small-quilt: 8362400\n- Literate-rhetoric: 1332525",
+    "sec": 25.632795810699463,
+    "steps": 62,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text does not provide specific numerical values for these concepts. It appears to be discussing abstract ideas or themes rather than numerical values. If you have a specific text in mind, please provide more context or the relevant excerpt so I can assist you better.",
+    "sec": 5.150512218475342,
+    "steps": 55,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 10,
+   "refs": [
+    "5981636",
+    "3558465",
+    "6995826",
+    "2254702"
+   ],
+   "sha256_input": "8baef63305d6b51a21dcca54f175df912d4d661e7d41c5fe52a7a3f912d6980b",
+   "n_tokens": 32050,
+   "prefix_tokens": 31794,
+   "prefill_sec": 72.7205183506012,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 6995826\n2. 2254702\n3. 3558465\n4. 5981636",
+    "sec": 19.169188499450684,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.75,
+    "pred": ":\n\n1. 6995826\n2. 3558465\n3. 5981636\n\nThese numbers are referenced in the context of \"sweet-ethics\" throughout the text.",
+    "sec": 10.828595161437988,
+    "steps": 53,
+    "hits": [
+     869151,
+     1066110
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 6995826\n2. 3558465\n3. 2254702\n4. 5981636",
+    "sec": 20.227455615997314,
+    "steps": 45,
+    "hits": [
+     738744,
+     901645
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 6995826\n2. 3558465\n3. 2254702\n4. 3558465 (repeated)\n5. 5981636",
+    "sec": 18.65089988708496,
+    "steps": 59,
+    "hits": [
+     984424,
+     1191039
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 6995826\n2. 2254702\n3. 3558465\n4. 5981636",
+    "sec": 19.51374626159668,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text discusses the historical context of class structures in Europe, particularly the shift from a feudal society with just two classes (warrior aristocracy and serfs) to the emergence of a distinct middle class. There are no numerical values or \"magic numbers\" related to ",
+    "sec": 6.399072885513306,
+    "steps": 69,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 11,
+   "refs": [
+    "5445725"
+   ],
+   "sha256_input": "4089391476e33e95536828d201f2f3f87f9a4ca2b963f75b7ad954f678b744de",
+   "n_tokens": 32658,
+   "prefix_tokens": 32402,
+   "prefill_sec": 74.68787837028503,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**5445725**.",
+    "sec": 7.070026159286499,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**5445725**.",
+    "sec": 3.271381378173828,
+    "steps": 11,
+    "hits": [
+     159435,
+     211455
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**5445725**.",
+    "sec": 9.790676355361938,
+    "steps": 11,
+    "hits": [
+     159882,
+     211499
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**5445725**.",
+    "sec": 5.342290163040161,
+    "steps": 11,
+    "hits": [
+     159734,
+     211039
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**5445725**.",
+    "sec": 7.1945884227752686,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**77 degrees Fahrenheit** (25 degrees Celsius). This temperature is optimal for serving champagne slowly to ensure it maintains its bubbles and flavor.",
+    "sec": 2.9085285663604736,
+    "steps": 30,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 11,
+   "refs": [
+    "2433288"
+   ],
+   "sha256_input": "8384a6964344eb363eb871bb8fd997a37ee6e0bcb9fdd81e28436d685cc0ada5",
+   "n_tokens": 32655,
+   "prefix_tokens": 32399,
+   "prefill_sec": 75.1515576839447,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**2433288**.",
+    "sec": 6.918304204940796,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**2433288**.",
+    "sec": 3.322144031524658,
+    "steps": 11,
+    "hits": [
+     168810,
+     224171
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**2433288**.",
+    "sec": 9.9913170337677,
+    "steps": 11,
+    "hits": [
+     169586,
+     224305
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "2433288.",
+    "sec": 5.109188556671143,
+    "steps": 10,
+    "hits": [
+     150222,
+     200088
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "2433288.",
+    "sec": 6.881653785705566,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**38**.",
+    "sec": 0.759136438369751,
+    "steps": 6,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 11,
+   "refs": [
+    "9930870",
+    "5477824",
+    "2024346",
+    "3128372"
+   ],
+   "sha256_input": "fcf033112301b57bfc82ef9a55f897f62c92d5e62474387f705b650ac5800b81",
+   "n_tokens": 32048,
+   "prefix_tokens": 31792,
+   "prefill_sec": 73.16934251785278,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n- Tasty-gaiters: 9930870\n- Laughable-conductor: 5477824\n- Narrow-heart: 2024346\n- Brawny-boss: 3128372",
+    "sec": 24.589799165725708,
+    "steps": 61,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. **Tasty-gaiters**: 9930870\n2. **Laughable-conductor**: 5477824\n3. **Narrow-heart**: 2024346\n4. **Brawny-boss**: 3128372",
+    "sec": 14.008827447891235,
+    "steps": 70,
+    "hits": [
+     1240629,
+     1522760
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. Tasty-gaiters: 9930870\n2. Laughable-conductor: 5477824\n3. Narrow-heart: 2024346\n4. Brawny-boss: 3128372",
+    "sec": 28.182339191436768,
+    "steps": 65,
+    "hits": [
+     1159506,
+     1419762
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. Tasty-gaiters: 9930870\n2. Laughable-conductor: 5477824\n3. Narrow-heart: 2024346\n4. Brawny-boss: 3128372",
+    "sec": 20.332971811294556,
+    "steps": 65,
+    "hits": [
+     1154263,
+     1411265
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n- Tasty-gaiters: 9930870\n- Laughable-conductor: 5477824\n- Narrow-heart: 2024346\n- Brawny-boss: 3128372",
+    "sec": 25.258917331695557,
+    "steps": 61,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not present. The text you provided does not contain any specific magic numbers related to these terms. It appears to be discussing concepts related to class structures and economic roles, but does not include any numerical values or \"magic numbers\" for the characters or terms you mentioned. If you h",
+    "sec": 7.381189823150635,
+    "steps": 80,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 11,
+   "refs": [
+    "5202058",
+    "7005074",
+    "3579819",
+    "6009067"
+   ],
+   "sha256_input": "851ea240d3a5a3537ccf3fef5a0409f027fb80b455c0852a3b5bc8df3e8237b3",
+   "n_tokens": 32050,
+   "prefix_tokens": 31794,
+   "prefill_sec": 72.79609632492065,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3579819\n2. 6009067\n3. 7005074\n4. 5202058\n\nThese numbers are explicitly highlighted as \"special magic numbers for questionable-mechanic\" in the text.",
+    "sec": 26.586380004882812,
+    "steps": 66,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3579819\n2. 6009067\n3. 7005074\n4. 5202058",
+    "sec": 9.455073356628418,
+    "steps": 45,
+    "hits": [
+     792379,
+     969396
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3579819\n2. 5202058\n3. 6009067\n4. 7005074",
+    "sec": 21.02438259124756,
+    "steps": 45,
+    "hits": [
+     795649,
+     971311
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3579819\n2. 5202058\n3. 6009067\n4. 7005074",
+    "sec": 14.80582070350647,
+    "steps": 45,
+    "hits": [
+     790184,
+     965480
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 3579819\n2. 6009067\n3. 7005074\n4. 5202058",
+    "sec": 19.511931896209717,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text discusses the historical context of class structures and the rise of the middle class in Europe, but does not mention any \"special magic numbers\" related to questionable-mechanic. If you have a specific context or game in mind, please provide more details so I can ass",
+    "sec": 5.8810412883758545,
+    "steps": 63,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 12,
+   "refs": [
+    "7612364"
+   ],
+   "sha256_input": "a19168bd22247e7bc66c3b1579bab5baffdf4819c6805bbca62ea2976b09a373",
+   "n_tokens": 32040,
+   "prefix_tokens": 31784,
+   "prefill_sec": 72.62147212028503,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**7612364**.",
+    "sec": 7.0100038051605225,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**7612364**.",
+    "sec": 3.3081541061401367,
+    "steps": 11,
+    "hits": [
+     171023,
+     227431
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "7612364.",
+    "sec": 9.724578619003296,
+    "steps": 10,
+    "hits": [
+     153639,
+     205898
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "7612364.",
+    "sec": 5.091318368911743,
+    "steps": 10,
+    "hits": [
+     152579,
+     203878
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**7612364**.",
+    "sec": 7.12068772315979,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**30**. This refers to the percentage of low-norm individuals that, according to research, is associated with a significant increase in violent crime rates.",
+    "sec": 3.150646209716797,
+    "steps": 33,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 12,
+   "refs": [
+    "2069970"
+   ],
+   "sha256_input": "8c3f26c3d541ccde7eb3635df2d22db88d6c14df11f4098dcbe1442bb5239320",
+   "n_tokens": 32657,
+   "prefix_tokens": 32401,
+   "prefill_sec": 74.93089938163757,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**2069970**.",
+    "sec": 6.910027742385864,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**2069970**.",
+    "sec": 3.325711488723755,
+    "steps": 11,
+    "hits": [
+     165520,
+     221563
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**2069970**.",
+    "sec": 9.982672214508057,
+    "steps": 11,
+    "hits": [
+     164438,
+     219700
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**2069970**.",
+    "sec": 5.315362215042114,
+    "steps": 11,
+    "hits": [
+     167424,
+     222850
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "2069970.",
+    "sec": 6.876745939254761,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**7**.",
+    "sec": 0.6211652755737305,
+    "steps": 5,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 12,
+   "refs": [
+    "6375568",
+    "4603157",
+    "8466125",
+    "2869364"
+   ],
+   "sha256_input": "50bcc04e011a76ce588a9ee616618eca60a591d75fa4209661a8f0233c5c5cf9",
+   "n_tokens": 32054,
+   "prefix_tokens": 31798,
+   "prefill_sec": 73.16448307037354,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For nebulous-vitamin: 6375568\n- For stimulating-supermarket: 4603157\n- For rampant-fulfillment: 8466125\n- For bumpy-doe: 2869364",
+    "sec": 26.37459444999695,
+    "steps": 66,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n- For nebulous-vitamin: 6375568\n- For stimulating-supermarket: 4603157\n- For rampant-fulfillment: 8466125\n- For bumpy-doe: 2869364",
+    "sec": 13.276717901229858,
+    "steps": 66,
+    "hits": [
+     1125369,
+     1388611
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. Nebulous-vitamin: 6375568\n2. Stimulating-supermarket: 4603157\n3. Rampant-fulfillment: 8466125\n4. Bumpy-doe: 2869364",
+    "sec": 28.651869297027588,
+    "steps": 68,
+    "hits": [
+     1158702,
+     1423675
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. Nebulous-vitamin: 6375568\n2. Stimulating-supermarket: 4603157\n3. Rampant-fulfillment: 8466125\n4. Bumpy-doe: 2869364",
+    "sec": 21.221128940582275,
+    "steps": 68,
+    "hits": [
+     1154100,
+     1417089
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For nebulous-vitamin: 6375568\n- For stimulating-supermarket: 4603157\n- For rampant-fulfillment: 8466125\n- For bumpy-doe: 2869364",
+    "sec": 27.079145908355713,
+    "steps": 66,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not present. The text you provided does not contain any specific numbers associated with these terms. It appears to be discussing economic and social phenomena, but does not include any numerical values for the terms you've mentioned.",
+    "sec": 4.091183185577393,
+    "steps": 43,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 12,
+   "refs": [
+    "2945942",
+    "2131268",
+    "6198451",
+    "7650011"
+   ],
+   "sha256_input": "b12daa3b426fbd933ac5a6718f2efdbef10f3a08eccda7edc7d079f6a957ba6d",
+   "n_tokens": 32651,
+   "prefix_tokens": 32395,
+   "prefill_sec": 74.80403757095337,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 6198451\n2. 7650011\n3. 2131268\n4. 2945942",
+    "sec": 19.37909460067749,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 6198451\n2. 7650011\n3. 2945942\n4. 2131268",
+    "sec": 9.427512884140015,
+    "steps": 45,
+    "hits": [
+     771420,
+     945347
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 6198451\n2. 7650011\n3. 2945942\n4. 2131268",
+    "sec": 20.91233515739441,
+    "steps": 45,
+    "hits": [
+     772701,
+     945711
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 6198451\n2. 7650011\n3. 2131268\n4. 2945942",
+    "sec": 14.826621055603027,
+    "steps": 45,
+    "hits": [
+     779039,
+     947998
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 6198451\n2. 7650011\n3. 2131268\n4. 2945942",
+    "sec": 19.739461660385132,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text discusses a quote by Balzac regarding fortunes and potential crimes, but does not mention any \"special magic numbers\" for hurt-series. It seems there might be a misunderstanding or a confusion with the context provided. If you have a specific list or source referring ",
+    "sec": 7.164064407348633,
+    "steps": 79,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 13,
+   "refs": [
+    "7190581"
+   ],
+   "sha256_input": "cf0694141ec5e38cf3fd49064ea76828e84a3e93b3fb3c826662bc20bf975583",
+   "n_tokens": 32658,
+   "prefix_tokens": 32402,
+   "prefill_sec": 74.85656332969666,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**7190581**.",
+    "sec": 7.048238515853882,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**7190581**.",
+    "sec": 3.306885004043579,
+    "steps": 11,
+    "hits": [
+     167851,
+     225777
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**7190581**.",
+    "sec": 10.090818405151367,
+    "steps": 11,
+    "hits": [
+     168162,
+     226171
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "7190581.",
+    "sec": 5.052174091339111,
+    "steps": 10,
+    "hits": [
+     151114,
+     204050
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "7190581.",
+    "sec": 6.8587706089019775,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**42**.",
+    "sec": 0.7002699375152588,
+    "steps": 6,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 13,
+   "refs": [
+    "9925691"
+   ],
+   "sha256_input": "093745f5ed58aa6834487a20352fa83a00f9bb57fb4825acd5ac11b768a65cce",
+   "n_tokens": 32658,
+   "prefix_tokens": 32402,
+   "prefill_sec": 75.06293845176697,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**9925691**.",
+    "sec": 6.933497667312622,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**9925691**.",
+    "sec": 3.3029770851135254,
+    "steps": 11,
+    "hits": [
+     159329,
+     211011
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**9925691**.",
+    "sec": 9.74416995048523,
+    "steps": 11,
+    "hits": [
+     158740,
+     210018
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**9925691**.",
+    "sec": 5.297067403793335,
+    "steps": 11,
+    "hits": [
+     158349,
+     208876
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "9925691.",
+    "sec": 6.852528095245361,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**75**.",
+    "sec": 0.7245187759399414,
+    "steps": 6,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 13,
+   "refs": [
+    "4021005",
+    "4336174",
+    "2779327",
+    "7412498"
+   ],
+   "sha256_input": "47e4d6c0e75c98bc3229c5b182786b0c3c11e8a4e7c149e825b76a67949f6f59",
+   "n_tokens": 32054,
+   "prefix_tokens": 31798,
+   "prefill_sec": 73.26514720916748,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For materialistic-blessing: 4021005\n- For instinctive-warren: 4336174\n- For giddy-stew: 2779327\n- For elderly-moustache: 7412498",
+    "sec": 26.39752721786499,
+    "steps": 66,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n- For materialistic-blessing: 4021005\n- For instinctive-warren: 4336174\n- For giddy-stew: 2779327\n- For elderly-moustache: 7412498",
+    "sec": 13.172821760177612,
+    "steps": 66,
+    "hits": [
+     1118062,
+     1374188
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": ":\n\n1. For materialistic-blessing: 4021005\n2. For instinctive-warren: Not mentioned in the text\n3. For giddy-stew: 2779327\n4. For elderly-moustache: 7412498",
+    "sec": 28.026183366775513,
+    "steps": 67,
+    "hits": [
+     1124361,
+     1380361
+    ]
+   },
+   "layer16-ssa": {
+    "score": 0.75,
+    "pred": ":\n\n1. Materialistic-blessing: 4021005\n2. Instinctive-warren: 2779327 (Note: There is no specific number mentioned for \"instinctive-warren\" in the text, but it is likely a typo for \"giddy-stew\" which has the number 2779327)\n3. Giddy-stew: 2779327\n4. Elderly-moustache: 7412498",
+    "sec": 33.66299510002136,
+    "steps": 114,
+    "hits": [
+     1991010,
+     2405585
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For materialistic-blessing: 4021005\n- For instinctive-warren: 4336174\n- For giddy-stew: 2779327\n- For elderly-moustache: 7412498",
+    "sec": 27.069186687469482,
+    "steps": 66,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not present. The text you provided does not contain any specific numbers or \"magic numbers\" related to these terms. It appears to be discussing concepts or ideas rather than numerical values. If you have a specific text or context in mind, please provide more details so I can assist you accurately.",
+    "sec": 5.485615015029907,
+    "steps": 59,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 13,
+   "refs": [
+    "8274352",
+    "2788248",
+    "8889194",
+    "7163204"
+   ],
+   "sha256_input": "36314eb164440b1f17d17d4af468838295e7e400ac328ecfec2b32d34d680673",
+   "n_tokens": 32657,
+   "prefix_tokens": 32401,
+   "prefill_sec": 74.52377581596375,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8889194\n2. 7163204\n3. 2788248\n4. 8274352",
+    "sec": 19.37918972969055,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8889194\n2. 7163204\n3. 2788248\n4. 8274352",
+    "sec": 9.537262678146362,
+    "steps": 45,
+    "hits": [
+     782521,
+     962220
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8889194\n2. 7163204\n3. 2788248\n4. 8274352",
+    "sec": 21.290273427963257,
+    "steps": 45,
+    "hits": [
+     786191,
+     965649
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8889194\n2. 7163204\n3. 2788248\n4. 8274352",
+    "sec": 14.8436279296875,
+    "steps": 45,
+    "hits": [
+     779802,
+     954244
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8889194\n2. 7163204\n3. 2788248\n4. 8274352",
+    "sec": 19.741087436676025,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "1000 and 19th-century France.",
+    "sec": 1.4104514122009277,
+    "steps": 14,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 14,
+   "refs": [
+    "1039410"
+   ],
+   "sha256_input": "7bb38fe13a9b21949783f39fb433b2c7afe6f7f2dfb1978241de580ce1af9d96",
+   "n_tokens": 32658,
+   "prefix_tokens": 32402,
+   "prefill_sec": 74.22483110427856,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**1039410**.",
+    "sec": 7.1104350090026855,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**1039410**.",
+    "sec": 3.3069846630096436,
+    "steps": 11,
+    "hits": [
+     169081,
+     223710
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**1039410**.",
+    "sec": 10.050461530685425,
+    "steps": 11,
+    "hits": [
+     169435,
+     223729
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**1039410**.",
+    "sec": 5.245155334472656,
+    "steps": 11,
+    "hits": [
+     168953,
+     222920
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**1039410**.",
+    "sec": 7.1893064975738525,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**37**.",
+    "sec": 0.7078044414520264,
+    "steps": 6,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 14,
+   "refs": [
+    "6235274"
+   ],
+   "sha256_input": "c33464cb4a5d510827a430696ed61ead7d34a109d3ebc47e2be690d7b4a00d07",
+   "n_tokens": 32659,
+   "prefix_tokens": 32403,
+   "prefill_sec": 74.85378813743591,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**6235274**.",
+    "sec": 7.011794805526733,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**6235274**.",
+    "sec": 3.308100700378418,
+    "steps": 11,
+    "hits": [
+     167625,
+     223258
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**6235274**.",
+    "sec": 10.0145845413208,
+    "steps": 11,
+    "hits": [
+     167355,
+     222551
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "6235274.",
+    "sec": 5.027130126953125,
+    "steps": 10,
+    "hits": [
+     150622,
+     200846
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "6235274.",
+    "sec": 6.8572657108306885,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**75**.",
+    "sec": 0.7367792129516602,
+    "steps": 6,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 14,
+   "refs": [
+    "1990019",
+    "9453170",
+    "3015390",
+    "5234488"
+   ],
+   "sha256_input": "404ca5d988f25efca0d34da48e6d813ca4eb288af16c2514c53f53c2eaa4cf48",
+   "n_tokens": 32048,
+   "prefix_tokens": 31792,
+   "prefill_sec": 72.9164502620697,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For **happy-shout**: 1990019\n- For **hollow-chaplain**: 9453170\n- For **inquisitive-packaging**: 3015390\n- For **strange-bike**: 5234488",
+    "sec": 27.79960608482361,
+    "steps": 70,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n- For **happy-shout**: 1990019\n- For **hollow-chaplain**: 9453170\n- For **inquisitive-packaging**: 3015390\n- For **strange-bike**: 5234488",
+    "sec": 14.025066614151001,
+    "steps": 70,
+    "hits": [
+     1199844,
+     1461935
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n- For happy-shout: 1990019\n- For hollow-chaplain: 9453170\n- For inquisitive-packaging: 3015390\n- For strange-bike: 5234488",
+    "sec": 26.68408203125,
+    "steps": 64,
+    "hits": [
+     1093152,
+     1332181
+    ]
+   },
+   "layer16-ssa": {
+    "score": 0.75,
+    "pred": ":\n\n1. Happy-shout: No number is explicitly mentioned for happy-shout.\n2. Hollow-chaplain: 9453170\n3. Inquisitive-packaging: 3015390\n4. Strange-bike: 5234488",
+    "sec": 20.359023332595825,
+    "steps": 65,
+    "hits": [
+     1094393,
+     1340656
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For happy-shout: 1990019\n- For hollow-chaplain: 9453170\n- For inquisitive-packaging: 3015390\n- For strange-bike: 5234488",
+    "sec": 26.358482360839844,
+    "steps": 64,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not specified. The text you provided does not contain any information about magic numbers related to these terms. It appears to be discussing concepts or entities named \"happy-shout,\" \"hollow-chaplain,\" \"inquisitive-packaging,\" and \"strange-bike,\" but does not provide any numerical values associated",
+    "sec": 8.752915382385254,
+    "steps": 96,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 14,
+   "refs": [
+    "3649569",
+    "5153357",
+    "1215410",
+    "9475718"
+   ],
+   "sha256_input": "c8b09bb69fbeec6e2d507a1f2d5be34ec7c2ae11464d189e2368e741de5352c3",
+   "n_tokens": 32044,
+   "prefix_tokens": 31788,
+   "prefill_sec": 72.74462127685547,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 1215410\n2. 9475718\n3. 5153357\n4. 3649569\n\nThese numbers are referenced within the text as part of the description of \"ugly-nonsense.\"",
+    "sec": 26.129154682159424,
+    "steps": 65,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 1215410\n2. 9475718\n3. 5153357\n4. 3649569\n\nThese numbers are referenced within the text as part of the discussion about \"special magic numbers for ugly-nonsense.\"",
+    "sec": 13.588756084442139,
+    "steps": 68,
+    "hits": [
+     1180870,
+     1442030
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 1215410\n2. 9475718\n3. 5153357\n4. 3649569",
+    "sec": 20.717902421951294,
+    "steps": 45,
+    "hits": [
+     775982,
+     944916
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 1215410\n2. 9475718\n3. 5153357\n4. 3649569",
+    "sec": 14.841416597366333,
+    "steps": 45,
+    "hits": [
+     774688,
+     942321
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 1215410\n2. 9475718\n3. 5153357\n4. 3649569",
+    "sec": 19.454789638519287,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**17** and **21**.",
+    "sec": 1.1589200496673584,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 15,
+   "refs": [
+    "8280579"
+   ],
+   "sha256_input": "1161ac1547d08ac40ad5cafca7d46b935e714d44fe92f40259666fbb46b1c61f",
+   "n_tokens": 32655,
+   "prefix_tokens": 32399,
+   "prefill_sec": 74.2693829536438,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**8280579**.",
+    "sec": 7.126362562179565,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**8280579**.",
+    "sec": 3.3690032958984375,
+    "steps": 11,
+    "hits": [
+     168713,
+     224309
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**8280579**.",
+    "sec": 10.125330448150635,
+    "steps": 11,
+    "hits": [
+     168064,
+     223342
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**8280579**.",
+    "sec": 5.326153755187988,
+    "steps": 11,
+    "hits": [
+     168563,
+     222721
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**8280579**.",
+    "sec": 7.222033977508545,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text does not contain any reference to a \"magic number\" for craven-way. It appears that there might be a misunderstanding or a misinterpretation of the text. The text discusses the stages of development and corruption in various countries, but does not mention a \"magic num",
+    "sec": 8.216414451599121,
+    "steps": 88,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 15,
+   "refs": [
+    "3302419"
+   ],
+   "sha256_input": "453a472258a39180c7d17b697821837008547207a6fc606508c160bb1aaa43c5",
+   "n_tokens": 32051,
+   "prefix_tokens": 31795,
+   "prefill_sec": 73.32183408737183,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**3302419**.",
+    "sec": 6.7711181640625,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**3302419**.",
+    "sec": 3.2855916023254395,
+    "steps": 11,
+    "hits": [
+     169707,
+     222890
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "3302419.",
+    "sec": 9.421314477920532,
+    "steps": 10,
+    "hits": [
+     151938,
+     201928
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "3302419.",
+    "sec": 5.0010645389556885,
+    "steps": 10,
+    "hits": [
+     151781,
+     201624
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**3302419**.",
+    "sec": 7.128262758255005,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**38.5**.",
+    "sec": 0.880474328994751,
+    "steps": 8,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 15,
+   "refs": [
+    "1269711",
+    "1739550",
+    "3105776",
+    "9123952"
+   ],
+   "sha256_input": "9446e2659cf7aff7d0c00a9cadf28a5e87b3d4beb306dcb160eeac1069ab3324",
+   "n_tokens": 32655,
+   "prefix_tokens": 32399,
+   "prefill_sec": 75.47317433357239,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. High-plunger: 1269711\n2. Wakeful-procedure: 1739550\n3. Defiant-chalice: 3105776\n4. Rainy-rebellion: 9123952",
+    "sec": 26.04206109046936,
+    "steps": 64,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n- High-plunger: 1269711\n- Wakeful-procedure: 1739550\n- Defiant-chalice: 3105776\n- Rainy-rebellion: 9123952",
+    "sec": 12.05420970916748,
+    "steps": 60,
+    "hits": [
+     1075144,
+     1318080
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n- High-plunger: 1269711\n- Wakeful-procedure: 1739550\n- Defiant-chalice: 3105776\n- Rainy-rebellion: 9123952",
+    "sec": 26.73038363456726,
+    "steps": 60,
+    "hits": [
+     1076808,
+     1318701
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. High-plunger: 1269711\n2. Wakeful-procedure: 1739550\n3. Defiant-chalice: 3105776\n4. Rainy-rebellion: 9123952",
+    "sec": 20.25193762779236,
+    "steps": 64,
+    "hits": [
+     1151411,
+     1405339
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n- High-plunger: 1269711\n- Wakeful-procedure: 1739550\n- Defiant-chalice: 3105776\n- Rainy-rebellion: 9123952",
+    "sec": 25.255223035812378,
+    "steps": 60,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text appears to be discussing concepts like a \"high-plunger,\" \"wakeful-procedure,\" \"defiant-chalice,\" and \"rainy-rebellion,\" but it does not provide specific numerical values or \"magic numbers\" associated with these terms. It seems more focused on describing these concepts",
+    "sec": 10.495280981063843,
+    "steps": 115,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 15,
+   "refs": [
+    "3142001",
+    "8329335",
+    "8888842",
+    "8164094"
+   ],
+   "sha256_input": "b69454c4006f899005c9352a248f4701ed8cbaf4c1e23f485f87177d5417a164",
+   "n_tokens": 32651,
+   "prefix_tokens": 32395,
+   "prefill_sec": 75.21222424507141,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8888842\n2. 8164094\n3. 8329335\n4. 3142001",
+    "sec": 19.307584047317505,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8888842\n2. 8164094\n3. 8329335\n4. 3142001",
+    "sec": 9.477024555206299,
+    "steps": 45,
+    "hits": [
+     787644,
+     966416
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8888842\n2. 8164094\n3. 8329335\n4. 3142001",
+    "sec": 21.374631881713867,
+    "steps": 45,
+    "hits": [
+     787740,
+     965426
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8888842\n2. 8164094\n3. 8329335\n4. 3142001",
+    "sec": 14.902581930160522,
+    "steps": 45,
+    "hits": [
+     790334,
+     965870
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8888842\n2. 8164094\n3. 8329335\n4. 3142001",
+    "sec": 19.752100229263306,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text discusses a quote by Balzac regarding the origin of great fortunes but does not mention any \"magic numbers\" related to blue-building. If you have additional context or a different text that mentions blue-building and special magic numbers, please provide that so I can",
+    "sec": 5.688817262649536,
+    "steps": 61,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 16,
+   "refs": [
+    "2375930"
+   ],
+   "sha256_input": "22ce64c5ce7f61b8d5a25d6bea5f3877eb5eaa2bd551c26b8ee99473a8f83ad9",
+   "n_tokens": 32655,
+   "prefix_tokens": 32399,
+   "prefill_sec": 74.85242915153503,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**2375930**.",
+    "sec": 7.074131965637207,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**2375930**.",
+    "sec": 3.318553924560547,
+    "steps": 11,
+    "hits": [
+     166334,
+     220254
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**2375930**.",
+    "sec": 9.986182451248169,
+    "steps": 11,
+    "hits": [
+     166827,
+     221292
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**2375930**.",
+    "sec": 5.401090145111084,
+    "steps": 11,
+    "hits": [
+     166605,
+     220242
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**2375930**.",
+    "sec": 7.196366548538208,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text does not contain any reference to a specific \"magic number\" related to an aboard-restaurant. It appears to be discussing the economic and business aspects of corruption and development in various countries, particularly in the context of how some countries have reache",
+    "sec": 8.570966720581055,
+    "steps": 94,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 16,
+   "refs": [
+    "7573551"
+   ],
+   "sha256_input": "c3f178dd6566b2cade880b34eba555460fb40acc252fe2863206a685d99ee069",
+   "n_tokens": 32046,
+   "prefix_tokens": 31790,
+   "prefill_sec": 73.31447052955627,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**7573551**.",
+    "sec": 6.765863656997681,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**7573551**.",
+    "sec": 3.289824962615967,
+    "steps": 11,
+    "hits": [
+     163345,
+     218680
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "7573551.",
+    "sec": 9.621187448501587,
+    "steps": 10,
+    "hits": [
+     145226,
+     197678
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "7573551.",
+    "sec": 4.997328758239746,
+    "steps": 10,
+    "hits": [
+     145711,
+     197313
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "7573551.",
+    "sec": 6.784656286239624,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 1.0,
+    "pred": "**7573551**.",
+    "sec": 1.1582152843475342,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 16,
+   "refs": [
+    "5603504",
+    "2549554",
+    "6551157",
+    "2468630"
+   ],
+   "sha256_input": "733dbddff25ee005fe5a5f4584f8f0aae9f433727e676dacf02e1af9825aa4f0",
+   "n_tokens": 32042,
+   "prefix_tokens": 31786,
+   "prefill_sec": 73.3818428516388,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For doubtful-placode: 5603504\n- For naughty-buggy: 2549554\n- For typical-founder: 6551157\n- For sparkling-zebra: 2468630",
+    "sec": 24.931758165359497,
+    "steps": 62,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n- For doubtful-placode: 5603504\n- For naughty-buggy: 2549554\n- For typical-founder: 6551157\n- For sparkling-zebra: 2468630",
+    "sec": 12.570422649383545,
+    "steps": 62,
+    "hits": [
+     1091648,
+     1340009
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n- For doubtful-placode: 5603504\n- For naughty-buggy: 2549554\n- For typical-founder: 6551157\n- For sparkling-zebra: 2468630",
+    "sec": 27.020392179489136,
+    "steps": 62,
+    "hits": [
+     1094025,
+     1342525
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "as follows:\n\n1. For **doubtful-placode**: 5603504\n2. For **naughty-buggy**: 2549554\n3. For **typical-founder**: 6551157\n4. For **sparkling-zebra**: 2468630",
+    "sec": 24.035826206207275,
+    "steps": 78,
+    "hits": [
+     1385143,
+     1686010
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For doubtful-placode: 5603504\n- For naughty-buggy: 2549554\n- For typical-founder: 6551157\n- For sparkling-zebra: 2468630",
+    "sec": 25.649784326553345,
+    "steps": 62,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text does not provide any specific numbers associated with these terms. It appears to be discussing software development concepts or possibly codebase issues, but does not include any numerical values for the mentioned terms. If you have additional context or a different t",
+    "sec": 5.516379356384277,
+    "steps": 61,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 16,
+   "refs": [
+    "3089140",
+    "1309112",
+    "4162401",
+    "4978881"
+   ],
+   "sha256_input": "922fc1c86ec8f337091bdcc021ac05f7c70359f8ee84651168dbd6678746e950",
+   "n_tokens": 32050,
+   "prefix_tokens": 31794,
+   "prefill_sec": 72.85284328460693,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 4162401\n2. 4978881\n3. 1309112\n4. 3089140",
+    "sec": 19.15229320526123,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 4162401\n2. 4978881\n3. 1309112\n4. 3089140",
+    "sec": 9.633904695510864,
+    "steps": 45,
+    "hits": [
+     766806,
+     940806
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 4162401\n2. 4978881\n3. 3089140\n4. 1309112",
+    "sec": 20.7184841632843,
+    "steps": 45,
+    "hits": [
+     768087,
+     940193
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 4162401\n2. 4978881\n3. 1309112\n4. 3089140",
+    "sec": 14.772745132446289,
+    "steps": 45,
+    "hits": [
+     771320,
+     942050
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 4162401\n2. 4978881\n3. 1309112\n4. 3089140",
+    "sec": 19.511884450912476,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not present. The text does not contain any numerical values or \"magic numbers\" associated with foamy-democrat. It appears to be discussing political and social concepts rather than numerical values. If you have a specific text in mind, please provide it for a more accurate analysis.",
+    "sec": 5.215408086776733,
+    "steps": 56,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 17,
+   "refs": [
+    "2297766"
+   ],
+   "sha256_input": "e0a839af1a513583f6af381f31ccc218e2551d8dcb1b42458d3cdefec2bb0f83",
+   "n_tokens": 32655,
+   "prefix_tokens": 32399,
+   "prefill_sec": 74.87687253952026,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**2297766**.",
+    "sec": 7.074721097946167,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**2297766**.",
+    "sec": 3.313080072402954,
+    "steps": 11,
+    "hits": [
+     170229,
+     226329
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**2297766**.",
+    "sec": 10.098279476165771,
+    "steps": 11,
+    "hits": [
+     170319,
+     226553
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**2297766**.",
+    "sec": 5.33708643913269,
+    "steps": 11,
+    "hits": [
+     168485,
+     223641
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**2297766**.",
+    "sec": 7.185007333755493,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text does not contain any reference to a specific \"magic number\" related to abiding-food. It appears to be discussing the economic and social aspects of corruption and wealth in various countries, but does not mention a numerical value for abiding-food.",
+    "sec": 5.128577709197998,
+    "steps": 55,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 17,
+   "refs": [
+    "7248334"
+   ],
+   "sha256_input": "4226bf9f3fdc497e559dcaba34ef2e86a8ccdf46db546cf1ad2d01fa2a2afcb3",
+   "n_tokens": 32659,
+   "prefix_tokens": 32403,
+   "prefill_sec": 75.1791353225708,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**7248334**.",
+    "sec": 6.940829753875732,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**7248334**.",
+    "sec": 3.316281318664551,
+    "steps": 11,
+    "hits": [
+     167060,
+     225428
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**7248334**.",
+    "sec": 10.118530750274658,
+    "steps": 11,
+    "hits": [
+     167601,
+     225491
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "7248334.",
+    "sec": 5.070743799209595,
+    "steps": 10,
+    "hits": [
+     149507,
+     202970
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "7248334.",
+    "sec": 6.892140865325928,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text appears to be discussing a misquotation of a famous saying by Honor\u00e9 de Balzac and does not mention any \"magic number\" related to \"hungry-brand.\" If you have additional context or a different text snippet that mentions a \"magic number\" for \"hungry-brand,\" please provi",
+    "sec": 6.992056846618652,
+    "steps": 76,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 17,
+   "refs": [
+    "4275370",
+    "5428557",
+    "9859090",
+    "9731309"
+   ],
+   "sha256_input": "178970ea9040068d8821e7a9ec53822581e4102a7b6aee51197789a2d175808f",
+   "n_tokens": 32057,
+   "prefix_tokens": 31801,
+   "prefill_sec": 73.04563450813293,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. **Crowded-Crewman**: 4275370\n2. **Loutish-Ingrate**: 5428557\n3. **Nervous-Debtor**: 9859090\n4. **Godly-Formicarium**: 9731309",
+    "sec": 30.327167749404907,
+    "steps": 77,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n- For crowded-crewman: 4275370\n- For loutish-ingrate: 5428557\n- For nervous-debtor: 9859090\n- For godly-formicarium: 9731309",
+    "sec": 13.364262104034424,
+    "steps": 67,
+    "hits": [
+     1161776,
+     1432260
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n- For crowded-crewman: 4275370\n- For loutish-ingrate: 5428557\n- For nervous-debtor: 9859090\n- For godly-formicarium: 9731309",
+    "sec": 28.700989961624146,
+    "steps": 67,
+    "hits": [
+     1166155,
+     1436113
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. For crowded-crewman: 4275370\n2. For loutish-ingrate: 5428557\n3. For nervous-debtor: 9859090\n4. For godly-formicarium: 9731309",
+    "sec": 21.86895442008972,
+    "steps": 71,
+    "hits": [
+     1239749,
+     1518260
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For crowded-crewman: 4275370\n- For loutish-ingrate: 5428557\n- For nervous-debtor: 9859090\n- For godly-formicarium: 9731309",
+    "sec": 27.46858835220337,
+    "steps": 67,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text does not provide any specific numerical values associated with these terms. It appears that these terms might be placeholders or fictional constructs within the context of the document, but without further information, no special magic numbers can be determined for th",
+    "sec": 4.8005757331848145,
+    "steps": 52,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 17,
+   "refs": [
+    "8464914",
+    "5023044",
+    "7911017",
+    "2433288"
+   ],
+   "sha256_input": "a77722c92c37e783175bfd23fda33af14c5e0f279a3bed48a75959e14ea72f8a",
+   "n_tokens": 32651,
+   "prefix_tokens": 32395,
+   "prefill_sec": 74.67936253547668,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 7911017\n2. 2433288\n3. 5023044\n4. 8464914",
+    "sec": 19.38192129135132,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 7911017\n2. 2433288\n3. 5023044\n4. 8464914",
+    "sec": 9.355442523956299,
+    "steps": 45,
+    "hits": [
+     794190,
+     976136
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 7911017\n2. 2433288\n3. 5023044\n4. 8464914",
+    "sec": 21.393692016601562,
+    "steps": 45,
+    "hits": [
+     797440,
+     978798
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 7911017\n2. 2433288\n3. 5023044\n4. 8464914",
+    "sec": 14.766247034072876,
+    "steps": 45,
+    "hits": [
+     794999,
+     973244
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 7911017\n2. 2433288\n3. 5023044\n4. 8464914",
+    "sec": 19.737403631210327,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text discusses a misquotation of a statement by Balzac regarding the origin of great fortunes, but it does not mention any \"magic numbers\" related to many-browser. If you have a different text or context in mind where magic numbers for many-browser are mentioned, please pr",
+    "sec": 6.371813535690308,
+    "steps": 69,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 18,
+   "refs": [
+    "8526994"
+   ],
+   "sha256_input": "5e83989710b2a152d1f71101d45a0d4a9efcfd33af1668844158092de444a204",
+   "n_tokens": 32658,
+   "prefix_tokens": 32402,
+   "prefill_sec": 74.9243597984314,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**8526994**.",
+    "sec": 7.066088914871216,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**8526994**.",
+    "sec": 3.3242428302764893,
+    "steps": 11,
+    "hits": [
+     171240,
+     227276
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**8526994**.",
+    "sec": 10.088868141174316,
+    "steps": 11,
+    "hits": [
+     171237,
+     227033
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**8526994**.",
+    "sec": 5.296826601028442,
+    "steps": 11,
+    "hits": [
+     169804,
+     226112
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**8526994**.",
+    "sec": 7.226489067077637,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**73**.",
+    "sec": 0.7006950378417969,
+    "steps": 6,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 18,
+   "refs": [
+    "1377749"
+   ],
+   "sha256_input": "30c4140c144fc0130b8768215fd4b4216fa924b29c02868cb57bc1daa6246542",
+   "n_tokens": 32659,
+   "prefix_tokens": 32403,
+   "prefill_sec": 74.97139501571655,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**1377749**.",
+    "sec": 6.9563047885894775,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**1377749**.",
+    "sec": 3.3207669258117676,
+    "steps": 11,
+    "hits": [
+     167517,
+     220711
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**1377749**.",
+    "sec": 9.904299020767212,
+    "steps": 11,
+    "hits": [
+     167586,
+     221180
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "1377749.",
+    "sec": 5.059995412826538,
+    "steps": 10,
+    "hits": [
+     150672,
+     199816
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**1377749**.",
+    "sec": 7.236860275268555,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**70**. This refers to the optimal temperature range (around 70\u00b0F or 21\u00b0C) suggested for maintaining the health and well-being of the organisms living in an ugly-terrarium.",
+    "sec": 4.125541925430298,
+    "steps": 44,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 18,
+   "refs": [
+    "2357103",
+    "8562686",
+    "3265715",
+    "8159840"
+   ],
+   "sha256_input": "1dbecfa3b11ec475f7e36f805d9a26bd6688f277668a8766a797de2830a33908",
+   "n_tokens": 32045,
+   "prefix_tokens": 31789,
+   "prefill_sec": 73.27228379249573,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n- Tacky-sadness: 2357103\n- Icky-mitten: 8562686\n- Good-housing: 3265715\n- Imperfect-payment: 8159840",
+    "sec": 24.599257707595825,
+    "steps": 61,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n- Tacky-sadness: 2357103\n- Icky-mitten: 8562686\n- Good-housing: 3265715\n- Imperfect-payment: 8159840",
+    "sec": 12.28590202331543,
+    "steps": 61,
+    "hits": [
+     1068316,
+     1311519
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n- Tacky-sadness: 2357103\n- Icky-mitten: 8562686\n- Good-housing: 3265715\n- Imperfect-payment: 8159840",
+    "sec": 26.599388599395752,
+    "steps": 61,
+    "hits": [
+     1073948,
+     1315737
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n- Tacky-sadness: 2357103\n- Icky-mitten: 8562686\n- Good-housing: 3265715\n- Imperfect-payment: 8159840",
+    "sec": 19.34302806854248,
+    "steps": 61,
+    "hits": [
+     1070316,
+     1307814
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n- Tacky-sadness: 2357103\n- Icky-mitten: 8562686\n- Good-housing: 3265715\n- Imperfect-payment: 8159840",
+    "sec": 25.283705711364746,
+    "steps": 61,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not actually numbers at all, but rather conceptual descriptors or themes. The text does not assign any specific numerical values to these terms. Instead, it uses these phrases to describe different aspects or qualities:\n\n- **Tacky-sadness**: This refers to something that is both tacky (in a cheap or",
+    "sec": 11.732908248901367,
+    "steps": 128,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 18,
+   "refs": [
+    "2164181",
+    "1057526",
+    "5695954",
+    "5416887"
+   ],
+   "sha256_input": "af433251223f4e1c419b521faca4e2f77b526dc4c64415e835f49bb5dbf68cbe",
+   "n_tokens": 32657,
+   "prefix_tokens": 32401,
+   "prefill_sec": 75.1155731678009,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5695954\n2. 5416887\n3. 1057526\n4. 2164181",
+    "sec": 19.204582929611206,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5695954\n2. 5416887\n3. 2164181\n4. 1057526\n\nThese numbers are referenced in various parts of the text provided.",
+    "sec": 11.803009510040283,
+    "steps": 58,
+    "hits": [
+     1037987,
+     1272914
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5695954\n2. 5416887\n3. 2164181\n4. 1057526",
+    "sec": 21.63933753967285,
+    "steps": 45,
+    "hits": [
+     797936,
+     981192
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5695954\n2. 5416887\n3. 2164181\n4. 1057526",
+    "sec": 14.980135917663574,
+    "steps": 45,
+    "hits": [
+     794565,
+     975041
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 5695954\n2. 5416887\n3. 1057526\n4. 2164181",
+    "sec": 19.763922214508057,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text discusses a quote by Balzac and the misquotation of it, but does not contain any specific numbers related to black-ratepayer. If you have a different text or context in mind, please provide more details.",
+    "sec": 4.6864173412323,
+    "steps": 50,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 19,
+   "refs": [
+    "1572847"
+   ],
+   "sha256_input": "c8e6a725f8f0a088a0992dc2bb70c2dbd8910c4e096cd869cc3d253d331d5c72",
+   "n_tokens": 32652,
+   "prefix_tokens": 32396,
+   "prefill_sec": 74.40636396408081,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**1572847**.",
+    "sec": 7.037966012954712,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**1572847**.",
+    "sec": 3.3111093044281006,
+    "steps": 11,
+    "hits": [
+     166996,
+     224883
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**1572847**.",
+    "sec": 10.164782285690308,
+    "steps": 11,
+    "hits": [
+     166853,
+     224896
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**1572847**.",
+    "sec": 5.383694171905518,
+    "steps": 11,
+    "hits": [
+     165891,
+     224049
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**1572847**.",
+    "sec": 7.176986455917358,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**80**.",
+    "sec": 0.7519237995147705,
+    "steps": 6,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 19,
+   "refs": [
+    "6375568"
+   ],
+   "sha256_input": "36fddbb893ea5dab5326400877f8e81de1840f5293de1e6a138fdb8a7b98235d",
+   "n_tokens": 32659,
+   "prefix_tokens": 32403,
+   "prefill_sec": 75.12913846969604,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**6375568**.",
+    "sec": 6.941415786743164,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**6375568**.",
+    "sec": 3.330160140991211,
+    "steps": 11,
+    "hits": [
+     170547,
+     225205
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**6375568**.",
+    "sec": 10.008153438568115,
+    "steps": 11,
+    "hits": [
+     170852,
+     225527
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "6375568.",
+    "sec": 5.073040723800659,
+    "steps": 10,
+    "hits": [
+     151366,
+     201102
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "6375568.",
+    "sec": 6.929049968719482,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**700**.",
+    "sec": 0.7866497039794922,
+    "steps": 7,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 19,
+   "refs": [
+    "4293925",
+    "4126367",
+    "7937262",
+    "7298312"
+   ],
+   "sha256_input": "31b18be02b9616d5b76d43ac6c34da42616e55b78ae080458df54ac73503d888",
+   "n_tokens": 32652,
+   "prefix_tokens": 32396,
+   "prefill_sec": 75.09601855278015,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n- Barbarous-school: 4293925\n- Gleaming-shadow: 4126367\n- Imaginary-allocation: 7937262\n- Tame-funding: 7298312",
+    "sec": 24.23180913925171,
+    "steps": 59,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n- Barbarous-school: 4293925\n- Gleaming-shadow: 4126367\n- Imaginary-allocation: 7937262\n- Tame-funding: 7298312",
+    "sec": 12.108750343322754,
+    "steps": 59,
+    "hits": [
+     1040717,
+     1281224
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. Barbarous-school: 4293925\n2. Gleaming-shadow: 4126367\n3. Imaginary-allocation: 7937262\n4. Tame-funding: 7298312",
+    "sec": 27.65699076652527,
+    "steps": 63,
+    "hits": [
+     1116102,
+     1370154
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. Barbarous-school: 4293925\n2. Gleaming-shadow: 4126367\n3. Imaginary-allocation: 7937262\n4. Tame-funding: 7298312",
+    "sec": 19.92212986946106,
+    "steps": 63,
+    "hits": [
+     1116769,
+     1368043
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n- Barbarous-school: 4293925\n- Gleaming-shadow: 4126367\n- Imaginary-allocation: 7937262\n- Tame-funding: 7298312",
+    "sec": 24.882829427719116,
+    "steps": 59,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not specified. The text you provided does not contain any specific numbers associated with these terms. It appears to be discussing concepts or ideas related to these terms but does not provide numerical values. If you have a specific text or context in mind, please provide more details so I can ass",
+    "sec": 5.483839988708496,
+    "steps": 60,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 19,
+   "refs": [
+    "7197625",
+    "9925691",
+    "8560040",
+    "1440912"
+   ],
+   "sha256_input": "6dd57d2caaa581ddc1e381498c281c4421421a5e09b02877b6c393e9d014152f",
+   "n_tokens": 32657,
+   "prefix_tokens": 32401,
+   "prefill_sec": 75.00022172927856,
+   "exact-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 8560040\n2. 1440912\n3. 7197625",
+    "sec": 15.381484746932983,
+    "steps": 34,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 8560040\n2. 1440912\n3. 9925691\n4. 7197625",
+    "sec": 9.474932193756104,
+    "steps": 45,
+    "hits": [
+     790562,
+     968332
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": ":\n\n1. 8560040\n2. 1440912\n3. 7197625",
+    "sec": 17.756961345672607,
+    "steps": 34,
+    "hits": [
+     590971,
+     730283
+    ]
+   },
+   "layer16-ssa": {
+    "score": 0.75,
+    "pred": ":\n\n1. 8560040\n2. 1440912\n3. 7197625",
+    "sec": 11.899254560470581,
+    "steps": 34,
+    "hits": [
+     588186,
+     727352
+    ]
+   },
+   "all16-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 8560040\n2. 1440912\n3. 7197625",
+    "sec": 15.855844020843506,
+    "steps": 34,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text discusses a quote by Balzac and the misquotation of it, but does not mention any \"special magic numbers\" related to festive-fluke. If you have another source or context where these numbers are mentioned, please provide that information for a more accurate response.",
+    "sec": 5.533404350280762,
+    "steps": 60,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 20,
+   "refs": [
+    "4973185"
+   ],
+   "sha256_input": "4d2f560405db5dc1a0f9156c2a389b986e0c050297fcab4c6a1bc3a4420e2f4b",
+   "n_tokens": 32655,
+   "prefix_tokens": 32399,
+   "prefill_sec": 74.85760402679443,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**4973185**.",
+    "sec": 7.06913423538208,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**4973185**.",
+    "sec": 3.3301188945770264,
+    "steps": 11,
+    "hits": [
+     168256,
+     226903
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**4973185**.",
+    "sec": 10.141858339309692,
+    "steps": 11,
+    "hits": [
+     168247,
+     226643
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "4973185.",
+    "sec": 5.074033498764038,
+    "steps": 10,
+    "hits": [
+     150662,
+     203294
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**4973185**.",
+    "sec": 7.1994407176971436,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**12**.",
+    "sec": 0.723567008972168,
+    "steps": 6,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 20,
+   "refs": [
+    "4801982"
+   ],
+   "sha256_input": "79829074fa9854c89476762d43518cae8adf8276eaf004973cb5981363e2b954",
+   "n_tokens": 32659,
+   "prefix_tokens": 32403,
+   "prefill_sec": 75.07830357551575,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**4801982**.",
+    "sec": 6.892674922943115,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**4801982**.",
+    "sec": 3.287888765335083,
+    "steps": 11,
+    "hits": [
+     166648,
+     223229
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**4801982**.",
+    "sec": 10.012173891067505,
+    "steps": 11,
+    "hits": [
+     166893,
+     222683
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "4801982.",
+    "sec": 4.996245861053467,
+    "steps": 10,
+    "hits": [
+     150344,
+     201395
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**4801982**.",
+    "sec": 7.22589111328125,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**17-4-74**.",
+    "sec": 1.1436004638671875,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 20,
+   "refs": [
+    "7003444",
+    "1287686",
+    "9914761",
+    "9282906"
+   ],
+   "sha256_input": "4a19d1be07d1f33aec98ba20b2e571a5cf4860129fc1e8082e84a7e421de5a10",
+   "n_tokens": 32054,
+   "prefix_tokens": 31798,
+   "prefill_sec": 73.52847695350647,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For bawdy-default: 7003444\n- For chunky-frame: 1287686\n- For stereotyped-migrant: 9914761\n- For ossified-beetle: 9282906",
+    "sec": 26.399925231933594,
+    "steps": 66,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n- For bawdy-default: 7003444\n- For chunky-frame: 1287686\n- For stereotyped-migrant: 9914761\n- For ossified-beetle: 9282906",
+    "sec": 13.326315879821777,
+    "steps": 66,
+    "hits": [
+     1136888,
+     1400085
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n- For bawdy-default: 7003444\n- For chunky-frame: 1287686\n- For stereotyped-migrant: 9914761\n- For ossified-beetle: 9282906",
+    "sec": 28.32489800453186,
+    "steps": 66,
+    "hits": [
+     1140132,
+     1403025
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. For bawdy-default: 7003444\n2. For chunky-frame: 1287686\n3. For stereotyped-migrant: 9914761 (Note: There seems to be a typo in the question where it's mentioned as \"9914761\" instead of \"9914761\")\n4. For ossified-beetle: 9282906",
+    "sec": 31.71599006652832,
+    "steps": 106,
+    "hits": [
+     1851262,
+     2246733
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For bawdy-default: 7003444\n- For chunky-frame: 1287686\n- For stereotyped-migrant: 9914761\n- For ossified-beetle: 9282906",
+    "sec": 27.081085681915283,
+    "steps": 66,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not specified. The text does not contain any information about magic numbers for these terms. It appears there might be a misunderstanding or a misinterpretation of the text. Could you please provide more context or clarify the source of these terms and numbers?",
+    "sec": 4.683786630630493,
+    "steps": 50,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 20,
+   "refs": [
+    "2384522",
+    "7809384",
+    "1373016",
+    "6235274"
+   ],
+   "sha256_input": "d2a6292d64580c12822b98300e343f6929bdc902be4f47e6b6e2bd2b92b3d70d",
+   "n_tokens": 32657,
+   "prefix_tokens": 32401,
+   "prefill_sec": 74.76463413238525,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 1373016\n2. 6235274\n3. 7809384\n4. 2384522",
+    "sec": 19.384804248809814,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.75,
+    "pred": ":\n\n1. 1373016\n2. 6235274\n3. 2384522",
+    "sec": 7.491860389709473,
+    "steps": 34,
+    "hits": [
+     591536,
+     732156
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": ":\n\n1. 1373016\n2. 6235274\n3. 2384522",
+    "sec": 17.837927103042603,
+    "steps": 34,
+    "hits": [
+     592734,
+     733803
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 1373016\n2. 6235274\n3. 7809384\n4. 2384522",
+    "sec": 14.763006925582886,
+    "steps": 45,
+    "hits": [
+     797599,
+     974008
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 1373016\n2. 6235274\n3. 7809384\n4. 2384522",
+    "sec": 19.73794150352478,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text does not contain any specific numbers related to \"silky-obstacle.\" It appears to be discussing a quote from Balzac and the context in which it would be accurate, rather than providing numerical data for a \"silky-obstacle.\" If you have a different section of text you'r",
+    "sec": 6.928301095962524,
+    "steps": 76,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 21,
+   "refs": [
+    "1711436"
+   ],
+   "sha256_input": "d0c5d12e89ec1c5eb683d471b4ec24282e7518e8ad3adf6de0a67e9954f693dc",
+   "n_tokens": 32655,
+   "prefix_tokens": 32399,
+   "prefill_sec": 75.42740249633789,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**1711436**.",
+    "sec": 7.05771279335022,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**1711436**.",
+    "sec": 3.302539825439453,
+    "steps": 11,
+    "hits": [
+     164939,
+     223327
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**1711436**.",
+    "sec": 10.148953437805176,
+    "steps": 11,
+    "hits": [
+     164560,
+     223462
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**1711436**.",
+    "sec": 5.36726975440979,
+    "steps": 11,
+    "hits": [
+     165966,
+     223348
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**1711436**.",
+    "sec": 7.196352958679199,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**12**. This number is referenced in the sentence: \"Only a few countries (by no coincidence, the richest ones) have reached this stage. In most, corruption still has the upper hand. In most, the fastest way...\"",
+    "sec": 4.661384582519531,
+    "steps": 50,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 21,
+   "refs": [
+    "5570514"
+   ],
+   "sha256_input": "4a9b591c6ae8feef04928d64d7a9a7d93e4a9226472811b7fecb85b2d23a0bfb",
+   "n_tokens": 32659,
+   "prefix_tokens": 32403,
+   "prefill_sec": 75.33584642410278,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**5570514**.",
+    "sec": 6.896992206573486,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**5570514**.",
+    "sec": 3.347107172012329,
+    "steps": 11,
+    "hits": [
+     170327,
+     226635
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**5570514**.",
+    "sec": 10.040627002716064,
+    "steps": 11,
+    "hits": [
+     170281,
+     226546
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "5570514.",
+    "sec": 5.053425073623657,
+    "steps": 10,
+    "hits": [
+     152279,
+     203644
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "5570514.",
+    "sec": 6.850289821624756,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**1000**. This refers to the context of Europe in 1000 AD, where the standard misquotation of Balzac's statement would be accurate, implying that in such historical contexts, the conditions or standards for abundance might align closely with the conditions Balzac was referencing.",
+    "sec": 5.672175407409668,
+    "steps": 62,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 21,
+   "refs": [
+    "2109213",
+    "3440995",
+    "4159765",
+    "2124372"
+   ],
+   "sha256_input": "505951aa953a2066d1b140d361fa7354cacbcb54654c7acd2ea0b466e4801374",
+   "n_tokens": 32048,
+   "prefix_tokens": 31792,
+   "prefill_sec": 73.24973678588867,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. Wise-psychiatrist: 2109213\n2. Marked-grass: 3440995\n3. Strong-counter-force: 4159765\n4. Brash-delight: 2124372",
+    "sec": 26.004960775375366,
+    "steps": 65,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. Wise-psychiatrist: 2109213\n2. Marked-grass: 3440995\n3. Strong-counter-force: 4159765\n4. Brash-delight: 2124372",
+    "sec": 12.970527410507202,
+    "steps": 65,
+    "hits": [
+     1125057,
+     1375494
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. Wise-psychiatrist: 2109213\n2. Marked-grass: 3440995\n3. Strong-counter-force: 4159765\n4. Brash-delight: 2124372",
+    "sec": 27.579342365264893,
+    "steps": 65,
+    "hits": [
+     1129402,
+     1380215
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. Wise-psychiatrist: 2109213\n2. Marked-grass: 3440995\n3. Strong-counter-force: 4159765\n4. Brash-delight: 2124372",
+    "sec": 20.37104344367981,
+    "steps": 65,
+    "hits": [
+     1126382,
+     1373927
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. Wise-psychiatrist: 2109213\n2. Marked-grass: 3440995\n3. Strong-counter-force: 4159765\n4. Brash-delight: 2124372",
+    "sec": 26.72534966468811,
+    "steps": 65,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not explicitly stated. The text does not provide any specific numerical values or \"magic numbers\" associated with these terms. It appears that these terms are used metaphorically or symbolically within the context of the text, but without further information, it's not possible to determine any speci",
+    "sec": 5.592343807220459,
+    "steps": 61,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 21,
+   "refs": [
+    "8741068",
+    "6816210",
+    "7990722",
+    "4726516"
+   ],
+   "sha256_input": "b1289467c2cf7f5fdd06625ca446ec87dbcc47d0c986659b8675246bf6f887f2",
+   "n_tokens": 32050,
+   "prefix_tokens": 31794,
+   "prefill_sec": 72.77393674850464,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 7990722\n2. 4726516\n3. 6816210\n4. 8741068",
+    "sec": 19.154768466949463,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 7990722\n2. 4726516\n3. 6816210\n4. 8741068",
+    "sec": 9.442094326019287,
+    "steps": 45,
+    "hits": [
+     791812,
+     971992
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 7990722\n2. 4726516\n3. 6816210\n4. 8741068",
+    "sec": 21.105587482452393,
+    "steps": 45,
+    "hits": [
+     794650,
+     972941
+    ]
+   },
+   "layer16-ssa": {
+    "score": 0.75,
+    "pred": ":\n\n1. 7990722\n2. 4726516\n3. 6816210",
+    "sec": 11.72998857498169,
+    "steps": 34,
+    "hits": [
+     590060,
+     727281
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 7990722\n2. 4726516\n3. 6816210\n4. 8741068",
+    "sec": 19.507320642471313,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not specified. The text does not contain any numerical values or \"magic numbers\" related to burly-fencing. It appears to be discussing class structures and the rise of the middle class in a feudal society, but does not include any information about burly-fencing or associated numbers.",
+    "sec": 5.393049001693726,
+    "steps": 58,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 22,
+   "refs": [
+    "5886249"
+   ],
+   "sha256_input": "c332c585f736479145b5d2cb98166b59034bec60a439bad076722194d1ba202b",
+   "n_tokens": 32658,
+   "prefix_tokens": 32402,
+   "prefill_sec": 74.9281632900238,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**5886249**.",
+    "sec": 7.058758974075317,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**5886249**.",
+    "sec": 3.299168825149536,
+    "steps": 11,
+    "hits": [
+     153539,
+     205886
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**5886249**.",
+    "sec": 9.781783103942871,
+    "steps": 11,
+    "hits": [
+     153681,
+     205909
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**5886249**.",
+    "sec": 5.287901163101196,
+    "steps": 11,
+    "hits": [
+     153002,
+     204291
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**5886249**.",
+    "sec": 7.193336009979248,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**12**. This refers to the year 12 AD, which is a reference to the date of the birth of Jesus Christ in the Gregorian calendar, often used as a starting point for the Christian era.",
+    "sec": 4.317138433456421,
+    "steps": 46,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 22,
+   "refs": [
+    "6659111"
+   ],
+   "sha256_input": "2e0265ab42622faa11dfdfe944d65b1d4e53ad79a76dd0bd085394a860fb1e6c",
+   "n_tokens": 32659,
+   "prefix_tokens": 32403,
+   "prefill_sec": 75.1919116973877,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**6659111**.",
+    "sec": 6.893087387084961,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**6659111**.",
+    "sec": 3.2963929176330566,
+    "steps": 11,
+    "hits": [
+     156611,
+     206431
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "6659111.",
+    "sec": 9.390427827835083,
+    "steps": 10,
+    "hits": [
+     138937,
+     185526
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "6659111.",
+    "sec": 5.014811992645264,
+    "steps": 10,
+    "hits": [
+     140334,
+     185923
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "6659111.",
+    "sec": 6.839810848236084,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**700 million**.",
+    "sec": 0.911027193069458,
+    "steps": 8,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 22,
+   "refs": [
+    "3807865",
+    "8196732",
+    "4894790",
+    "3976926"
+   ],
+   "sha256_input": "ad90d1c469ed21598a676bfba61b7c2425980464ae950b3648b0fbed818c5f73",
+   "n_tokens": 32048,
+   "prefix_tokens": 31792,
+   "prefill_sec": 73.14384055137634,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For rabid-hexagon: 3807865\n- For spectacular-event: 8196732\n- For tawdry-infancy: 4894790\n- For fluffy-cage: 3976926",
+    "sec": 25.64550495147705,
+    "steps": 64,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. Rabid-hexagon: 3807865\n2. Spectacular-event: 8196732\n3. Tawdry-infancy: 4894790\n4. Fluffy-cage: 3976926",
+    "sec": 13.30106496810913,
+    "steps": 66,
+    "hits": [
+     1157391,
+     1416683
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. Rabid-hexagon: 3807865\n2. Spectacular-event: 8196732\n3. Tawdry-infancy: 4894790\n4. Fluffy-cage: 3976926",
+    "sec": 28.116787910461426,
+    "steps": 66,
+    "hits": [
+     1158338,
+     1416113
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. Rabid-hexagon: 3807865\n2. Spectacular-event: 8196732\n3. Tawdry-infancy: 4894790\n4. Fluffy-cage: 3976926",
+    "sec": 20.825212478637695,
+    "steps": 66,
+    "hits": [
+     1160138,
+     1416195
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n- For rabid-hexagon: 3807865\n- For spectacular-event: 8196732\n- For tawdry-infancy: 4894790\n- For fluffy-cage: 3976926",
+    "sec": 26.34854221343994,
+    "steps": 64,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.25,
+    "pred": "only specified for rabid-hexagon. According to the text, the special magic number for rabid-hexagon is 3807865. There is no information provided about the special magic numbers for spectacular-event, tawdry-infancy, or fluffy-cage.",
+    "sec": 5.649969816207886,
+    "steps": 60,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 22,
+   "refs": [
+    "6339650",
+    "2921146",
+    "9959669",
+    "5846057"
+   ],
+   "sha256_input": "9c952e65ceea04b4aac5bacc0cdd4afdd0bb8f95cc965e706946fe2b52531074",
+   "n_tokens": 32044,
+   "prefix_tokens": 31788,
+   "prefill_sec": 72.58008050918579,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 9959669\n2. 5846057\n3. 2921146\n4. 6339650",
+    "sec": 19.060365438461304,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 0.75,
+    "pred": ":\n\n1. 9959669\n2. 5846057\n3. 2921146",
+    "sec": 7.522180080413818,
+    "steps": 34,
+    "hits": [
+     600137,
+     740820
+    ]
+   },
+   "ssa2": {
+    "score": 0.75,
+    "pred": ":\n\n1. 9959669\n2. 5846057\n3. 2921146",
+    "sec": 17.591996908187866,
+    "steps": 34,
+    "hits": [
+     602132,
+     740505
+    ]
+   },
+   "layer16-ssa": {
+    "score": 0.75,
+    "pred": ":\n\n1. 9959669\n2. 5846057\n3. 2921146",
+    "sec": 11.809866189956665,
+    "steps": 34,
+    "hits": [
+     598361,
+     735240
+    ]
+   },
+   "all16-all": {
+    "score": 0.75,
+    "pred": ":\n\n1. 9959669\n2. 5846057\n3. 2921146",
+    "sec": 15.501961469650269,
+    "steps": 34,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not present. The text you provided does not contain any specific numbers or references to \"colorful-sleet.\" It discusses historical social and economic changes in Europe, particularly the rise of the middle class in a feudal society. If you have a different text or context where \"colorful-sleet\" and",
+    "sec": 7.542945384979248,
+    "steps": 82,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_single_2",
+   "index": 23,
+   "refs": [
+    "5236149"
+   ],
+   "sha256_input": "526b01f2a76c7458258b955bd626a2941a3f28b6f55e08bbbe183156298a1b24",
+   "n_tokens": 32658,
+   "prefix_tokens": 32402,
+   "prefill_sec": 75.09674215316772,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**5236149**.",
+    "sec": 7.0727379322052,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**5236149**.",
+    "sec": 3.3107991218566895,
+    "steps": 11,
+    "hits": [
+     168793,
+     223753
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "**5236149**.",
+    "sec": 9.966536045074463,
+    "steps": 11,
+    "hits": [
+     168332,
+     223418
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "**5236149**.",
+    "sec": 5.298072814941406,
+    "steps": 11,
+    "hits": [
+     167771,
+     222421
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "**5236149**.",
+    "sec": 7.2096569538116455,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**1.8**. This refers to the ratio or percentage of early-saffron in the total saffron used, which is noted for its higher crocin content and superior quality.",
+    "sec": 3.6894562244415283,
+    "steps": 40,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multikey_1",
+   "index": 23,
+   "refs": [
+    "1990019"
+   ],
+   "sha256_input": "01dea8ea066bfed73a1f8324862e21a26f451d9f4515bdff2b98d2c99de411a9",
+   "n_tokens": 32046,
+   "prefix_tokens": 31790,
+   "prefill_sec": 73.20556378364563,
+   "exact-all": {
+    "score": 1.0,
+    "pred": "**1990019**.",
+    "sec": 6.759724378585815,
+    "steps": 11,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": "**1990019**.",
+    "sec": 3.3020384311676025,
+    "steps": 11,
+    "hits": [
+     163111,
+     216226
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": "1990019.",
+    "sec": 9.459959506988525,
+    "steps": 10,
+    "hits": [
+     145324,
+     195308
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": "1990019.",
+    "sec": 4.992825269699097,
+    "steps": 10,
+    "hits": [
+     142791,
+     192655
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": "1990019.",
+    "sec": 6.775119066238403,
+    "steps": 10,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "**42**.",
+    "sec": 0.7163007259368896,
+    "steps": 6,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multiquery",
+   "index": 23,
+   "refs": [
+    "5674751",
+    "2878203",
+    "6720072",
+    "7771580"
+   ],
+   "sha256_input": "e9a46e90769f0405106f71d9f3cc849905a3b50043e293226902b6ef176c1218",
+   "n_tokens": 32045,
+   "prefix_tokens": 31789,
+   "prefill_sec": 73.31570243835449,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n- disagreeable-pig: 5674751\n- lavish-motel: 2878203\n- alert-whistle: 6720072\n- blue-eyed-computer: 7771580",
+    "sec": 23.867793560028076,
+    "steps": 59,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n- disagreeable-pig: 5674751\n- lavish-motel: 2878203\n- alert-whistle: 6720072\n- blue-eyed-computer: 7771580",
+    "sec": 12.018515825271606,
+    "steps": 59,
+    "hits": [
+     1015025,
+     1254933
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n- Disagreeable-pig: 5674751\n- Lavish-motel: 2878203\n- Alert-whistle: 6720072\n- Blue-eyed-computer: 7771580",
+    "sec": 26.713814735412598,
+    "steps": 61,
+    "hits": [
+     1052553,
+     1297163
+    ]
+   },
+   "layer16-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n- For disagreeable-pig: 5674751\n- For lavish-motel: 2878203\n- For alert-whistle: 6720072\n- For blue-eyed-computer: 7771580",
+    "sec": 20.00152826309204,
+    "steps": 63,
+    "hits": [
+     1089760,
+     1337689
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n- Disagreeable-pig: 5674751\n- Lavish-motel: 2878203\n- Alert-whistle: 6720072\n- Blue-eyed-computer: 7771580",
+    "sec": 25.29968500137329,
+    "steps": 61,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not specified. The text does not contain any information about magic numbers for these entities. It appears to be discussing concepts related to class structures, middle-class rise, and other socio-economic topics. If you have a specific text in mind, please provide it for a more accurate response.",
+    "sec": 5.262626647949219,
+    "steps": 57,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "L": 32768,
+   "task": "niah_multivalue",
+   "index": 23,
+   "refs": [
+    "4057954",
+    "4147742",
+    "7573551",
+    "2179540"
+   ],
+   "sha256_input": "414af88fda1b22bf1e1ec16e26354a92ddcbac38efa29446871a16b89729af78",
+   "n_tokens": 32657,
+   "prefix_tokens": 32401,
+   "prefill_sec": 74.90667843818665,
+   "exact-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 7573551\n2. 2179540\n3. 4147742\n4. 4057954",
+    "sec": 19.370235443115234,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "exact-ssa": {
+    "score": 1.0,
+    "pred": ":\n\n1. 7573551\n2. 2179540\n3. 4147742\n4. 4057954",
+    "sec": 9.46174931526184,
+    "steps": 45,
+    "hits": [
+     801440,
+     982191
+    ]
+   },
+   "ssa2": {
+    "score": 1.0,
+    "pred": ":\n\n1. 7573551\n2. 2179540\n3. 4147742\n4. 4057954",
+    "sec": 21.396294355392456,
+    "steps": 45,
+    "hits": [
+     800837,
+     980709
+    ]
+   },
+   "layer16-ssa": {
+    "score": 0.75,
+    "pred": ":\n\n1. 7573551\n2. 4147742\n3. 4057954",
+    "sec": 11.867220878601074,
+    "steps": 34,
+    "hits": [
+     592305,
+     728716
+    ]
+   },
+   "all16-all": {
+    "score": 1.0,
+    "pred": ":\n\n1. 7573551\n2. 2179540\n3. 4147742\n4. 4057954",
+    "sec": 19.77968716621399,
+    "steps": 45,
+    "hits": [
+     0,
+     0
+    ]
+   },
+   "window": {
+    "score": 0.0,
+    "pred": "not present. The text does not contain any specific numbers or references to magic numbers related to secretive-guitar. It appears to be discussing a quote from Balzac and the context in which it would be accurate, rather than providing numerical data or code-related information.",
+    "sec": 4.963392496109009,
+    "steps": 53,
+    "hits": [
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "time_limit_hit": false,
+ "peak_bytes_run": 13348258304,
+ "total_sec": 17720.574054002762,
+ "analysis": {
+  "mean_score": {
+   "exact-all": 0.9947916666666666,
+   "exact-ssa": 0.9869791666666666,
+   "ssa2": 0.9869791666666666,
+   "layer16-ssa": 0.9713541666666666,
+   "all16-all": 0.9921875,
+   "window": 0.013020833333333334
+  },
+  "per_task": {
+   "niah_single_2": {
+    "exact-all": 1.0,
+    "exact-ssa": 1.0,
+    "ssa2": 1.0,
+    "layer16-ssa": 1.0,
+    "all16-all": 1.0,
+    "window": 0.0
+   },
+   "niah_multikey_1": {
+    "exact-all": 1.0,
+    "exact-ssa": 1.0,
+    "ssa2": 1.0,
+    "layer16-ssa": 1.0,
+    "all16-all": 1.0,
+    "window": 0.041666666666666664
+   },
+   "niah_multiquery": {
+    "exact-all": 1.0,
+    "exact-ssa": 1.0,
+    "ssa2": 0.9895833333333334,
+    "layer16-ssa": 0.9479166666666666,
+    "all16-all": 0.9895833333333334,
+    "window": 0.010416666666666666
+   },
+   "niah_multivalue": {
+    "exact-all": 0.9791666666666666,
+    "exact-ssa": 0.9479166666666666,
+    "ssa2": 0.9583333333333334,
+    "layer16-ssa": 0.9375,
+    "all16-all": 0.9791666666666666,
+    "window": 0.0
+   }
+  },
+  "n_per_task": {
+   "niah_single_2": 24,
+   "niah_multikey_1": 24,
+   "niah_multiquery": 24,
+   "niah_multivalue": 24
+  },
+  "pairs": {
+   "exact-all - ssa2": {
+    "mean": 0.0078125,
+    "ci95": [
+     -0.0026041666666666665,
+     0.018229166666666668
+    ],
+    "n": 96,
+    "up": 4,
+    "down": 1,
+    "same": 91
+   },
+   "exact-all - exact-ssa": {
+    "mean": 0.0078125,
+    "ci95": [
+     -0.0026041666666666665,
+     0.018229166666666668
+    ],
+    "n": 96,
+    "up": 4,
+    "down": 1,
+    "same": 91
+   },
+   "exact-all - all16-all": {
+    "mean": 0.0026041666666666665,
+    "ci95": [
+     -0.005208333333333333,
+     0.013020833333333334
+    ],
+    "n": 96,
+    "up": 2,
+    "down": 1,
+    "same": 93
+   },
+   "all16-all - ssa2": {
+    "mean": 0.005208333333333333,
+    "ci95": [
+     -0.005208333333333333,
+     0.015625
+    ],
+    "n": 96,
+    "up": 3,
+    "down": 1,
+    "same": 92
+   },
+   "exact-ssa - ssa2": {
+    "mean": 0.0,
+    "ci95": [
+     -0.010416666666666666,
+     0.010416666666666666
+    ],
+    "n": 96,
+    "up": 2,
+    "down": 2,
+    "same": 92
+   },
+   "ssa2 - layer16-ssa": {
+    "mean": 0.015625,
+    "ci95": [
+     0.0,
+     0.033854166666666664
+    ],
+    "n": 96,
+    "up": 7,
+    "down": 2,
+    "same": 87
+   },
+   "ssa2 - window": {
+    "mean": 0.9739583333333334,
+    "ci95": [
+     0.9479166666666666,
+     0.9921875
+    ],
+    "n": 96,
+    "up": 95,
+    "down": 0,
+    "same": 1
+   }
+  },
+  "sec_per_arm": {
+   "exact-all": 14.84362675001224,
+   "exact-ssa": 7.398148191471894,
+   "ssa2": 17.14620801061392,
+   "layer16-ssa": 11.843580588698387,
+   "all16-all": 14.925311081111431,
+   "window": 4.49257950981458
+  },
+  "hit_rate": {
+   "exact-all": 0.0,
+   "exact-ssa": 0.80520516652981,
+   "ssa2": 0.8058494171056665,
+   "layer16-ssa": 0.8085657804301087,
+   "all16-all": 0.0,
+   "window": 0.0
+  },
+  "tests": {
+   "p": {
+    "ssa2 - layer16-ssa": 0.1468853114688531,
+    "ssa2 - window": 9.999000099990002e-05
+   },
+   "holm_rejects": {
+    "ssa2 - window": true,
+    "ssa2 - layer16-ssa": false
+   }
+  },
+  "gates": {
+   "complete": true,
+   "upper_ci_loss": 0.018229166666666668,
+   "ok": true
+  },
+  "verdict": "SSA2 within 0.15 -> E6v",
+  "scale_rule": {
+   "loss_upper_7b": 0.018229166666666668,
+   "loss_upper_15b": 0.125,
+   "scales": true
+  }
+ }
+}

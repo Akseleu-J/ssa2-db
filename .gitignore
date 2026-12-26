@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+logs/
+paper/dist/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/main.pdf
+.local-tools/kaggle/db*/

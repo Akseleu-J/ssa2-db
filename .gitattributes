@@ -1,0 +1,2 @@
+# result files are hashed (paper/make_tables.py, audit_claims.py): no end-of-line conversion on checkout (ERR-032)
+paper/results/** -text
